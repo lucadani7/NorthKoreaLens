@@ -42,7 +42,8 @@ class ImportPostTranslations extends Command
         $saved = 0;
 
         foreach ($data['posts'] ?? [] as $entry) {
-            $post = Post::find($entry['id'] ?? null);
+            $id = $entry['id'] ?? null;
+            $post = is_int($id) ? Post::query()->find($id) : null;
 
             if ($post === null) {
                 $this->warn('Skipped an unknown post id: '.json_encode($entry['id'] ?? null));

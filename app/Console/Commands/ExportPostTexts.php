@@ -35,7 +35,7 @@ class ExportPostTexts extends Command
         foreach ($posts as $post) {
             $missing = array_values(array_filter(
                 array_diff($locales, [$post->language]),
-                fn (string $locale) => $this->needsTranslation($post, $post->translationFor($locale)),
+                fn (int|string $locale) => $this->needsTranslation($post, $post->translationFor((string) $locale)),
             ));
 
             if ($missing === [] && ! $this->option('all')) {
