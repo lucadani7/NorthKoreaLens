@@ -46,7 +46,7 @@ return [
         'hu' => 'Hungarian',
     ],
 
-        /** Name of the cookie that remembers the visitor's choice. */
+    /** Name of the cookie that remembers the visitor's choice. */
     'cookie' => 'locale',
 
 ];
