@@ -12,7 +12,7 @@ use Google\Cloud\TextToSpeech\V1\VoiceSelectionParams;
 
 class GoogleCloudSpeechSynthesizer implements SpeechSynthesizer
 {
-    public function synthesize(string $text, string $languageCode, string $voiceName): string
+    public function synthesize(string $text, string $languageCode, string $voiceName, ?string $model = null, ?string $prompt = null): string
     {
         $credentials = config('services.google_tts.credentials');
         $options = is_string($credentials) && $credentials !== ''
@@ -22,11 +22,12 @@ class GoogleCloudSpeechSynthesizer implements SpeechSynthesizer
 
         try {
             $response = $client->synthesizeSpeech(new SynthesizeSpeechRequest([
-                'input' => new SynthesisInput(['text' => $text]),
-                'voice' => new VoiceSelectionParams([
+                'input' => new SynthesisInput(array_filter(['text' => $text, 'prompt' => $prompt])),
+                'voice' => new VoiceSelectionParams(array_filter([
                     'language_code' => $languageCode,
                     'name' => $voiceName,
-                ]),
+                    'model_name' => $model,
+                ])),
                 'audio_config' => new AudioConfig([
                     'audio_encoding' => AudioEncoding::MP3,
                 ]),

@@ -243,6 +243,50 @@ class PostAudioServiceTest extends TestCase
         ));
     }
 
+    public function test_the_epigraph_is_read_with_a_voice_for_its_own_language(): void
+    {
+        Storage::fake('public');
+
+        $post = $this->originalPost('Article body.');
+        $post->forceFill([
+            'epigraph' => "아리랑 아리랑 아라리요\n삼팔선 넘어서 못 간다\n\nArirang, arirang, arariyo\nSampalseon neomeoseo mot ganda",
+            'epigraph_language' => 'ko',
+        ])->saveQuietly();
+
+        $synthesizer = Mockery::mock(SpeechSynthesizer::class);
+        $synthesizer->shouldReceive('synthesize')->once()->ordered()
+            ->with('Article title', 'en-US', 'en-US-Neural2-F')->andReturn('title');
+        // Only the Hangul, recited by Gemini-TTS: the romanisation is there for readers, not for the voice.
+        $synthesizer->shouldReceive('synthesize')->once()->ordered()
+            ->with(
+                "아리랑 아리랑 아라리요\n삼팔선 넘어서 못 간다",
+                'ko-KR',
+                'Kore',
+                'gemini-2.5-flash-tts',
+                Mockery::on(fn (string $prompt) => str_contains($prompt, 'in Korean, as a native speaker')),
+            )->andReturn('verse');
+        $synthesizer->shouldReceive('synthesize')->once()->ordered()
+            ->with('Article body.', 'en-US', 'en-US-Neural2-F')->andReturn('body');
+
+        (new PostAudioService($synthesizer))->generate((int) $post->getKey(), 'en');
+
+        $this->assertSame('titleversebody', Storage::disk('public')->get((string) $post->refresh()->audio_path));
+    }
+
+    public function test_an_epigraph_in_an_unknown_language_is_not_read(): void
+    {
+        Storage::fake('public');
+
+        $post = $this->originalPost('Article body.');
+        $post->forceFill(['epigraph' => 'Frère Kim, frère Kim', 'epigraph_language' => null])->saveQuietly();
+
+        $synthesizer = Mockery::mock(SpeechSynthesizer::class);
+        $synthesizer->shouldReceive('synthesize')->once()
+            ->with('Article title Article body.', 'en-US', 'en-US-Neural2-F')->andReturn('audio');
+
+        (new PostAudioService($synthesizer))->generate((int) $post->getKey(), 'en');
+    }
+
     private function originalPost(string $body, string $language = 'en'): Post
     {
         return Post::factory()

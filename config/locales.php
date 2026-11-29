@@ -29,7 +29,24 @@ return [
         'hu' => 'Magyar',
     ],
 
-    /** Name of the cookie that remembers the visitor's choice. */
+    /** The same languages named in English, for instructions to tools such as text-to-speech. */
+    'names_in_english' => [
+        'en' => 'English',
+        'ro' => 'Romanian',
+        'ko' => 'Korean',
+        'de' => 'German',
+        'fr' => 'French',
+        'es' => 'Spanish',
+        'it' => 'Italian',
+        'pt' => 'Brazilian Portuguese',
+        'tr' => 'Turkish',
+        'nb' => 'Norwegian Bokmål',
+        'ru' => 'Russian',
+        'uk' => 'Ukrainian',
+        'hu' => 'Hungarian',
+    ],
+
+        /** Name of the cookie that remembers the visitor's choice. */
     'cookie' => 'locale',
 
 ];

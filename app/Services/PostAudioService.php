@@ -62,19 +62,22 @@ class PostAudioService
 
         $segments = [];
 
-        foreach ($this->splitText($payload['text']) as $chunk) {
-            $audio = $this->synthesizer->synthesize(
-                $chunk,
-                $payload['language_code'],
-                $payload['voice_name'],
-            );
-            $audio = $this->stripMp3Metadata($audio);
+        foreach ($payload['parts'] as $part) {
+            // The recited epigraph is a few lines: sent whole, so the voice keeps the verse together.
+            $chunks = isset($part['prompt']) ? [$part['text']] : $this->splitText($part['text']);
 
-            if ($audio === '') {
-                throw new RuntimeException("Text-to-speech returned empty audio for post {$postId} ({$locale}).");
+            foreach ($chunks as $chunk) {
+                $audio = isset($part['prompt'], $part['model'])
+                    ? $this->synthesizer->synthesize($chunk, $part['language_code'], $part['voice_name'], $part['model'], $part['prompt'])
+                    : $this->synthesizer->synthesize($chunk, $part['language_code'], $part['voice_name']);
+                $audio = $this->stripMp3Metadata($audio);
+
+                if ($audio === '') {
+                    throw new RuntimeException("Text-to-speech returned empty audio for post {$postId} ({$locale}).");
+                }
+
+                $segments[] = $audio;
             }
-
-            $segments[] = $audio;
         }
 
         $audio = implode('', $segments);
@@ -196,9 +199,7 @@ class PostAudioService
     /**
      * @return array{
      *     record: Post|PostTranslation,
-     *     text: string,
-     *     language_code: string,
-     *     voice_name: string,
+     *     parts: list<array{text: string, language_code: string, voice_name: string, model?: string, prompt?: string}>,
      *     hash: string
      * }|null
      */
@@ -234,12 +235,73 @@ class PostAudioService
             return null;
         }
 
+        $hash = hash('sha256', $locale."\0".$voice['language_code']."\0".$voice['name']."\0".$text);
+        $readerVoice = ['language_code' => $voice['language_code'], 'voice_name' => $voice['name']];
+        $epigraph = $this->epigraphPart($post);
+
+        if ($epigraph === null) {
+            return ['record' => $record, 'parts' => [['text' => $text, ...$readerVoice]], 'hash' => $hash];
+        }
+
+        // Title, then the epigraph in its own language, then the text, as on the page.
+        $title = $this->plainText($record->title);
+
         return [
             'record' => $record,
+            'parts' => array_values(array_filter([
+                ['text' => $title, ...$readerVoice],
+                $epigraph,
+                ['text' => $this->plainText((string) $record->body), ...$readerVoice],
+            ], fn (array $part) => $part['text'] !== '')),
+            'hash' => hash('sha256', implode("\0", [$hash, $epigraph['language_code'], $epigraph['voice_name'], $epigraph['model'], $epigraph['prompt'], $epigraph['text']])),
+        ];
+    }
+
+    /**
+     * The epigraph, recited by Gemini-TTS in the language it is written in: told in words to perform
+     * it like a verse, with rhythm and intonation, which the ordinary voices cannot do.
+     * It is left out when its language is unknown: a voice for another language would mangle it.
+     *
+     * @return array{text: string, language_code: string, voice_name: string, model: string, prompt: string}|null
+     */
+    private function epigraphPart(Post $post): ?array
+    {
+        $locale = (string) $post->epigraph_language;
+        $voice = config('services.google_tts.voices.'.$locale);
+        $model = config('services.google_tts.recitation.model');
+        $reciter = config('services.google_tts.recitation.voice');
+        $language = config('locales.names_in_english.'.$locale);
+
+        if (! filled($post->epigraph) || ! is_array($voice) || ! is_string($voice['language_code'] ?? null)
+            || ! is_string($model) || $model === '' || ! is_string($reciter) || $reciter === '') {
+            return null;
+        }
+
+        $lines = preg_split('/\R/u', (string) $post->epigraph) ?: [];
+
+        // A Korean verse may come with its romanisation for readers; the Korean voice reads only the Hangul.
+        if ($locale === 'ko') {
+            $lines = array_filter($lines, fn (string $line) => preg_match('/\p{Hangul}/u', $line) === 1);
+        }
+
+        // Keep the line breaks: they tell the voice where each line of the verse ends.
+        $text = trim(implode("\n", array_map(fn (string $line) => $this->plainText($line), $lines)));
+
+        if ($text === '') {
+            return null;
+        }
+
+        $prompt = 'Recite this short verse'.(is_string($language) ? " in {$language}, as a native speaker" : '')
+            .'. Perform it like a well-known song or poem read aloud on stage: warm, expressive and'
+            .' slightly playful, with a clear rhythm, natural intonation, a short pause at the end of'
+            .' each line and a longer pause between stanzas. Do not sing and do not add any words.';
+
+        return [
             'text' => $text,
             'language_code' => $voice['language_code'],
-            'voice_name' => $voice['name'],
-            'hash' => hash('sha256', $locale."\0".$voice['language_code']."\0".$voice['name']."\0".$text),
+            'voice_name' => $reciter,
+            'model' => $model,
+            'prompt' => $prompt,
         ];
     }
 

@@ -34,6 +34,7 @@ use Laravel\Scout\Searchable;
  * @property string|null $proposal_reason Why no excerpt was proposed: text_not_found or propaganda_only
  * @property Carbon|null $proposal_analyzed_at
  * @property string|null $epigraph A short verse or quote shown above the text, in every language
+ * @property string|null $epigraph_language The language of the epigraph (a supported locale), for the audio
  * @property string|null $original_url
  * @property string|null $guid
  * @property string|null $image_url
@@ -89,6 +90,7 @@ class Post extends Model
         'proposed_excerpt',
         'proposed_editorial_note',
         'epigraph',
+        'epigraph_language',
         'original_url',
         'guid',
         'image_url',

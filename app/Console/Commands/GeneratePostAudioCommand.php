@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Jobs\GeneratePostAudio;
 use App\Models\Post;
+use App\Services\PostAudioService;
 use Illuminate\Console\Command;
 
 class GeneratePostAudioCommand extends Command
@@ -12,7 +13,7 @@ class GeneratePostAudioCommand extends Command
 
     protected $description = 'Queue audio generation for published original NK Lens articles';
 
-    public function handle(): int
+    public function handle(PostAudioService $audio): int
     {
         $postId = $this->option('post');
         $validatedPostId = $postId === null ? null : filter_var($postId, FILTER_VALIDATE_INT);
@@ -25,6 +26,7 @@ class GeneratePostAudioCommand extends Command
 
         $supportedLocales = config('locales.supported', []);
         $queued = 0;
+        $current = 0;
         $posts = Post::query()
             ->where('is_nklens_original', true)
             ->whereNull('source_id')
@@ -36,23 +38,35 @@ class GeneratePostAudioCommand extends Command
             $posts->whereKey($validatedPostId);
         }
 
-        $posts->chunkById(100, function ($batch) use ($supportedLocales, &$queued): void {
+        $posts->chunkById(100, function ($batch) use ($supportedLocales, $audio, &$queued, &$current): void {
             foreach ($batch as $post) {
+                $locales = [];
+
                 if (filled($post->body) && array_key_exists($post->language, $supportedLocales)) {
-                    dispatch(new GeneratePostAudio((int) $post->getKey(), $post->language));
-                    $queued++;
+                    $locales[] = $post->language;
                 }
 
                 foreach ($post->translations as $translation) {
                     if (filled($translation->body) && array_key_exists($translation->locale, $supportedLocales)) {
-                        dispatch(new GeneratePostAudio((int) $post->getKey(), $translation->locale));
-                        $queued++;
+                        $locales[] = $translation->locale;
                     }
+                }
+
+                foreach ($locales as $locale) {
+                    // Audio that still matches the text needs no job: only new or changed texts wait in the queue.
+                    if ($audio->audioUrlFor($post, $locale) !== null) {
+                        $current++;
+
+                        continue;
+                    }
+
+                    dispatch(new GeneratePostAudio((int) $post->getKey(), $locale));
+                    $queued++;
                 }
             }
         });
 
-        $this->info("Queued {$queued} post audio generation job(s).");
+        $this->info("Queued {$queued} post audio generation job(s); {$current} already up to date.");
 
         return self::SUCCESS;
     }

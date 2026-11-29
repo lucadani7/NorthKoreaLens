@@ -84,6 +84,8 @@ class UnspunTest extends TestCase
         $this->assertTrue((new FeedImporter)->import($this->rodong(), $this->item()));
 
         Queue::assertPushed(AnalyzeStateMediaPost::class, 1);
+        // On its own queue, so audio and feed jobs never wait behind a slow Rodong Sinmun page.
+        Queue::assertPushedOn('unspun', AnalyzeStateMediaPost::class);
     }
 
     public function test_nothing_is_sent_without_a_service_url(): void

@@ -25,7 +25,12 @@ class AnalyzeStateMediaPost implements ShouldBeUnique, ShouldQueue
      */
     public array $backoff = [300, 1800];
 
-    public function __construct(public Post $post, public bool $force = false) {}
+    public function __construct(public Post $post, public bool $force = false)
+    {
+        // Its own queue and worker: a Rodong Sinmun page can take minutes to load, and audio or
+        // feed jobs must not wait behind it.
+        $this->onQueue('unspun');
+    }
 
     /** One analysis per post at a time, so the daily retry does not queue a post that is already waiting. */
     public int $uniqueFor = 7200;

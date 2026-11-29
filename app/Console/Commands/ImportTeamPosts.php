@@ -70,6 +70,8 @@ class ImportTeamPosts extends Command
                     'editorial_note' => $english['editorial_note'] ?? null,
                     // A verse or quote shown above the text, the same in every language.
                     'epigraph' => $entry['epigraph'] ?? null,
+                    // The language it is written in, so the audio reads it with the right voice.
+                    'epigraph_language' => $entry['epigraph_language'] ?? null,
                     'language' => 'en',
                     // A YouTube link here is played on the post page.
                     'original_url' => $entry['original_url'] ?? null,

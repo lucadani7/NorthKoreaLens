@@ -41,7 +41,7 @@ class GeneratePostAudioCommandTest extends TestCase
         Queue::fake();
 
         $this->artisan('posts:generate-audio')
-            ->expectsOutput('Queued 2 post audio generation job(s).')
+            ->expectsOutput('Queued 2 post audio generation job(s); 0 already up to date.')
             ->assertExitCode(0);
 
         Queue::assertPushed(GeneratePostAudio::class, 2);

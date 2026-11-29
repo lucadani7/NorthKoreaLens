@@ -66,6 +66,12 @@ return [
             'uk' => ['language_code' => 'uk-UA', 'name' => 'uk-UA-Wavenet-A'],
             'hu' => ['language_code' => 'hu-HU', 'name' => 'hu-HU-Wavenet-A'],
         ],
+        // Epigraphs are recited by Gemini-TTS, which can be told how to speak. The service account
+        // needs the Vertex AI User role. Female voice, as for the articles.
+        'recitation' => [
+            'model' => env('GOOGLE_TTS_RECITATION_MODEL', 'gemini-2.5-flash-tts'),
+            'voice' => env('GOOGLE_TTS_RECITATION_VOICE', 'Kore'),
+        ],
     ],
 
 ];
