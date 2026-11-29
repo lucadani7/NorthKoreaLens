@@ -30,13 +30,34 @@ Egyes szerzők nem engedik, hogy a videóikat más weboldalakon lejátsszák. Il
 Az észak-koreai állami média azt mutatja meg, hogyan szeretne látszani a rezsim, nem azt, ami valójában történik. Ezért csak így tesszük közzé:
 
 - **Elkülönítve:** az állami médiából származó minden bejegyzés a Propaganda rovatba kerül, és piros keretet meg jelölést kap, bárhol jelenik is meg.
-- **Ellenőrizve:** a Rodong Szinmun főcímei piszkozatként érkeznek, és csak azután jelennek meg az oldalon, hogy a csapat látta őket.
-- **Röviden:** csak a címet és egy részletet mutatjuk, soha nem teljes cikkeket.
+- **Ellenőrizve:** a Rodong Szinmun cikkei piszkozatként érkeznek, és csak azután jelennek meg az oldalon, hogy a csapat látta őket.
+- **Röviden:** csak a címet és egy rövid, tényeket tartalmazó részletet mutatjuk, soha nem teljes cikkeket. Ha egy cikkben egyetlen tény sincs, a részlet helyett ezt jelezzük.
+- **A technikák megnevezésével:** egy keretben látod a szövegben talált propagandatechnikákat, például a személyi kultuszt, mindegyiket egy rövid magyarázattal.
 - **Háttérrel:** ha tudjuk, az „Amit a cikk nem mond el” megjegyzés hozzáteszi, amit az eredeti elhallgat.
 - **Más kérdéssel az MI-nek:** az asszisztensedet arra kérjük, hogy magyarázza el az üzenetet és a propagandatechnikákat, ne fogadja el őket tényként.
 - **Dél-Koreában link nélkül:** a részletek lent, „A dél-koreai olvasóknak” részben találhatók.
 
 A propagandát rajta hagyott jelöléssel tesszük közzé: hogy máshol is felismerd.
+
+### RodongSinmunUnspun
+
+Hogy megkönnyítse a szerkesztők munkáját, az NK Lens alkotója külön szolgáltatást készített [RodongSinmunUnspun](https://github.com/lucadani7/RodongSinmunUnspun) néven, amelynek a kódja nyilvános. A Rodong Szinmun minden új cikkénél a szolgáltatás:
+
+- elolvassa az eredetit, és mondatokra bontja;
+- megtartja a tényeket tartalmazó mondatokat (ki, mit, hol, mikor), a vezetők és a Párt dicsőítését pedig félreteszi;
+- megnevezi a talált propagandatechnikákat;
+- vázlatot javasol az „Amit a cikk nem mond el” megjegyzéshez.
+
+Semmi sem kerül magától az oldalra abból, amit javasol: egy szerkesztő elolvassa a javaslatot, ellenőrzi, forrásokat tesz hozzá, és dönt. Ha a Rodong Szinmun oldala olyan lassan töltődik be, hogy a szöveget nem lehet elolvasni, ezt jelezzük neked, és később újra próbálkozunk.
+
+**Miért nem egyszerűen egy MI-csevegőbot?**
+
+- **Nem talál ki semmit.** A részlet csak az eredeti teljes mondataiból áll; a szolgáltatás soha nem ír újakat. Egy csevegőbot még egy összefoglalóban is kitalálhat tényeket.
+- **A propaganda nem tudja befolyásolni.** Egy csevegőbot utasításnak veheti magát a szöveget is, amelyet összefoglal, és a meggyőzésre írt szöveg befolyásolhatja. A szolgáltatás csak szétválogatja a mondatokat.
+- **Kiszámítható.** Ugyanaz a verzió ugyanarra a cikkre mindig ugyanazt az eredményt adja, a kódja pedig nyilvános: bárki megnézheti, hogyan dönt.
+- **Nálunk marad.** Az NK Lens mellett fut, a saját szerverünkön: a cikkeket nem küldjük el más cégnek, és egy-egy elemzés semmibe sem kerül pluszban.
+
+A korlátai: szavak és minták alapján ítél, ezért tévedhet, a megjegyzésvázlata pedig általános és forrás nélküli. Ezért mindig egy szerkesztőé az utolsó szó.
 
 ## A dél-koreai olvasóknak
 
@@ -97,4 +118,4 @@ Az Észak-Koreáról beszélők közül néhányan önmagukat vagy a családjuka
 
 Ha hibázunk, kijavítjuk, és megírjuk, mit változtattunk. Ha hibát veszel észre, kérjük, szólj nekünk; az elérhetőségünk hamarosan itt lesz.
 
-_Utolsó frissítés: 2026. november 26._
+_Utolsó frissítés: 2026. november 29._

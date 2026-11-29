@@ -30,13 +30,34 @@ Manche Urheber erlauben nicht, dass ihre Videos auf anderen Websites abgespielt 
 Nordkoreas Staatsmedien zeigen, wie das Regime gesehen werden will, nicht, was wirklich geschieht. Darum veröffentlichen wir sie nur so:
 
 - **Getrennt:** Jeder Beitrag aus den Staatsmedien steht in der Rubrik Propaganda und hat einen roten Rahmen und ein rotes Etikett, wo immer er erscheint.
-- **Geprüft:** Schlagzeilen von Rodong Sinmun kommen als Entwürfe herein und erscheinen erst auf der Website, wenn das Team sie gesehen hat.
-- **Kurz:** Wir zeigen nur die Überschrift und einen Auszug, nie ganze Artikel.
+- **Geprüft:** Artikel von Rodong Sinmun kommen als Entwürfe herein und erscheinen erst auf der Website, wenn das Team sie gesehen hat.
+- **Kurz:** Wir zeigen nur die Überschrift und einen kurzen Auszug mit den Fakten, nie ganze Artikel. Enthält ein Artikel gar keine Fakten, sagen wir dir das stattdessen.
+- **Mit benannten Techniken:** Ein Kasten zeigt die Propagandatechniken, die im Text gefunden wurden, etwa den Personenkult, jeweils mit einer kurzen Erklärung.
 - **Mit Kontext:** Wenn möglich, ergänzt die Notiz „Was der Artikel verschweigt“, was das Original auslässt.
 - **Mit einer anderen Frage an die KI:** Dein Assistent wird gebeten, die Botschaft und die Propagandatechniken zu erklären, statt sie als Tatsachen zu nehmen.
 - **Ohne Links in Südkorea:** Die Einzelheiten stehen unten unter „Für Leserinnen und Leser in Südkorea“.
 
 Propaganda veröffentlichen wir mit dem Etikett darauf: damit du sie auch anderswo erkennst.
+
+### RodongSinmunUnspun
+
+Um der Redaktion die Arbeit zu erleichtern, hat der Gründer von NK Lens einen eigenen Dienst gebaut, [RodongSinmunUnspun](https://github.com/lucadani7/RodongSinmunUnspun), dessen Code öffentlich ist. Für jeden neuen Artikel von Rodong Sinmun
+
+- liest er das Original und zerlegt es in Sätze;
+- behält er die Sätze mit Fakten (wer, was, wo, wann) und legt das Lob für die Machthaber und die Partei beiseite;
+- benennt er die Propagandatechniken, die er findet;
+- schlägt er einen Entwurf für die Notiz „Was der Artikel verschweigt“ vor.
+
+Nichts davon gelangt von selbst auf die Website: Jemand aus der Redaktion liest den Vorschlag, prüft ihn, ergänzt Quellen und entscheidet. Wenn die Website von Rodong Sinmun so langsam lädt, dass sich der Text nicht lesen lässt, sagen wir dir das und versuchen es später noch einmal.
+
+**Warum nicht einfach ein KI-Chatbot?**
+
+- **Er erfindet nichts.** Der Auszug besteht nur aus ganzen Sätzen des Originals; der Dienst schreibt nie neue. Ein Chatbot kann Fakten erfinden, sogar in einer Zusammenfassung.
+- **Propaganda kann ihn nicht beeinflussen.** Ein Chatbot kann den Text, den er zusammenfasst, selbst als Anweisung verstehen, und ein Text, der überzeugen soll, kann ihn beeinflussen. Der Dienst sortiert nur Sätze.
+- **Er ist vorhersehbar.** Dieselbe Version liefert für denselben Artikel immer dasselbe Ergebnis, und sein Code ist öffentlich: Jeder kann sehen, wie er entscheidet.
+- **Er bleibt bei uns.** Er läuft neben NK Lens auf unserem eigenen Server: Die Artikel gehen an kein anderes Unternehmen, und jede Analyse kostet nichts extra.
+
+Seine Grenzen: Er urteilt nach Wörtern und Mustern, kann sich also irren, und sein Entwurf der Notiz ist allgemein gehalten und hat keine Quellen. Darum hat immer jemand aus der Redaktion das letzte Wort.
 
 ## Für Leserinnen und Leser in Südkorea
 
@@ -97,4 +118,4 @@ Manche Menschen, die über Nordkorea sprechen, bringen sich selbst oder ihre Fam
 
 Wenn wir einen Fehler machen, korrigieren wir ihn und sagen, was wir geändert haben. Wenn dir ein Fehler auffällt, sag es uns bitte; eine Kontaktadresse erscheint hier bald.
 
-_Zuletzt aktualisiert: 26. November 2026._
+_Zuletzt aktualisiert: 29. November 2026._

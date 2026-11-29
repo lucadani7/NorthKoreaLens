@@ -30,13 +30,34 @@ Unii autori nu permit redarea clipurilor lor pe alte site-uri. În cazul ăsta, 
 Presa de stat nord-coreeană arată cum vrea regimul să fie văzut, nu ce se întâmplă de fapt. De aceea o publicăm doar așa:
 
 - **Separat:** orice postare din presa de stat stă în rubrica Propagandă și are chenar și etichetă roșie, oriunde ar apărea.
-- **Verificat:** titlurile de la Rodong Sinmun intră ca ciorne și apar pe site doar după ce le vede echipa.
-- **Pe scurt:** arătăm doar titlul și un fragment, niciodată articole întregi.
+- **Verificat:** articolele de la Rodong Sinmun intră ca ciorne și apar pe site doar după ce le vede echipa.
+- **Pe scurt:** arătăm doar titlul și un fragment scurt cu faptele, niciodată articole întregi. Când un articol nu conține niciun fapt, spunem asta în locul fragmentului.
+- **Cu tehnicile numite:** o casetă arată tehnicile de propagandă găsite în text, cum ar fi cultul personalității, fiecare cu o scurtă explicație.
 - **Cu context:** când putem, nota „Ce nu spune articolul” adaugă ce omite originalul.
 - **Cu altă întrebare pentru AI:** asistentul tău e rugat să explice mesajul și tehnicile de propagandă, nu să le ia drept fapte.
 - **Fără linkuri în Coreea de Sud:** detaliile sunt mai jos, la „Pentru cititorii din Coreea de Sud”.
 
 Propaganda o publicăm cu eticheta pe ea: ca s-o recunoști și în alte părți.
+
+### RodongSinmunUnspun
+
+Ca să ușureze munca redactorilor, creatorul NK Lens a construit un serviciu separat, [RodongSinmunUnspun](https://github.com/lucadani7/RodongSinmunUnspun), al cărui cod e public. Pentru fiecare articol nou din Rodong Sinmun, serviciul:
+
+- citește originalul și îl împarte în propoziții;
+- păstrează propozițiile cu fapte (cine, ce, unde, când) și pune deoparte laudele la adresa conducătorilor și a Partidului;
+- numește tehnicile de propagandă pe care le găsește;
+- propune o ciornă a notei „Ce nu spune articolul”.
+
+Nimic din ce propune nu ajunge singur pe site: un redactor citește propunerea, o verifică, adaugă surse și decide. Când site-ul Rodong Sinmun se încarcă prea greu ca textul să poată fi citit, îți spunem asta și încercăm din nou mai târziu.
+
+**De ce nu folosim pur și simplu un chatbot AI?**
+
+- **Nu inventează.** Fragmentul e făcut doar din propoziții întregi din original; serviciul nu scrie niciodată altele noi. Un chatbot poate inventa fapte, chiar și într-un rezumat.
+- **Propaganda nu-l poate influența.** Un chatbot poate lua drept instrucțiuni chiar textul pe care îl rezumă, iar un text scris ca să convingă îl poate influența. Serviciul doar sortează propoziții.
+- **E previzibil.** Aceeași versiune dă mereu același rezultat pentru același articol, iar codul e public, așa că oricine poate vedea cum decide.
+- **Rămâne la noi.** Rulează lângă NK Lens, pe serverul nostru: articolele nu sunt trimise altei companii, iar analiza unuia nu costă nimic în plus.
+
+Limitele lui: judecă după cuvinte și tipare, așa că poate greși, iar ciorna de notă e generică și nu are surse. De aceea ultimul cuvânt îl are mereu un redactor.
 
 ## Pentru cititorii din Coreea de Sud
 
@@ -97,4 +118,4 @@ Unii dintre cei care vorbesc despre Coreea de Nord se pun pe ei sau pe familiile
 
 Când greșim, corectăm și spunem ce am schimbat. Dacă observi o greșeală, te rugăm să ne spui; o adresă de contact va apărea aici în curând.
 
-_Ultima actualizare: 26 noiembrie 2026._
+_Ultima actualizare: 29 noiembrie 2026._

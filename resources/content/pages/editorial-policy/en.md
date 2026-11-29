@@ -30,13 +30,34 @@ Some authors don't allow their videos to be played on other websites. In that ca
 North Korean state media show how the regime wants to be seen, not what is really happening. That is why we publish them only like this:
 
 - **Separately:** every post from state media sits in the Propaganda section and has a red border and label, wherever it appears.
-- **Checked:** headlines from Rodong Sinmun come in as drafts and appear on the site only after the team has seen them.
-- **Briefly:** we show only the headline and an excerpt, never whole articles.
+- **Checked:** articles from Rodong Sinmun come in as drafts and appear on the site only after the team has seen them.
+- **Briefly:** we show only the headline and a short excerpt with the facts, never whole articles. When an article has no facts at all, we say so instead.
+- **With the techniques named:** a box lists the propaganda techniques found in the text, such as the personality cult, each with a short explanation.
 - **With context:** when we can, the note “What the article doesn't say” adds what the original leaves out.
 - **With a different question for AI:** your assistant is asked to explain the message and the propaganda techniques, not to take them as facts.
 - **Without links in South Korea:** the details are below, under “For readers in South Korea”.
 
 We publish propaganda with the label on it, so that you can recognise it elsewhere too.
+
+### RodongSinmunUnspun
+
+To make the editors' work easier, the creator of NK Lens built a separate service, [RodongSinmunUnspun](https://github.com/lucadani7/RodongSinmunUnspun), whose code is public. For every new Rodong Sinmun article, it:
+
+- reads the original and splits it into sentences;
+- keeps the sentences with facts (who, what, where, when) and sets aside the praise for the leaders and the Party;
+- names the propaganda techniques it finds;
+- suggests a draft of the note “What the article doesn't say”.
+
+Nothing it suggests reaches the site by itself: an editor reads the proposal, checks it, adds sources and decides. When the Rodong Sinmun site loads too slowly for the text to be read, we tell you so and try again later.
+
+**Why not simply an AI chatbot?**
+
+- **It does not make things up.** The excerpt is made only of whole sentences from the original; the service never writes new ones. A chatbot can invent facts, even in a summary.
+- **Propaganda cannot sway it.** A chatbot can take instructions from the very text it summarises, and a text written to persuade can influence it. The service only sorts sentences.
+- **It is predictable.** The same version always gives the same article the same result, and its code is public, so anyone can see how it decides.
+- **It stays with us.** It runs next to NK Lens, on our own server: the articles are not sent to another company, and analysing one costs nothing extra.
+
+Its limits: it judges by words and patterns, so it can be wrong, and its draft note is generic and has no sources. That is why an editor always has the last word.
 
 ## For readers in South Korea
 
@@ -97,4 +118,4 @@ Some of the people who speak about North Korea put themselves or their families 
 
 When we get something wrong, we correct it and say what we changed. If you spot a mistake, please tell us; a contact address will appear here soon.
 
-_Last updated: 26 November 2026._
+_Last updated: 29 November 2026._

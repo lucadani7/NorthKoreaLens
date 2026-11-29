@@ -30,13 +30,34 @@ Algunos autores no permiten que sus vídeos se reproduzcan en otros sitios web. 
 Los medios estatales norcoreanos muestran cómo quiere ser visto el régimen, no lo que de verdad ocurre. Por eso solo los publicamos así:
 
 - **Por separado:** toda publicación de los medios estatales está en la sección Propaganda y lleva un marco y una etiqueta rojos, aparezca donde aparezca.
-- **Revisado:** los titulares del Rodong Sinmun entran como borradores y solo aparecen en el sitio después de que los vea el equipo.
-- **En breve:** mostramos solo el titular y un fragmento, nunca artículos completos.
+- **Revisado:** los artículos del Rodong Sinmun entran como borradores y solo aparecen en el sitio después de que los vea el equipo.
+- **En breve:** mostramos solo el titular y un fragmento corto con los hechos, nunca artículos completos. Cuando un artículo no contiene ningún hecho, te lo decimos en su lugar.
+- **Con las técnicas a la vista:** un recuadro muestra las técnicas de propaganda halladas en el texto, como el culto a la personalidad, cada una con una breve explicación.
 - **Con contexto:** cuando podemos, la nota «Lo que el artículo no dice» añade lo que el original omite.
 - **Con otra pregunta para la IA:** a tu asistente se le pide que explique el mensaje y las técnicas de propaganda, no que los tome por hechos.
 - **Sin enlaces en Corea del Sur:** los detalles están más abajo, en «Para los lectores en Corea del Sur».
 
 Publicamos la propaganda con su etiqueta: para que la reconozcas también en otros lugares.
+
+### RodongSinmunUnspun
+
+Para facilitar el trabajo de la redacción, el creador de NK Lens construyó un servicio aparte, [RodongSinmunUnspun](https://github.com/lucadani7/RodongSinmunUnspun), cuyo código es público. Con cada artículo nuevo del Rodong Sinmun, el servicio:
+
+- lee el original y lo divide en oraciones;
+- conserva las oraciones con hechos (quién, qué, dónde, cuándo) y aparta los elogios a los dirigentes y al Partido;
+- nombra las técnicas de propaganda que encuentra;
+- propone un borrador de la nota «Lo que el artículo no dice».
+
+Nada de lo que propone llega solo al sitio: alguien de la redacción lee la propuesta, la revisa, añade fuentes y decide. Cuando la web del Rodong Sinmun carga tan despacio que no se puede leer el texto, te lo decimos y lo intentamos de nuevo más tarde.
+
+**¿Por qué no usar simplemente un chatbot de IA?**
+
+- **No inventa nada.** El fragmento se compone solo de oraciones completas del original; el servicio nunca escribe oraciones nuevas. Un chatbot puede inventar hechos, incluso en un resumen.
+- **La propaganda no puede influirlo.** Un chatbot puede tomar como instrucciones el propio texto que resume, y un texto escrito para persuadir puede influirlo. El servicio solo clasifica oraciones.
+- **Es predecible.** La misma versión da siempre el mismo resultado con el mismo artículo, y su código es público: cualquiera puede ver cómo decide.
+- **Se queda con nosotros.** Funciona junto a NK Lens, en nuestro propio servidor: los artículos no se envían a ninguna otra empresa y analizar cada uno no cuesta nada más.
+
+Sus límites: juzga por palabras y patrones, así que puede equivocarse, y su borrador de nota es genérico y no tiene fuentes. Por eso la última palabra la tiene siempre alguien de la redacción.
 
 ## Para los lectores en Corea del Sur
 
@@ -97,4 +118,4 @@ Algunas personas que hablan sobre Corea del Norte se ponen en peligro a sí mism
 
 Cuando nos equivocamos, lo corregimos y decimos qué hemos cambiado. Si ves un error, avísanos; pronto aparecerá aquí una dirección de contacto.
 
-_Última actualización: 26 de noviembre de 2026._
+_Última actualización: 29 de noviembre de 2026._

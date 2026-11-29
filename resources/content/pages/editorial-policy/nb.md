@@ -30,13 +30,34 @@ Noen opphavspersoner tillater ikke at videoene deres spilles av på andre nettst
 Nordkoreanske statsmedier viser hvordan regimet vil bli sett, ikke hva som faktisk skjer. Derfor publiserer vi dem bare slik:
 
 - **Adskilt:** Alle innlegg fra statsmedier står i seksjonen Propaganda og har rød ramme og rød merkelapp, uansett hvor de vises.
-- **Kontrollert:** Overskrifter fra Rodong Sinmun kommer inn som utkast og vises på nettstedet først når teamet har sett dem.
-- **Kort:** Vi viser bare overskriften og et utdrag, aldri hele artikler.
+- **Kontrollert:** Artikler fra Rodong Sinmun kommer inn som utkast og vises på nettstedet først når teamet har sett dem.
+- **Kort:** Vi viser bare overskriften og et kort utdrag med fakta, aldri hele artikler. Når en artikkel ikke inneholder noen fakta, sier vi det i stedet.
+- **Med teknikkene navngitt:** En boks viser propagandateknikkene som er funnet i teksten, for eksempel personkult, hver med en kort forklaring.
 - **Med kontekst:** Når vi kan, legger notatet «Det artikkelen ikke sier» til det originalen utelater.
 - **Med et annet spørsmål til KI:** Assistenten din blir bedt om å forklare budskapet og propagandateknikkene, ikke om å ta dem som fakta.
 - **Uten lenker i Sør-Korea:** Detaljene står lenger ned, under «For lesere i Sør-Korea».
 
 Vi publiserer propaganda med merkelappen på: så du kjenner den igjen andre steder også.
+
+### RodongSinmunUnspun
+
+For å gjøre arbeidet lettere for redaksjonen har skaperen av NK Lens laget en egen tjeneste, [RodongSinmunUnspun](https://github.com/lucadani7/RodongSinmunUnspun), med åpen kildekode. For hver nye artikkel fra Rodong Sinmun gjør tjenesten dette:
+
+- leser originalen og deler den opp i setninger;
+- beholder setningene med fakta (hvem, hva, hvor, når) og legger lovprisningen av lederne og partiet til side;
+- navngir propagandateknikkene den finner;
+- foreslår et utkast til notatet «Det artikkelen ikke sier».
+
+Ingenting den foreslår, havner av seg selv på nettstedet: Noen i redaksjonen leser forslaget, kontrollerer det, legger til kilder og bestemmer. Når nettstedet til Rodong Sinmun laster så sakte at teksten ikke kan leses, sier vi fra og prøver igjen senere.
+
+**Hvorfor ikke bare en KI-chatbot?**
+
+- **Den finner ikke på noe.** Utdraget består bare av hele setninger fra originalen; tjenesten skriver aldri nye. En chatbot kan finne på fakta, selv i et sammendrag.
+- **Propaganda kan ikke påvirke den.** En chatbot kan oppfatte selve teksten den oppsummerer, som instruksjoner, og en tekst skrevet for å overtale kan påvirke den. Tjenesten sorterer bare setninger.
+- **Den er forutsigbar.** Samme versjon gir alltid samme resultat for samme artikkel, og koden er åpen: Alle kan se hvordan den avgjør.
+- **Den blir hos oss.** Den kjører ved siden av NK Lens, på vår egen server: Artiklene sendes ikke til noe annet selskap, og hver analyse koster ingenting ekstra.
+
+Begrensningene: Den vurderer ut fra ord og mønstre, så den kan ta feil, og utkastet til notat er generelt og har ingen kilder. Derfor har alltid noen i redaksjonen det siste ordet.
 
 ## For lesere i Sør-Korea
 
@@ -97,4 +118,4 @@ Noen av dem som snakker om Nord-Korea, setter seg selv eller familien sin i fare
 
 Når vi tar feil, retter vi det og sier hva vi har endret. Hvis du ser en feil, si fra til oss; en kontaktadresse kommer snart her.
 
-_Sist oppdatert: 26. november 2026._
+_Sist oppdatert: 29. november 2026._

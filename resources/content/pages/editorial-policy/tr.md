@@ -30,13 +30,34 @@ Bazı içerik sahipleri videolarının başka web sitelerinde oynatılmasına iz
 Kuzey Kore devlet medyası gerçekte neler olduğunu değil, rejimin nasıl görünmek istediğini gösterir. Bu yüzden onu yalnızca şöyle yayımlıyoruz:
 
 - **Ayrı:** Devlet medyasından gelen her gönderi, nerede görünürse görünsün Propaganda bölümünde yer alır ve kırmızı çerçeve ile etiket taşır.
-- **Denetlenmiş:** Rodong Sinmun başlıkları taslak olarak gelir ve ancak ekip onları gördükten sonra sitede yer alır.
-- **Kısa:** Yalnızca başlığı ve bir alıntıyı gösteririz, hiçbir zaman makalenin tamamını değil.
+- **Denetlenmiş:** Rodong Sinmun makaleleri taslak olarak gelir ve ancak ekip onları gördükten sonra sitede yer alır.
+- **Kısa:** Yalnızca başlığı ve olguları içeren kısa bir alıntıyı gösteririz, hiçbir zaman makalenin tamamını değil. Bir makalede hiçbir olgu yoksa alıntı yerine bunu söyleriz.
+- **Teknikleri adıyla:** Bir kutu, metinde bulunan kişi kültü gibi propaganda tekniklerini, her birini kısa bir açıklamayla gösterir.
 - **Bağlamla:** Mümkün olduğunda “Makalenin söylemedikleri” notu, asıl metnin atladıklarını ekler.
 - **Yapay zekâya başka bir soruyla:** Asistanından mesajı ve propaganda tekniklerini açıklaması istenir; bunları gerçek olarak kabul etmesi değil.
 - **Güney Kore'de bağlantısız:** Ayrıntılar aşağıda, “Güney Kore'deki okurlar için” bölümünde.
 
 Propagandayı etiketiyle birlikte yayımlıyoruz: başka yerlerde de tanıyabilesin diye.
+
+### RodongSinmunUnspun
+
+Editörlerin işini kolaylaştırmak için NK Lens'in yaratıcısı ayrı bir hizmet geliştirdi: kodu herkese açık olan [RodongSinmunUnspun](https://github.com/lucadani7/RodongSinmunUnspun). Bu hizmet, Rodong Sinmun'un her yeni makalesinde:
+
+- asıl metni okur ve cümlelere ayırır;
+- olgu içeren cümleleri (kim, ne, nerede, ne zaman) tutar, liderlere ve Parti'ye yönelik övgüleri bir kenara ayırır;
+- bulduğu propaganda tekniklerini adlandırır;
+- “Makalenin söylemedikleri” notu için bir taslak önerir.
+
+Önerdiği hiçbir şey siteye kendiliğinden çıkmaz: Bir editör öneriyi okur, denetler, kaynak ekler ve karar verir. Rodong Sinmun'un sitesi metnin okunamayacağı kadar yavaş yüklendiğinde bunu sana söyler, daha sonra yeniden deneriz.
+
+**Neden doğrudan bir yapay zekâ sohbet botu kullanmıyoruz?**
+
+- **Uydurmaz.** Alıntı yalnızca asıl metindeki tam cümlelerden oluşur; hizmet hiçbir zaman yeni cümle yazmaz. Bir sohbet botu, bir özette bile olgu uydurabilir.
+- **Propaganda onu etkileyemez.** Bir sohbet botu özetlediği metnin kendisini talimat olarak algılayabilir ve ikna etmek için yazılmış bir metinden etkilenebilir. Hizmet yalnızca cümleleri ayıklar.
+- **Öngörülebilirdir.** Aynı sürüm, aynı makale için her zaman aynı sonucu verir ve kodu herkese açıktır: Nasıl karar verdiğini herkes görebilir.
+- **Bizde kalır.** NK Lens'in yanında, kendi sunucumuzda çalışır: Makaleler başka bir şirkete gönderilmez ve her birini incelemek ek bir maliyet getirmez.
+
+Sınırları da var: Kelimelere ve kalıplara bakarak karar verdiği için yanılabilir, not taslağı da genel kalır ve kaynak içermez. Bu yüzden son söz her zaman bir editöre aittir.
 
 ## Güney Kore'deki okurlar için
 
@@ -97,4 +118,4 @@ Kuzey Kore hakkında konuşan bazı insanlar kendilerini ya da ailelerini tehlik
 
 Bir hata yaptığımızda düzeltir ve neyi değiştirdiğimizi söyleriz. Bir hata fark edersen lütfen bize bildir; yakında burada bir iletişim adresi olacak.
 
-_Son güncelleme: 26 Kasım 2026._
+_Son güncelleme: 29 Kasım 2026._

@@ -30,13 +30,34 @@ Certains auteurs n'autorisent pas la lecture de leurs vidéos sur d'autres sites
 Les médias d’État nord-coréens montrent comment le régime veut être vu, pas ce qui se passe réellement. C’est pourquoi nous ne les publions que de cette façon :
 
 - **À part :** toute publication issue des médias d’État figure dans la rubrique Propagande et porte un cadre et une étiquette rouges, où qu’elle apparaisse.
-- **Vérifié :** les titres du Rodong Sinmun arrivent comme brouillons et n’apparaissent sur le site qu’après avoir été vus par l’équipe.
-- **En bref :** nous ne montrons que le titre et un extrait, jamais d’articles entiers.
+- **Vérifié :** les articles du Rodong Sinmun arrivent comme brouillons et n’apparaissent sur le site qu’après avoir été vus par l’équipe.
+- **En bref :** nous ne montrons que le titre et un court extrait avec les faits, jamais d’articles entiers. Quand un article ne contient aucun fait, nous le disons à la place.
+- **Avec les techniques nommées :** un encadré indique les techniques de propagande trouvées dans le texte, comme le culte de la personnalité, chacune avec une courte explication.
 - **Avec du contexte :** quand c’est possible, la note « Ce que l’article ne dit pas » ajoute ce que l’original omet.
 - **Avec une autre question pour l’IA :** votre assistant est invité à expliquer le message et les techniques de propagande, pas à les prendre pour des faits.
 - **Sans liens en Corée du Sud :** les détails figurent plus bas, dans « Pour les lecteurs en Corée du Sud ».
 
 Nous publions la propagande avec son étiquette : pour que vous sachiez la reconnaître ailleurs aussi.
+
+### RodongSinmunUnspun
+
+Pour faciliter le travail de la rédaction, le créateur de NK Lens a conçu un service à part, [RodongSinmunUnspun](https://github.com/lucadani7/RodongSinmunUnspun), dont le code est public. Pour chaque nouvel article du Rodong Sinmun, ce service :
+
+- lit l’original et le découpe en phrases ;
+- garde les phrases qui contiennent des faits (qui, quoi, où, quand) et met de côté les éloges des dirigeants et du Parti ;
+- nomme les techniques de propagande qu’il trouve ;
+- propose un brouillon de la note « Ce que l’article ne dit pas ».
+
+Rien de ce qu’il propose n’arrive seul sur le site : un membre de la rédaction lit la proposition, la vérifie, ajoute des sources et décide. Quand le site du Rodong Sinmun se charge trop lentement pour que le texte puisse être lu, nous vous le disons et réessayons plus tard.
+
+**Pourquoi pas simplement un chatbot d’IA ?**
+
+- **Il n’invente rien.** L’extrait n’est composé que de phrases entières de l’original ; le service n’en écrit jamais de nouvelles. Un chatbot peut inventer des faits, même dans un résumé.
+- **La propagande ne peut pas l’influencer.** Un chatbot peut prendre pour des instructions le texte même qu’il résume, et un texte écrit pour convaincre peut l’influencer. Le service se contente de trier des phrases.
+- **Il est prévisible.** La même version donne toujours le même résultat pour le même article, et son code est public : chacun peut voir comment il décide.
+- **Il reste chez nous.** Il tourne à côté de NK Lens, sur notre propre serveur : les articles ne sont envoyés à aucune autre entreprise, et en analyser un ne coûte rien de plus.
+
+Ses limites : il juge d’après les mots et les tournures, il peut donc se tromper, et son brouillon de note reste général et sans sources. C’est pourquoi un membre de la rédaction a toujours le dernier mot.
 
 ## Pour les lecteurs en Corée du Sud
 
@@ -97,4 +118,4 @@ Certaines personnes qui parlent de la Corée du Nord se mettent en danger, elles
 
 Quand nous nous trompons, nous corrigeons et indiquons ce que nous avons changé. Si vous repérez une erreur, dites-le-nous ; une adresse de contact sera bientôt indiquée ici.
 
-_Dernière mise à jour : 26 novembre 2026._
+_Dernière mise à jour : 29 novembre 2026._
