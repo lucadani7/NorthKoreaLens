@@ -2,6 +2,8 @@ import KeepHyphenated from '@/components/keep-hyphenated';
 import { Link } from '@inertiajs/react';
 import { ExternalLink, Sparkles } from 'lucide-react';
 import EditorialNote from '@/components/feed/editorial-note';
+import NoExcerptNotice from '@/components/feed/no-excerpt-notice';
+import PropagandaTechniques from '@/components/feed/propaganda-techniques';
 import NkLensLogo from '@/components/nk-lens-logo';
 import PublishedAt from '@/components/published-at';
 import SourceNotice from '@/components/feed/source-notice';
@@ -132,11 +134,24 @@ export default function PostCard({
                         <KeepHyphenated text={post.title} />
                     </Link>
                 </h2>
-                {post.excerpt && (
+                {post.excerpt ? (
                     <p className="mt-2 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
                         <KeepHyphenated text={post.excerpt} />
                     </p>
+                ) : (
+                    post.noExcerptReason && (
+                        <NoExcerptNotice
+                            reason={post.noExcerptReason}
+                            hasEditorialNote={!!post.editorialNote}
+                            className="mt-2 text-[15px]"
+                        />
+                    )
                 )}
+                <PropagandaTechniques
+                    techniques={post.propagandaTechniques}
+                    compact
+                    className="mt-4"
+                />
                 {post.source?.notice && (
                     <div className="mt-4">
                         <SourceNotice notice={post.source.notice} />

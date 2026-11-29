@@ -268,5 +268,20 @@
     "search.source_types.analysis": "Analyse et recherche",
     "search.source_types.testimony": "Témoignages de transfuges",
     "search.source_types.travel_vlog": "Vlogueurs de voyage",
-    "search.source_types.state_media": "Médias d’État nord-coréens"
+    "search.source_types.state_media": "Médias d’État nord-coréens",
+    "This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarise.": "Cet article du Rodong Sinmun ne contient que de la propagande, sans faits vérifiables : il n’y a donc rien à résumer.",
+    "The editorial note below explains the context.": "La note de la rédaction ci-dessous en explique le contexte.",
+    "The Rodong Sinmun site loads very slowly and often only in part, so we have not been able to read the text of this article yet. We will add the summary later.": "Le site du Rodong Sinmun se charge très lentement et souvent seulement en partie : nous n’avons donc pas encore pu lire le texte de cet article. Nous ajouterons le résumé plus tard.",
+    "Propaganda techniques detected": "Techniques de propagande détectées",
+    "Found automatically in the text and checked by our editors.": "Repérées automatiquement dans le texte et vérifiées par notre rédaction.",
+    "Personality cult": "Culte de la personnalité",
+    "The leader is presented as infallible, and every success is credited to him.": "Le dirigeant est présenté comme infaillible et chaque réussite lui est attribuée.",
+    "Mobilisation slogans": "Slogans de mobilisation",
+    "Readers are urged to work harder and follow the Party, with slogans instead of facts.": "Les lecteurs sont exhortés à travailler davantage et à suivre le Parti, avec des slogans au lieu de faits.",
+    "Enemy image": "Image de l’ennemi",
+    "Other countries, above all the United States and South Korea, are presented as enemies.": "D’autres pays, surtout les États-Unis et la Corée du Sud, sont présentés comme des ennemis.",
+    "Triumphalism": "Triomphalisme",
+    "Victories and invincibility are claimed without evidence that can be checked.": "Victoires et invincibilité sont proclamées sans preuves vérifiables.",
+    "Formulaic state-media language": "Langue de bois des médias d’État",
+    "Set phrases of state media that praise without giving details that can be checked.": "Formules toutes faites des médias d’État, qui font l’éloge sans donner de détails vérifiables."
 }

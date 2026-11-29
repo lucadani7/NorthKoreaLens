@@ -268,5 +268,20 @@
     "search.source_types.analysis": "Analiz ve araştırma",
     "search.source_types.testimony": "Kuzey Kore’den kaçanların tanıklıkları",
     "search.source_types.travel_vlog": "Seyahat vlogger’ları",
-    "search.source_types.state_media": "Kuzey Kore devlet medyası"
+    "search.source_types.state_media": "Kuzey Kore devlet medyası",
+    "This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarise.": "Bu Rodong Sinmun makalesi doğrulanabilir hiçbir olgu içermiyor, yalnızca propaganda içeriyor; bu yüzden özetlenecek bir şey yok.",
+    "The editorial note below explains the context.": "Aşağıdaki editör notu bağlamı açıklıyor.",
+    "The Rodong Sinmun site loads very slowly and often only in part, so we have not been able to read the text of this article yet. We will add the summary later.": "Rodong Sinmun’un sitesi çok yavaş ve çoğu zaman yalnızca kısmen yükleniyor; bu yüzden bu makalenin metnini henüz okuyamadık. Özeti daha sonra ekleyeceğiz.",
+    "Propaganda techniques detected": "Tespit edilen propaganda teknikleri",
+    "Found automatically in the text and checked by our editors.": "Metinde otomatik olarak bulundu ve editörlerimiz tarafından kontrol edildi.",
+    "Personality cult": "Kişi kültü",
+    "The leader is presented as infallible, and every success is credited to him.": "Lider yanılmaz biri olarak gösteriliyor ve her başarı ona mal ediliyor.",
+    "Mobilisation slogans": "Seferberlik sloganları",
+    "Readers are urged to work harder and follow the Party, with slogans instead of facts.": "Okurlar, olgular yerine sloganlarla daha çok çalışmaya ve Parti’yi izlemeye çağrılıyor.",
+    "Enemy image": "Düşman imajı",
+    "Other countries, above all the United States and South Korea, are presented as enemies.": "Başka ülkeler, özellikle ABD ve Güney Kore, düşman olarak gösteriliyor.",
+    "Triumphalism": "Zafer söylemi",
+    "Victories and invincibility are claimed without evidence that can be checked.": "Zaferler ve yenilmezlik, doğrulanabilir hiçbir kanıt olmadan ilan ediliyor.",
+    "Formulaic state-media language": "Devlet medyasının kalıp ifadeleri",
+    "Set phrases of state media that praise without giving details that can be checked.": "Devlet medyasının, doğrulanabilir ayrıntı vermeden övgü düzen kalıplaşmış ifadeleri."
 }

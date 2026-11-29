@@ -27,6 +27,49 @@ services:
         depends_on:
             - pgsql
             - meilisearch
+    # Runs the schedule (feeds:fetch every hour and the rest) as long as Sail is up.
+    scheduler:
+        image: sail-8.5/app
+        command: ['php', 'artisan', 'schedule:work']
+        restart: unless-stopped
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
+            HOME: /home/sail
+        volumes:
+            - '.:/var/www/html'
+            - '${HOME}/.config/gcloud:/home/sail/.config/gcloud:ro'
+        networks:
+            - sail
+        depends_on:
+            - laravel.test
+            - pgsql
+    # Runs queued jobs: fetching feeds, audio, and sending Rodong posts to the Unspun service.
+    # The timeout stays below DB_QUEUE_RETRY_AFTER, or a slow Rodong job would start twice.
+    queue:
+        image: sail-8.5/app
+        command:
+            [
+                'php',
+                'artisan',
+                'queue:work',
+                '--tries=3',
+                '--timeout=1200',
+                '--sleep=5',
+            ]
+        restart: unless-stopped
+        environment:
+            WWWUSER: '${WWWUSER}'
+            LARAVEL_SAIL: 1
+            HOME: /home/sail
+        volumes:
+            - '.:/var/www/html'
+            - '${HOME}/.config/gcloud:/home/sail/.config/gcloud:ro'
+        networks:
+            - sail
+        depends_on:
+            - laravel.test
+            - pgsql
     pgsql:
         image: 'postgres:18-alpine'
         ports:

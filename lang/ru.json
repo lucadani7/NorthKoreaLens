@@ -268,5 +268,20 @@
     "search.source_types.analysis": "Аналитика и исследования",
     "search.source_types.testimony": "Свидетельства перебежчиков",
     "search.source_types.travel_vlog": "Тревел-блогеры",
-    "search.source_types.state_media": "Государственные СМИ Северной Кореи"
+    "search.source_types.state_media": "Государственные СМИ Северной Кореи",
+    "This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarise.": "Эта статья «Нодон синмун» содержит только пропаганду без проверяемых фактов, поэтому кратко пересказывать здесь нечего.",
+    "The editorial note below explains the context.": "Редакционная заметка ниже объясняет контекст.",
+    "The Rodong Sinmun site loads very slowly and often only in part, so we have not been able to read the text of this article yet. We will add the summary later.": "Сайт «Нодон синмун» загружается очень медленно и часто лишь частично, поэтому мы пока не смогли прочитать текст этой статьи. Краткое изложение мы добавим позже.",
+    "Propaganda techniques detected": "Выявленные приёмы пропаганды",
+    "Found automatically in the text and checked by our editors.": "Найдены в тексте автоматически и проверены нашей редакцией.",
+    "Personality cult": "Культ личности",
+    "The leader is presented as infallible, and every success is credited to him.": "Руководитель изображается непогрешимым, и любой успех приписывается ему.",
+    "Mobilisation slogans": "Мобилизационные лозунги",
+    "Readers are urged to work harder and follow the Party, with slogans instead of facts.": "Читателей призывают больше работать и следовать за партией — лозунгами вместо фактов.",
+    "Enemy image": "Образ врага",
+    "Other countries, above all the United States and South Korea, are presented as enemies.": "Другие страны, прежде всего США и Южная Корея, изображаются врагами.",
+    "Triumphalism": "Триумфализм",
+    "Victories and invincibility are claimed without evidence that can be checked.": "Победы и непобедимость провозглашаются без проверяемых доказательств.",
+    "Formulaic state-media language": "Штампы государственных СМИ",
+    "Set phrases of state media that praise without giving details that can be checked.": "Готовые формулы государственных СМИ, которые восхваляют, не приводя проверяемых подробностей."
 }

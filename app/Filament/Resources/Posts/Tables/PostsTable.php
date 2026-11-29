@@ -13,6 +13,7 @@ use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Filters\TrashedFilter;
@@ -27,6 +28,10 @@ class PostsTable
         return $table
             ->modifyQueryUsing(fn (Builder $query) => $query->with(['source', 'category']))
             ->columns([
+                TextColumn::make('id')
+                    ->label('ID')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('title')
                     ->searchable()
                     ->limit(70)
@@ -53,6 +58,10 @@ class PostsTable
             ])
             ->defaultSort('published_at', 'desc')
             ->filters([
+                // The Rodong Sinmun site sometimes gives the headline as the summary: such an excerpt tells readers nothing.
+                Filter::make('excerpt_is_title')
+                    ->label('Excerpt same as title')
+                    ->query(fn (Builder $query) => $query->whereColumn('excerpt', 'title')),
                 SelectFilter::make('category')
                     ->label('Section')
                     ->relationship('category', 'sort_order')
@@ -71,6 +80,14 @@ class PostsTable
                         false: fn (Builder $query) => $query->whereNull('published_at'),
                         blank: fn (Builder $query) => $query,
                     ),
+                SelectFilter::make('proposal_status')
+                    ->label('Unspun proposal')
+                    ->options([
+                        'pending' => 'To review',
+                        'applied' => 'Applied',
+                        'rejected' => 'Rejected',
+                        'unchanged' => 'Nothing new',
+                    ]),
                 TrashedFilter::make(),
             ])
             ->recordActions([

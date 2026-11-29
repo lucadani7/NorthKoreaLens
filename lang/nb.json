@@ -268,5 +268,20 @@
     "search.source_types.analysis": "Analyse og forskning",
     "search.source_types.testimony": "Vitnesbyrd fra avhoppere",
     "search.source_types.travel_vlog": "Reisevloggere",
-    "search.source_types.state_media": "Nordkoreanske statsmedier"
+    "search.source_types.state_media": "Nordkoreanske statsmedier",
+    "This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarise.": "Denne artikkelen fra Rodong Sinmun inneholder bare propaganda og ingen fakta som kan etterprøves, så det er ingenting å oppsummere.",
+    "The editorial note below explains the context.": "Redaksjonens merknad nedenfor forklarer sammenhengen.",
+    "The Rodong Sinmun site loads very slowly and often only in part, so we have not been able to read the text of this article yet. We will add the summary later.": "Nettstedet til Rodong Sinmun laster svært sakte og ofte bare delvis, så vi har ikke fått lest teksten i denne artikkelen ennå. Vi legger til sammendraget senere.",
+    "Propaganda techniques detected": "Oppdagede propagandateknikker",
+    "Found automatically in the text and checked by our editors.": "Funnet automatisk i teksten og kontrollert av redaksjonen vår.",
+    "Personality cult": "Personkult",
+    "The leader is presented as infallible, and every success is credited to him.": "Lederen fremstilles som ufeilbarlig, og hver suksess tilskrives ham.",
+    "Mobilisation slogans": "Mobiliseringsslagord",
+    "Readers are urged to work harder and follow the Party, with slogans instead of facts.": "Leserne oppfordres til å jobbe mer og følge partiet, med slagord i stedet for fakta.",
+    "Enemy image": "Fiendebilde",
+    "Other countries, above all the United States and South Korea, are presented as enemies.": "Andre land, særlig USA og Sør-Korea, fremstilles som fiender.",
+    "Triumphalism": "Triumfalisme",
+    "Victories and invincibility are claimed without evidence that can be checked.": "Seire og uovervinnelighet hevdes uten bevis som kan etterprøves.",
+    "Formulaic state-media language": "Statsmedienes faste fraser",
+    "Set phrases of state media that praise without giving details that can be checked.": "Faste formuleringer fra statsmediene som roser uten å gi detaljer som kan etterprøves."
 }

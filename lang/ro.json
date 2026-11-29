@@ -268,5 +268,20 @@
     "search.source_types.analysis": "Analize și cercetare",
     "search.source_types.testimony": "Mărturii ale transfugilor",
     "search.source_types.travel_vlog": "Vloggeri de călătorie",
-    "search.source_types.state_media": "Presa de stat nord-coreeană"
+    "search.source_types.state_media": "Presa de stat nord-coreeană",
+    "This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarise.": "Acest articol din Rodong Sinmun conține doar propagandă, fără fapte verificabile, așa că nu are ce rezuma.",
+    "The editorial note below explains the context.": "Nota editorială de mai jos explică contextul.",
+    "The Rodong Sinmun site loads very slowly and often only in part, so we have not been able to read the text of this article yet. We will add the summary later.": "Site-ul Rodong Sinmun se încarcă foarte greu și, de multe ori, doar parțial, așa că nu am putut citi încă textul articolului. Revenim cu rezumatul.",
+    "Propaganda techniques detected": "Tehnici de propagandă detectate",
+    "Found automatically in the text and checked by our editors.": "Găsite automat în text și verificate de editorii noștri.",
+    "Personality cult": "Cultul personalității",
+    "The leader is presented as infallible, and every success is credited to him.": "Conducătorul e prezentat ca infailibil, iar orice reușită îi este atribuită lui.",
+    "Mobilisation slogans": "Lozinci de mobilizare",
+    "Readers are urged to work harder and follow the Party, with slogans instead of facts.": "Cititorii sunt îndemnați să muncească mai mult și să urmeze Partidul, cu lozinci în loc de fapte.",
+    "Enemy image": "Imaginea dușmanului",
+    "Other countries, above all the United States and South Korea, are presented as enemies.": "Alte țări, mai ales Statele Unite și Coreea de Sud, sunt prezentate ca dușmani.",
+    "Triumphalism": "Triumfalism",
+    "Victories and invincibility are claimed without evidence that can be checked.": "Victoriile și invincibilitatea sunt proclamate fără dovezi care să poată fi verificate.",
+    "Formulaic state-media language": "Limbaj-tip al presei de stat",
+    "Set phrases of state media that praise without giving details that can be checked.": "Formule fixe ale presei de stat, care laudă fără să dea detalii verificabile."
 }

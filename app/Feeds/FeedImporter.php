@@ -2,6 +2,7 @@
 
 namespace App\Feeds;
 
+use App\Jobs\AnalyzeStateMediaPost;
 use App\Models\Post;
 use App\Models\Source;
 use App\Support\YouTube;
@@ -66,6 +67,12 @@ class FeedImporter
 
         if (! $post->wasRecentlyCreated && $post->search_terms !== $searchTerms) {
             $post->forceFill(['search_terms' => $searchTerms])->save();
+        }
+
+        // New Rodong Sinmun articles go to the Unspun service, which suggests an excerpt and an
+        // editorial note for an editor to review.
+        if ($post->wasRecentlyCreated && $source->feed_format === 'rodong' && filled(config('services.unspun.url'))) {
+            AnalyzeStateMediaPost::dispatch($post);
         }
 
         return $post->wasRecentlyCreated;

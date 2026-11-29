@@ -3,6 +3,8 @@ import { Head, Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import AskAi from '@/components/ask-ai';
 import EditorialNote from '@/components/feed/editorial-note';
+import NoExcerptNotice from '@/components/feed/no-excerpt-notice';
+import PropagandaTechniques from '@/components/feed/propaganda-techniques';
 import NkLensLogo from '@/components/nk-lens-logo';
 import PostAudioPlayer from '@/components/post-audio-player';
 import PublishedAt from '@/components/published-at';
@@ -187,13 +189,23 @@ export default function Post({ post, body, audioUrl, now, related }: Props) {
                                     ),
                                 )}
                             </div>
+                        ) : post.excerpt ? (
+                            <p className="text-[17px] leading-relaxed text-slate-800 dark:text-slate-200">
+                                <KeepHyphenated text={post.excerpt} />
+                            </p>
                         ) : (
-                            post.excerpt && (
-                                <p className="text-[17px] leading-relaxed text-slate-800 dark:text-slate-200">
-                                    <KeepHyphenated text={post.excerpt} />
-                                </p>
+                            post.noExcerptReason && (
+                                <NoExcerptNotice
+                                    reason={post.noExcerptReason}
+                                    hasEditorialNote={!!post.editorialNote}
+                                    className="text-[17px]"
+                                />
                             )
                         )}
+
+                        <PropagandaTechniques
+                            techniques={post.propagandaTechniques}
+                        />
 
                         {post.source?.notice && (
                             <SourceNotice notice={post.source.notice} />

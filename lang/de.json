@@ -268,5 +268,20 @@
     "search.source_types.analysis": "Analyse und Forschung",
     "search.source_types.testimony": "Berichte von Geflüchteten",
     "search.source_types.travel_vlog": "Reise-Vlogger",
-    "search.source_types.state_media": "Nordkoreanische Staatsmedien"
+    "search.source_types.state_media": "Nordkoreanische Staatsmedien",
+    "This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarise.": "Dieser Artikel der Rodong Sinmun enthält nur Propaganda und keine überprüfbaren Fakten, daher gibt es nichts zusammenzufassen.",
+    "The editorial note below explains the context.": "Die redaktionelle Anmerkung unten erklärt den Zusammenhang.",
+    "The Rodong Sinmun site loads very slowly and often only in part, so we have not been able to read the text of this article yet. We will add the summary later.": "Die Website der Rodong Sinmun lädt sehr langsam und oft nur teilweise, deshalb konnten wir den Text dieses Artikels noch nicht lesen. Die Zusammenfassung reichen wir nach.",
+    "Propaganda techniques detected": "Erkannte Propagandatechniken",
+    "Found automatically in the text and checked by our editors.": "Automatisch im Text gefunden und von unserer Redaktion geprüft.",
+    "Personality cult": "Personenkult",
+    "The leader is presented as infallible, and every success is credited to him.": "Der Machthaber wird als unfehlbar dargestellt, jeder Erfolg wird ihm zugeschrieben.",
+    "Mobilisation slogans": "Mobilisierungsparolen",
+    "Readers are urged to work harder and follow the Party, with slogans instead of facts.": "Die Leser werden mit Parolen statt Fakten aufgefordert, mehr zu arbeiten und der Partei zu folgen.",
+    "Enemy image": "Feindbild",
+    "Other countries, above all the United States and South Korea, are presented as enemies.": "Andere Länder, vor allem die USA und Südkorea, werden als Feinde dargestellt.",
+    "Triumphalism": "Triumphalismus",
+    "Victories and invincibility are claimed without evidence that can be checked.": "Siege und Unbesiegbarkeit werden ohne überprüfbare Belege behauptet.",
+    "Formulaic state-media language": "Floskeln der Staatsmedien",
+    "Set phrases of state media that praise without giving details that can be checked.": "Feste Formeln der Staatsmedien, die loben, ohne überprüfbare Details zu nennen."
 }

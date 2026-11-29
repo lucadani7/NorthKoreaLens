@@ -10,3 +10,6 @@ Artisan::command('inspire', function () {
 
 // Pull new articles from every source's RSS feed once an hour.
 Schedule::command('feeds:fetch')->hourly()->withoutOverlapping();
+
+// Send Rodong Sinmun posts to the Unspun service again when their text could not be read.
+Schedule::command('posts:unspin')->dailyAt('04:17')->withoutOverlapping();

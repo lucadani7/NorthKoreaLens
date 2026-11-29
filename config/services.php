@@ -36,6 +36,14 @@ return [
     ],
 
     // YouTube Data API v3, for scanning channel uploads (php artisan youtube:backfill).
+    // Rodong Sinmun Unspun: the C# service that separates facts from propaganda in state-media
+    // articles. Without a URL nothing is sent and Rodong posts are imported as before.
+    'unspun' => [
+        'url' => env('UNSPUN_URL'),
+        'token' => env('UNSPUN_TOKEN'),
+        'timeout' => (int) env('UNSPUN_TIMEOUT', 330),
+    ],
+
     'youtube' => [
         'key' => env('YOUTUBE_API_KEY'),
     ],

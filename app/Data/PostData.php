@@ -18,6 +18,8 @@ class PostData extends Data
         public int $id,
         public string $title,
         public ?string $excerpt,
+        /** Set when there is no excerpt: text_not_found (the Rodong Sinmun site did not load) or propaganda_only. */
+        public ?string $noExcerptReason,
         /** Null when there is no original, or when it may not be linked for this visitor. */
         public ?string $originalUrl,
         public ?string $imageUrl,
@@ -28,6 +30,8 @@ class PostData extends Data
         public bool $isPropaganda,
         /** The team's context ("What the article doesn't say"). */
         public ?string $editorialNote,
+        /** @var list<string> Codes of the propaganda techniques found in the text, e.g. personality_cult. */
+        public array $propagandaTechniques,
         /** A short verse or quote shown centred above the text, the same in every language. */
         public ?string $epigraph,
         /** True for team posts with full text, shown on the post page. */
@@ -59,12 +63,14 @@ class PostData extends Data
             id: $post->id,
             title: (string) $post->localized('title', $locale),
             excerpt: $post->localized('excerpt', $locale),
+            noExcerptReason: $post->noExcerptReasonFor($locale),
             originalUrl: $linkAllowed ? $post->original_url : null,
             imageUrl: $region->allows($post->image_url) ? $post->image_url : null,
             imageCredit: $region->allows($post->image_url) ? $post->image_credit : null,
             publishedAt: $post->published_at?->toIso8601String(),
             isPropaganda: $post->isPropaganda(),
             editorialNote: $editorialNote,
+            propagandaTechniques: $post->shownPropagandaTechniques(),
             epigraph: $post->epigraph,
             hasBody: filled($post->body),
             linkWithheld: ! $linkAllowed,

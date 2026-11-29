@@ -22,9 +22,17 @@ use Laravel\Scout\Searchable;
  * @property int $category_id
  * @property string $title
  * @property string|null $excerpt
+ * @property string|null $no_excerpt_reason Why there is no excerpt, told to readers: text_not_found or propaganda_only
  * @property string|null $search_terms
  * @property string|null $body
  * @property string|null $editorial_note
+ * @property list<string>|null $propaganda_techniques Codes from PROPAGANDA_TECHNIQUES, shown to readers
+ * @property string|null $proposed_excerpt Excerpt suggested by the Unspun service, not shown until applied
+ * @property string|null $proposed_editorial_note Editorial note suggested by the Unspun service
+ * @property list<string>|null $proposal_techniques Propaganda techniques the service detected
+ * @property string|null $proposal_status pending, applied, rejected, or unchanged (it matched the post)
+ * @property string|null $proposal_reason Why no excerpt was proposed: text_not_found or propaganda_only
+ * @property Carbon|null $proposal_analyzed_at
  * @property string|null $epigraph A short verse or quote shown above the text, in every language
  * @property string|null $original_url
  * @property string|null $guid
@@ -73,9 +81,13 @@ class Post extends Model
         'category_id',
         'title',
         'excerpt',
+        'no_excerpt_reason',
         'search_terms',
         'body',
         'editorial_note',
+        'propaganda_techniques',
+        'proposed_excerpt',
+        'proposed_editorial_note',
         'epigraph',
         'original_url',
         'guid',
@@ -93,6 +105,9 @@ class Post extends Model
             'source_published_at' => 'datetime',
             'is_nklens_original' => 'boolean',
             'audio_generated_at' => 'datetime',
+            'proposal_techniques' => 'array',
+            'propaganda_techniques' => 'array',
+            'proposal_analyzed_at' => 'datetime',
         ];
     }
 
@@ -269,5 +284,77 @@ class Post extends Model
     public function isOriginalByNkLens(): bool
     {
         return $this->is_nklens_original && $this->source_id === null;
+    }
+
+    /**
+     * Propaganda techniques readers are shown: code => the label the Unspun service sends.
+     * The reader-facing names and explanations live in the interface translations.
+     */
+    public const PROPAGANDA_TECHNIQUES = [
+        'personality_cult' => 'Personality cult & infallible leadership framing',
+        'mobilisation_slogans' => 'Ideological and economic mobilization slogans',
+        'enemy_image' => 'Hostile framing & anti-Western / external adversary rhetoric',
+        'triumphalism' => 'Ideological triumphalism & claimed invincibility',
+        'formulaic_language' => 'Formulaic state-media framing',
+    ];
+
+    /**
+     * The codes of the techniques named by the Unspun service; unknown names are left out.
+     *
+     * @param  array<mixed>|null  $labels
+     * @return list<string>
+     */
+    public static function techniqueCodes(?array $labels): array
+    {
+        $codes = array_flip(self::PROPAGANDA_TECHNIQUES);
+
+        return array_values(array_unique(array_filter(array_map(
+            fn ($label) => is_string($label) ? ($codes[$label] ?? null) : null,
+            $labels ?? [],
+        ))));
+    }
+
+    /**
+     * The techniques shown to readers, in a fixed order.
+     *
+     * @return list<string>
+     */
+    public function shownPropagandaTechniques(): array
+    {
+        return array_values(array_intersect(array_keys(self::PROPAGANDA_TECHNIQUES), (array) $this->propaganda_techniques));
+    }
+
+    /** Reasons for a missing excerpt that readers are told about. */
+    public const NO_EXCERPT_REASONS = ['text_not_found', 'propaganda_only'];
+
+    /**
+     * Copies the Unspun proposal into the excerpt and the editorial note. An empty proposed field
+     * keeps what the post already has. When the post is left without an excerpt, readers are told why.
+     */
+    public function applyProposal(): void
+    {
+        $excerpt = filled($this->proposed_excerpt) ? $this->proposed_excerpt : $this->excerpt;
+
+        $this->forceFill([
+            'excerpt' => $excerpt,
+            'no_excerpt_reason' => blank($excerpt) ? $this->proposal_reason : null,
+            'editorial_note' => filled($this->proposed_editorial_note) ? $this->proposed_editorial_note : $this->editorial_note,
+            // The editor's ticks win; without any, the detected techniques are shown.
+            'propaganda_techniques' => filled($this->propaganda_techniques) ? $this->propaganda_techniques : self::techniqueCodes($this->proposal_techniques),
+            'proposal_status' => 'applied',
+        ])->save();
+    }
+
+    /** Why readers see no excerpt, or null when there is one (in their language or the original). */
+    public function noExcerptReasonFor(string $locale): ?string
+    {
+        return blank($this->localized('excerpt', $locale)) && in_array($this->no_excerpt_reason, self::NO_EXCERPT_REASONS, true)
+            ? $this->no_excerpt_reason
+            : null;
+    }
+
+    public function rejectProposal(): void
+    {
+        $this->forceFill(['proposal_status' => 'rejected'])->save();
     }
 }

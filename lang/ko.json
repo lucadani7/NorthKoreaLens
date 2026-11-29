@@ -268,5 +268,20 @@
     "search.source_types.analysis": "분석 및 연구",
     "search.source_types.testimony": "탈북민 증언",
     "search.source_types.travel_vlog": "여행 브이로거",
-    "search.source_types.state_media": "북한 관영 매체"
+    "search.source_types.state_media": "북한 관영 매체",
+    "This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarise.": "이 노동신문 기사에는 검증할 수 있는 사실 없이 선전만 담겨 있어 요약할 내용이 없습니다.",
+    "The editorial note below explains the context.": "아래 편집자 노트에서 맥락을 설명합니다.",
+    "The Rodong Sinmun site loads very slowly and often only in part, so we have not been able to read the text of this article yet. We will add the summary later.": "노동신문 사이트는 매우 느리게 열리고 일부만 열리는 경우가 많아 아직 이 기사의 본문을 읽지 못했습니다. 요약은 나중에 추가하겠습니다.",
+    "Propaganda techniques detected": "탐지된 선전 기법",
+    "Found automatically in the text and checked by our editors.": "본문에서 자동으로 찾아내고 편집진이 확인했습니다.",
+    "Personality cult": "개인숭배",
+    "The leader is presented as infallible, and every success is credited to him.": "지도자를 오류가 없는 존재로 그리고 모든 성과를 그의 공으로 돌립니다.",
+    "Mobilisation slogans": "동원 구호",
+    "Readers are urged to work harder and follow the Party, with slogans instead of facts.": "사실 대신 구호로 독자에게 더 많이 일하고 당을 따르라고 촉구합니다.",
+    "Enemy image": "적의 이미지",
+    "Other countries, above all the United States and South Korea, are presented as enemies.": "다른 나라, 특히 미국과 한국을 적으로 묘사합니다.",
+    "Triumphalism": "승리주의",
+    "Victories and invincibility are claimed without evidence that can be checked.": "검증할 수 있는 증거 없이 승리와 무적을 주장합니다.",
+    "Formulaic state-media language": "관영 매체의 상투적 표현",
+    "Set phrases of state media that praise without giving details that can be checked.": "검증할 수 있는 세부 내용 없이 찬양만 하는 관영 매체의 정해진 문구입니다."
 }
