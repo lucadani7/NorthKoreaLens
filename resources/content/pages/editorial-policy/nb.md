@@ -75,10 +75,35 @@ Siden 30. desember 2025 har den trykte utgaven av Rodong Sinmun kunnet leses i S
 
 Innlegg skrevet av NK Lens-teamet er merket som våre. Vi sier hvor opplysningene kommer fra, og når noe er usikkert eller ubekreftet, sier vi det rett ut.
 
-Om tysk: Leser du NK Lens på tysk, er det to ord du ikke finner noe sted:
+## Lytte til artiklene
 
-- **«Führer»**, fordi det minner om Adolf Hitler, den nazistiske diktatoren. Om Kim-familien bruker vi i stedet «Machthaber» («de som har makten»), og temaet Ledere heter «Staatsführung» («statsledelse»).
-- **«Anschluss»**, fordi det minner om Nazi-Tysklands anneksjon av Østerrike i 1938. Om Japans annektering av Korea skriver vi «Annexion».
+Innlegg skrevet av NK Lens-redaksjonen finnes også som lydversjon, på hvert språk de publiseres på.
+
+### Hvorfor vi gjør det
+
+For at lesere som har vanskelig for å lese på skjermen, for eksempel blinde eller svaksynte eller personer med dysleksi, også skal kunne følge historien, og for at alle skal kunne lytte på farten.
+
+### Hvilke innlegg som har lyd
+
+- **Innlegg fra NK Lens-redaksjonen:** ja, på hvert språk.
+- **Artikler fra andre nettsteder:** nei. Vi viser bare tittelen og sammendraget, og teksten tilhører dem. Noen av disse kildene publiserer videoer på YouTube, som vi viser på innleggene deres; andre tilbyr lyd bare til abonnenter.
+- **Rodong Sinmun:** nei. Rodong Sinmun har ingen lydversjon i det hele tatt, og vi vil heller ikke lage en: Lest av en varm og vennlig stemme ville propaganda høres ut som reklame for seg selv. I Pyongyang leser en offisiell programleder uansett med mer patos enn Google noen gang kunne klart.
+
+### Hva du hører
+
+- tittelen, mottoet hvis det finnes, og teksten;
+- tabeller, lest rad for rad;
+- når et innlegg siterer vulgært språk, først en kort advarsel.
+
+### Slik lages lyden
+
+- **Teksten** leses av syntetiske stemmer fra Google Cloud Text-to-Speech, én fast stemme per språk.
+- **Mottoer** resiteres på sitt eget språk av Gemini-TTS fra Google, med rytmen til et vers.
+- Ingen innleser spiller inn artiklene: All lyden lages av en datamaskin.
+
+### Personvernet ditt
+
+Lyden lages én gang, på serveren vår, når et innlegg publiseres eller endres, og lagres som en vanlig MP3-fil. Når du trykker på avspilling, lytter du til den filen fra NK Lens, så Google får aldri vite hvem som lytter.
 
 ## Søk
 
@@ -114,8 +139,47 @@ Ulempen: Du forlater NK Lens for å lese svaret, og kvaliteten avhenger av assis
 
 Noen av dem som snakker om Nord-Korea, setter seg selv eller familien sin i fare. Vi publiserer ikke opplysninger som kan identifisere en avhopper eller slektningene deres uten samtykke. Profiler på NK Lens kan bruke et pseudonym, og vi viser ikke hvor leserne befinner seg.
 
+## Språk og konvensjoner
+
+Hver artikkel på NK Lens publiseres på 13 språk. Noen regler gjelder for alle, og hvert språk har også noen egne.
+
+### På alle språk
+
+- Vi skriver aldri bare «Korea» om ett av de to landene: Vi sier Nord-Korea eller Sør-Korea, og Den koreanske halvøy om helheten. «Korea» alene betyr bare landet før delingen i 1948, for eksempel Korea under japansk styre. Egennavn beholder sin vanlige form, som Koreakrigen eller Koreas arbeiderparti.
+- Koreanske navn skrives uten bindestrek, i den formen hvert språk allerede bruker: Kim Il Sung, Kim Jong Il, Kim Jong Un.
+- Århundrer skrives med arabiske tall, aldri med romertall.
+- Ord deles aldri ved linjeslutt: Et ord som ikke får plass, flyttes helt til neste linje, også et ord med bindestrek.
+- Hver påstand har en kilde, oppført under artikkelen.
+
+### Språk for språk
+
+- **English:** amerikansk engelsk, i rettskrivning (color, recognize) og datoer (July 27, 1953). Ett unntak: football, ikke soccer (se nedenfor).
+- **Română:** Phenian; Peninsula Coreeană; vi tiltaler leseren med «tu».
+- **한국어:** sørkoreansk standard (북한, 남한); nordkoreanske institusjoner beholder sin egen skrivemåte, for eksempel 로동신문.
+- **Deutsch:** «du»; Pjöngjang; «Kollektivschuld» i stedet for «Sippenhaft»; og to ord vi aldri bruker (se nedenfor).
+- **Français:** «vous».
+- **Español:** «tú»; Pionyang; «compañeros», ikke «camaradas».
+- **Italiano:** «tu».
+- **Português:** brasiliansk portugisisk, med «você»; «companheiros», ikke «camaradas».
+- **Türkçe:** «sen»; koreanske navn som begynner på I, får İ med prikk, slik tyrkiske lesere forventer: Kim İl Sung, Kim Jong İl.
+- **Norsk:** bokmål, med «du».
+- **Русский:** «вы»; Ким Ир Сен, Ким Чен Ир, Ким Чен Ын; «Нодон синмун».
+- **Українська:** «ви»; Кім Ір Сен, Кім Чен Ір, Кім Чен Ин; «Нодон синмун».
+- **Magyar:** «te»; Phenjan; Kim Ir Szen, Kim Dzsong Il, Kim Dzsong Un; Rodong Szinmun.
+
+### Football, ikke soccer
+
+Med ett unntak: Vi skriver **football**, ikke soccer. NK Lens er skrevet for lesere over hele verden, og nesten overalt heter spillet football; slik omtaler også organisasjonene som styrer det, FIFA og Det asiatiske fotballforbundet, der Nord-Koreas lag spiller, det. På amerikansk engelsk betyr «football» som regel en annen idrett, så når vi mener amerikansk fotball, sier vi det tydelig.
+
+### To ord vi unngår på tysk
+
+Om tysk: Leser du NK Lens på tysk, er det to ord du ikke finner noe sted:
+
+- **«Führer»**, fordi det minner om Adolf Hitler, den nazistiske diktatoren. Om Kim-familien bruker vi i stedet «Machthaber» («de som har makten»), og temaet Ledere heter «Staatsführung» («statsledelse»).
+- **«Anschluss»**, fordi det minner om Nazi-Tysklands anneksjon av Østerrike i 1938. Om Japans annektering av Korea skriver vi «Annexion».
+
 ## Rettelser
 
 Når vi tar feil, retter vi det og sier hva vi har endret. Hvis du ser en feil, si fra til oss; en kontaktadresse kommer snart her.
 
-_Sist oppdatert: 29. november 2026._
+_Sist oppdatert: 30. november 2026._

@@ -20,6 +20,10 @@ function cells(line: string): string[] {
         .map((cell) => cell.trim());
 }
 
+/** Every cell has a line on its right, except the last one in the row, which sits on the outline. */
+const CELL =
+    'border-r border-slate-400 px-3 py-2 last:border-r-0 dark:border-slate-600';
+
 /**
  * A comparison table inside an article: the first row is the heading, a "|---|" row is skipped,
  * and the first cell of every other row names it. Wide tables scroll sideways on small screens.
@@ -36,15 +40,15 @@ export default function ArticleTable({ text }: { text: string }) {
     const [headings = [], ...body] = rows;
 
     return (
-        <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+        <div className="overflow-x-auto rounded-lg border border-slate-500 dark:border-slate-500">
             <table className="w-full border-collapse text-left text-[15px] leading-snug">
-                <thead className="bg-slate-100 dark:bg-slate-800">
+                <thead className="border-b-2 border-slate-500 bg-slate-100 dark:border-slate-500 dark:bg-slate-800">
                     <tr>
                         {headings.map((heading, index) => (
                             <th
                                 key={index}
                                 scope="col"
-                                className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100"
+                                className={`${CELL} font-semibold text-slate-900 dark:text-slate-100`}
                             >
                                 <KeepHyphenated text={heading} />
                             </th>
@@ -55,19 +59,19 @@ export default function ArticleTable({ text }: { text: string }) {
                     {body.map((row, rowIndex) => (
                         <tr
                             key={rowIndex}
-                            className="border-t border-slate-200 align-top dark:border-slate-700"
+                            className="border-t border-slate-400 align-top even:bg-slate-50 dark:border-slate-600 dark:even:bg-slate-800/40"
                         >
                             {row.map((cell, cellIndex) =>
                                 cellIndex === 0 ? (
                                     <th
                                         key={cellIndex}
                                         scope="row"
-                                        className="px-3 py-2 font-semibold text-slate-900 dark:text-slate-100"
+                                        className={`${CELL} font-semibold text-slate-900 dark:text-slate-100`}
                                     >
                                         <KeepHyphenated text={cell} />
                                     </th>
                                 ) : (
-                                    <td key={cellIndex} className="px-3 py-2">
+                                    <td key={cellIndex} className={CELL}>
                                         <KeepHyphenated text={cell} />
                                     </td>
                                 ),

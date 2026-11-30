@@ -9,5 +9,5 @@ return [
 En 2019, des médias espagnols et NK News ont rapporté qu\'il pourrait avoir des liens avec Free Joseon, le groupe accusé de l\'intrusion, cette année-là, dans l\'ambassade nord-coréenne à Madrid. L\'ambassade a depuis fermé, en 2023. Nous n\'avons trouvé aucune information indiquant qu\'il ait été officiellement inculpé ou condamné. NK Lens le considère comme innocent jusqu\'à preuve du contraire.',
     'haihui-in-doi' => 'HaiHui în doi est une chaîne YouTube roumaine consacrée au voyage. C\'est d\'elle qu\'est partie l\'idée de NK Lens.
 
-En Corée du Nord, les touristes ne se promènent pas seuls : Andreia et Ionuț sont passés par une agence accréditée, accompagnés de guides officiels. Ce que vous voyez dans les vidéos, c\'est ce qu\'on leur a permis de voir.',
+En Corée du Nord, les touristes ne se promènent pas seuls : Andreia et Ionuț sont passés par une agence accréditée, accompagnés de guides officiels. Ce que vous voyez dans les vidéos, c\'est ce qu\'on leur a permis de voir.',
 ];

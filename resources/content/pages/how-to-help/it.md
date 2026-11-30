@@ -8,7 +8,7 @@ Il modo più semplice per aiutare è leggere NK Lens e condividere gli articoli 
 
 ## Segnalaci gli errori
 
-Se una traduzione suona strana, un’etichetta sembra ingiusta o a un articolo manca il contesto, faccelo sapere. Le correzioni dei lettori rendono il sito migliore per tutti.
+Se una traduzione suona strana, un'etichetta sembra ingiusta o a un articolo manca il contesto, faccelo sapere. Le correzioni dei lettori rendono il sito migliore per tutti.
 
 ## Aiuta con le traduzioni
 

@@ -75,10 +75,35 @@ Desde 30 de dezembro de 2025, a edição impressa do Rodong Sinmun pode ser lida
 
 As publicações escritas pela equipe do NK Lens são identificadas como nossas. Dizemos de onde vêm nossas informações e, quando algo é incerto ou não confirmado, dizemos isso claramente.
 
-Sobre o alemão: se você ler o NK Lens em alemão, há duas palavras que não vai encontrar em lugar nenhum:
+## Ouvir os artigos
 
-- **“Führer”**, porque lembra Adolf Hitler, o ditador nazista. Para os Kim usamos no lugar “Machthaber” (“os que detêm o poder”), e o tema Líderes se chama “Staatsführung” (“liderança do Estado”).
-- **“Anschluss”**, porque lembra a anexação da Áustria pela Alemanha nazista em 1938. Para a anexação da Coreia pelo Japão escrevemos “Annexion”.
+As publicações escritas pela equipe do NK Lens também têm uma versão em áudio, em cada idioma em que saem.
+
+### Por que fazemos isso
+
+Para que os leitores que têm dificuldade de ler na tela, por exemplo pessoas cegas ou com baixa visão ou com dislexia, também possam acompanhar a história, e para que qualquer pessoa possa ouvir em movimento.
+
+### Quais publicações têm áudio
+
+- **Publicações da equipe do NK Lens:** sim, em cada idioma.
+- **Artigos de outros sites:** não. Mostramos só o título e o resumo, e o texto pertence a eles. Algumas dessas fontes publicam vídeos no YouTube, que mostramos nas publicações delas; outras oferecem áudio só para assinantes.
+- **O Rodong Sinmun:** não. O Rodong Sinmun não tem nenhuma versão em áudio, e nós também não queremos fazer uma: lida por uma voz calorosa e simpática, a propaganda soaria como um anúncio de si mesma. Em Pyongyang, um locutor oficial lê, de qualquer forma, com mais emoção do que o Google conseguiria.
+
+### O que você ouve
+
+- o título, a epígrafe, se houver, e o texto;
+- as tabelas, lidas linha por linha;
+- quando uma publicação cita linguagem vulgar, primeiro um breve aviso.
+
+### Como o áudio é feito
+
+- **O texto** é lido por vozes sintéticas do Google Cloud Text-to-Speech, uma voz fixa para cada idioma.
+- **As epígrafes** são recitadas no próprio idioma pelo Gemini-TTS, do Google, com o ritmo de um verso.
+- Nenhum locutor grava os artigos: todo o áudio é gerado por computador.
+
+### A sua privacidade
+
+O áudio é criado uma única vez, no nosso servidor, quando uma publicação é publicada ou alterada, e salvo como um arquivo MP3 comum. Quando você aperta o play, ouve esse arquivo a partir do NK Lens, então o Google nunca fica sabendo quem está ouvindo.
 
 ## Pesquisa
 
@@ -114,8 +139,47 @@ A desvantagem: você sai do NK Lens para ler a resposta, e a qualidade dela depe
 
 Algumas pessoas que falam sobre a Coreia do Norte colocam a si mesmas ou suas famílias em risco. Não publicamos detalhes que possam identificar um desertor ou seus parentes sem o consentimento deles. Os perfis no NK Lens podem usar um pseudônimo, e não mostramos a localização dos leitores.
 
+## Idiomas e convenções
+
+Cada artigo do NK Lens é publicado em 13 idiomas. Algumas regras valem para todos, e cada idioma tem também algumas próprias.
+
+### Em todos os idiomas
+
+- Nunca escrevemos só “Coreia” para um dos dois países: dizemos Coreia do Norte ou Coreia do Sul, e península coreana para o conjunto. “Coreia” sozinha indica só o país anterior à divisão de 1948, por exemplo a Coreia sob domínio japonês. Os nomes próprios mantêm a forma de costume, como a Guerra da Coreia ou o Partido dos Trabalhadores da Coreia.
+- Os nomes coreanos são escritos sem hífen, na forma que cada idioma já usa: Kim Il Sung, Kim Jong Il, Kim Jong Un.
+- Os séculos são escritos em algarismos arábicos, nunca romanos.
+- As palavras nunca são separadas em sílabas no fim da linha: uma palavra que não cabe passa inteira para a linha seguinte, e o mesmo vale para uma palavra com hífen.
+- Cada afirmação tem uma fonte, indicada embaixo do artigo.
+
+### Idioma por idioma
+
+- **English:** inglês americano, na ortografia (color, recognize) e nas datas (July 27, 1953). Uma exceção: football, não soccer (veja abaixo).
+- **Română:** Phenian; Peninsula Coreeană; tratamos o leitor por “tu”.
+- **한국어:** o padrão sul-coreano (북한, 남한); as instituições norte-coreanas mantêm a grafia própria, como 로동신문.
+- **Deutsch:** “du”; Pjöngjang; “Kollektivschuld” em vez de “Sippenhaft”; e duas palavras que nunca usamos (veja abaixo).
+- **Français:** “vous”.
+- **Español:** “tú”; Pionyang; “compañeros”, não “camaradas”.
+- **Italiano:** “tu”.
+- **Português:** português do Brasil, com “você”; “companheiros”, não “camaradas”.
+- **Türkçe:** “sen”; os nomes coreanos que começam com I recebem o İ com ponto, como os leitores turcos esperam: Kim İl Sung, Kim Jong İl.
+- **Norsk:** bokmål, com “du”.
+- **Русский:** “вы”; Ким Ир Сен, Ким Чен Ир, Ким Чен Ын; «Нодон синмун».
+- **Українська:** “ви”; Кім Ір Сен, Кім Чен Ір, Кім Чен Ин; «Нодон синмун».
+- **Magyar:** “te”; Phenjan; Kim Ir Szen, Kim Dzsong Il, Kim Dzsong Un; Rodong Szinmun.
+
+### Football, não soccer
+
+Com uma única exceção: escrevemos **football**, não soccer. O NK Lens é escrito para leitores do mundo todo, e quase em toda parte esse esporte se chama football; é também o nome usado pelas entidades que o organizam, a FIFA e a Confederação Asiática de Futebol, na qual joga a seleção da Coreia do Norte. No inglês americano, “football” costuma indicar outro esporte, então, quando falamos de futebol americano, dizemos isso com todas as letras.
+
+### Duas palavras que evitamos em alemão
+
+Sobre o alemão: se você ler o NK Lens em alemão, há duas palavras que não vai encontrar em lugar nenhum:
+
+- **“Führer”**, porque lembra Adolf Hitler, o ditador nazista. Para os Kim usamos no lugar “Machthaber” (“os que detêm o poder”), e o tema Líderes se chama “Staatsführung” (“liderança do Estado”).
+- **“Anschluss”**, porque lembra a anexação da Áustria pela Alemanha nazista em 1938. Para a anexação da Coreia pelo Japão escrevemos “Annexion”.
+
 ## Correções
 
 Quando erramos, corrigimos e dizemos o que mudamos. Se você notar um erro, nos avise; em breve um endereço de contato aparecerá aqui.
 
-_Última atualização: 29 de novembro de 2026._
+_Última atualização: 30 de novembro de 2026._

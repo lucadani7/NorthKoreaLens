@@ -75,10 +75,35 @@ Seit dem 30. Dezember 2025 kann die gedruckte Rodong Sinmun in Südkorea ohne be
 
 Beiträge des NK-Lens-Teams sind als unsere gekennzeichnet. Wir sagen, woher unsere Informationen stammen, und wenn etwas unsicher oder unbestätigt ist, sagen wir das klar.
 
-Ein Wort zur Sprache: Zwei Wörter kommen auf NK Lens nirgends vor:
+## Artikel anhören
 
-- **„Führer“**, weil es an Adolf Hitler erinnert, den nationalsozialistischen Diktator. Für die Kims schreiben wir stattdessen „Machthaber“, und das Thema zu Nordkoreas Spitze heißt bei uns „Staatsführung“.
-- **„Anschluss“**, weil es an die Angliederung Österreichs an das nationalsozialistische Deutschland 1938 erinnert. Für Japans Übernahme Koreas schreiben wir „Annexion“.
+Beiträge des NK-Lens-Teams gibt es auch als Audioversion, in jeder Sprache, in der sie erscheinen.
+
+### Warum wir das machen
+
+Damit auch Leserinnen und Leser, denen das Lesen am Bildschirm schwerfällt, etwa blinde oder sehbehinderte Menschen oder Menschen mit Legasthenie, der Geschichte folgen können, und damit alle unterwegs zuhören können.
+
+### Welche Beiträge eine Audioversion haben
+
+- **Beiträge des NK-Lens-Teams:** ja, in jeder Sprache.
+- **Artikel anderer Websites:** nein. Wir zeigen nur ihren Titel und ihre Zusammenfassung, der Text gehört ihnen. Manche dieser Quellen veröffentlichen Videos auf YouTube, die wir bei ihren Beiträgen zeigen; andere bieten Audio nur für Abonnenten an.
+- **Rodong Sinmun:** nein. Rodong Sinmun hat überhaupt keine Audioversion, und wir wollen auch keine machen: Von einer warmen, freundlichen Stimme vorgelesen, klänge Propaganda wie Werbung für sich selbst. In Pjöngjang liest ein offizieller Sprecher ohnehin mit mehr Pathos, als Google es je könnte.
+
+### Was du hörst
+
+- den Titel, das Motto, falls es eines gibt, und den Text;
+- Tabellen, Zeile für Zeile vorgelesen;
+- wenn ein Beitrag vulgäre Sprache zitiert, zuerst einen kurzen Hinweis.
+
+### Wie die Audioversion entsteht
+
+- **Den Text** lesen synthetische Stimmen von Google Cloud Text-to-Speech, eine feste Stimme pro Sprache.
+- **Mottos** trägt Gemini-TTS von Google in ihrer eigenen Sprache vor, im Rhythmus eines Verses.
+- Kein Sprecher nimmt die Artikel auf: Der ganze Ton wird von einem Computer erzeugt.
+
+### Deine Privatsphäre
+
+Die Audiodatei entsteht einmal, auf unserem Server, wenn ein Beitrag veröffentlicht oder geändert wird, und wird als gewöhnliche MP3-Datei gespeichert. Wenn du auf Play drückst, hörst du diese Datei von NK Lens, Google erfährt also nie, wer zuhört.
 
 ## Suche
 
@@ -114,8 +139,47 @@ Der Nachteil: Du verlässt NK Lens, um die Antwort zu lesen, und ihre Qualität 
 
 Manche Menschen, die über Nordkorea sprechen, bringen sich selbst oder ihre Familien in Gefahr. Wir veröffentlichen keine Angaben, durch die geflüchtete Menschen oder ihre Angehörigen ohne deren Zustimmung erkannt werden könnten. Profile auf NK Lens können ein Pseudonym verwenden, und wir zeigen nicht, wo sich Leserinnen und Leser befinden.
 
+## Sprachen und Konventionen
+
+Jeder Artikel auf NK Lens erscheint in 13 Sprachen. Einige Regeln gelten für alle, und jede Sprache hat ein paar eigene.
+
+### In allen Sprachen
+
+- Wir schreiben nie einfach „Korea“ für eines der beiden Länder: Wir sagen Nordkorea oder Südkorea und für das Ganze die Koreanische Halbinsel. „Korea“ allein meint nur das Land vor der Teilung von 1948, etwa Korea unter japanischer Herrschaft. Eigennamen behalten ihre übliche Form, etwa Koreakrieg oder Partei der Arbeit Koreas.
+- Koreanische Namen schreiben wir ohne Bindestrich, in der Form, die die jeweilige Sprache schon verwendet: Kim Il Sung, Kim Jong Il, Kim Jong Un.
+- Jahrhunderte schreiben wir mit arabischen Ziffern, nie mit römischen.
+- Wörter werden am Zeilenende nie getrennt: Ein Wort, das nicht mehr passt, rückt ganz in die nächste Zeile, auch ein Wort mit Bindestrich.
+- Jede Aussage hat eine Quelle, die unter dem Artikel steht.
+
+### Sprache für Sprache
+
+- **English:** amerikanisches Englisch, bei der Schreibung (color, recognize) und bei Datumsangaben (July 27, 1953). Eine Ausnahme: football, nicht soccer (siehe unten).
+- **Română:** Phenian; Peninsula Coreeană; wir sprechen die Leser mit „tu“ an.
+- **한국어:** der südkoreanische Standard (북한, 남한); nordkoreanische Institutionen behalten ihre eigene Schreibung, etwa 로동신문.
+- **Deutsch:** „du“; Pjöngjang; „Kollektivschuld“ statt „Sippenhaft“; und zwei Wörter, die wir nie verwenden (siehe unten).
+- **Français:** „vous“.
+- **Español:** „tú“; Pionyang; „compañeros“, nicht „camaradas“.
+- **Italiano:** „tu“.
+- **Português:** brasilianisches Portugiesisch, mit „você“; „companheiros“, nicht „camaradas“.
+- **Türkçe:** „sen“; koreanische Namen, die mit I beginnen, bekommen das İ mit Punkt, wie es türkische Leser erwarten: Kim İl Sung, Kim Jong İl.
+- **Norsk:** Bokmål, mit „du“.
+- **Русский:** „вы“; Ким Ир Сен, Ким Чен Ир, Ким Чен Ын; «Нодон синмун».
+- **Українська:** „ви“; Кім Ір Сен, Кім Чен Ір, Кім Чен Ин; «Нодон синмун».
+- **Magyar:** „te“; Phenjan; Kim Ir Szen, Kim Dzsong Il, Kim Dzsong Un; Rodong Szinmun.
+
+### Football, nicht soccer
+
+Mit einer Ausnahme: Wir schreiben **football**, nicht soccer. NK Lens ist für Leserinnen und Leser auf der ganzen Welt geschrieben, und fast überall heißt das Spiel football; so nennen es auch die Verbände, die es organisieren, die FIFA und die Asiatische Fußball-Konföderation, in der Nordkoreas Mannschaft spielt. Im amerikanischen Englisch meint „football“ meist eine andere Sportart; wenn wir American Football meinen, sagen wir das ausdrücklich.
+
+### Zwei Wörter, die wir im Deutschen vermeiden
+
+Ein Wort zur Sprache: Zwei Wörter kommen auf NK Lens nirgends vor:
+
+- **„Führer“**, weil es an Adolf Hitler erinnert, den nationalsozialistischen Diktator. Für die Kims schreiben wir stattdessen „Machthaber“, und das Thema zu Nordkoreas Spitze heißt bei uns „Staatsführung“.
+- **„Anschluss“**, weil es an die Angliederung Österreichs an das nationalsozialistische Deutschland 1938 erinnert. Für Japans Übernahme Koreas schreiben wir „Annexion“.
+
 ## Korrekturen
 
 Wenn wir einen Fehler machen, korrigieren wir ihn und sagen, was wir geändert haben. Wenn dir ein Fehler auffällt, sag es uns bitte; eine Kontaktadresse erscheint hier bald.
 
-_Zuletzt aktualisiert: 29. November 2026._
+_Zuletzt aktualisiert: 30. November 2026._

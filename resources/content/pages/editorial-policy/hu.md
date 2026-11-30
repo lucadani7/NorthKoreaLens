@@ -75,10 +75,35 @@ Az országodat csak az internetkapcsolatodból ismerjük: ez az országot mondja
 
 Az NK Lens csapata által írt bejegyzéseket a sajátunkként jelöljük. Megmondjuk, honnan származik az információ, és ha valami bizonytalan vagy nincs megerősítve, ezt egyenesen kimondjuk.
 
-A német változatról: ha németül olvasod az NK Lenst, két szót sehol sem találsz:
+## A cikkek meghallgatása
 
-- **„Führer”**, mert Adolf Hitlerre, a náci diktátorra emlékeztet. A Kimekre helyette a „Machthaber” („akiknél a hatalom van”) szót használjuk, az Államvezetés téma pedig németül „Staatsführung” („államvezetés”).
-- **„Anschluss”**, mert Ausztria 1938-as bekebelezésére emlékeztet a náci Németország által. Korea japán annektálására az „Annexion” szót használjuk.
+Az NK Lens szerkesztősége által írt bejegyzéseknek hangos változata is van, minden nyelven, amelyen megjelennek.
+
+### Miért csináljuk
+
+Hogy azok az olvasók is követhessék a történetet, akiknek nehéz a képernyőről olvasni, például a vakok, a gyengénlátók vagy a diszlexiások, és hogy bárki hallgathassa útközben is.
+
+### Mely bejegyzéseknek van hangos változata
+
+- **Az NK Lens szerkesztőségének bejegyzései:** igen, minden nyelven.
+- **Más oldalak cikkei:** nem. Csak a címüket és az összefoglalójukat mutatjuk, a szöveg az övék. Ezek közül a források közül néhány YouTube-videókat tesz közzé, amelyeket a bejegyzéseiknél megjelenítünk; mások csak az előfizetőiknek kínálnak hanganyagot.
+- **A Rodong Szinmun:** nem. A Rodong Szinmunnak egyáltalán nincs hangos változata, és mi sem akarunk készíteni: meleg, barátságos hangon felolvasva a propaganda úgy hangzana, mintha saját magát reklámozná. Phenjanban egy hivatalos bemondó amúgy is nagyobb átéléssel olvas, mint amire a Google valaha képes lenne.
+
+### Mit hallasz
+
+- a címet, a mottót, ha van, és a szöveget;
+- a táblázatokat, soronként felolvasva;
+- ha egy bejegyzés trágár szöveget idéz, előbb egy rövid figyelmeztetést.
+
+### Hogyan készül a hanganyag
+
+- **A szöveget** a Google Cloud Text-to-Speech szintetikus hangjai olvassák, nyelvenként egy állandó hanggal.
+- **A mottókat** a Google Gemini-TTS-e mondja el a saját nyelvükön, a vers ritmusával.
+- A cikkeket nem bemondó olvassa fel: a hangot teljes egészében számítógép állítja elő.
+
+### Az adataid védelme
+
+A hangfájl egyszer készül el, a saját szerverünkön, amikor egy bejegyzés megjelenik vagy módosul, és közönséges MP3-fájlként tároljuk. Amikor megnyomod a lejátszást, ezt a fájlt hallgatod az NK Lensről, így a Google soha nem tudja meg, ki hallgatja.
 
 ## Keresés
 
@@ -114,8 +139,47 @@ A hátránya: a válasz elolvasásához elhagyod az NK Lenst, és a minősége a
 
 Az Észak-Koreáról beszélők közül néhányan önmagukat vagy a családjukat veszélyeztetik. Hozzájárulás nélkül nem teszünk közzé olyan részleteket, amelyekből egy menekült vagy a rokonai azonosíthatók. Az NK Lensen a profilokban álnév is használható, és nem mutatjuk az olvasók tartózkodási helyét.
 
+## Nyelvek és írásmódok
+
+Az NK Lens minden cikke 13 nyelven jelenik meg. Néhány szabály mindegyikre érvényes, és minden nyelvnek van néhány sajátja is.
+
+### Minden nyelven
+
+- A két ország egyikére soha nem írunk egyszerűen „Koreát”: Észak-Koreát vagy Dél-Koreát mondunk, az egészre pedig a Koreai-félszigetet. Önmagában a „Korea” csak az 1948-as kettéosztás előtti országot jelenti, például a japán uralom alatti Koreát. A tulajdonnevek megtartják szokásos alakjukat, például a koreai háború vagy a Koreai Munkapárt.
+- A koreai neveket kötőjel nélkül írjuk, abban a formában, amelyet az adott nyelv már használ: Kim Ir Szen, Kim Dzsong Il, Kim Dzsong Un.
+- Az évszázadokat arab számmal írjuk, soha nem rómaival.
+- A szavakat a sor végén soha nem választjuk el: ami nem fér ki, egészben kerül a következő sorba, a kötőjeles szavak is.
+- Minden állításnak van forrása, amelyet a cikk alatt tüntetünk fel.
+
+### Nyelvenként
+
+- **English:** amerikai angol, a helyesírásban (color, recognize) és a dátumokban (July 27, 1953). Egy kivétel: football, nem soccer (lásd lent).
+- **Română:** Phenian; Peninsula Coreeană; az olvasót „tu”-nak szólítjuk.
+- **한국어:** a dél-koreai norma (북한, 남한); az észak-koreai intézmények megtartják saját írásmódjukat, például 로동신문.
+- **Deutsch:** „du”; Pjöngjang; „Sippenhaft” helyett „Kollektivschuld”; és két szó, amelyet soha nem használunk (lásd lent).
+- **Français:** „vous”.
+- **Español:** „tú”; Pionyang; „compañeros”, nem „camaradas”.
+- **Italiano:** „tu”.
+- **Português:** brazíliai portugál, „você”-vel; „companheiros”, nem „camaradas”.
+- **Türkçe:** „sen”; az I-vel kezdődő koreai nevek pontos İ-t kapnak, ahogy a török olvasók megszokták: Kim İl Sung, Kim Jong İl.
+- **Norsk:** bokmål, „du”-val.
+- **Русский:** „вы”; Ким Ир Сен, Ким Чен Ир, Ким Чен Ын; «Нодон синмун».
+- **Українська:** „ви”; Кім Ір Сен, Кім Чен Ір, Кім Чен Ин; «Нодон синмун».
+- **Magyar:** „te”; Phenjan; Kim Ir Szen, Kim Dzsong Il, Kim Dzsong Un; Rodong Szinmun.
+
+### Football, nem soccer
+
+Egyetlen kivétellel: **football**-t írunk, nem soccert. Az NK Lens a világ minden táján élő olvasóknak készül, és szinte mindenhol football a játék neve; így nevezik a szervező testületek is, a FIFA és az Ázsiai Labdarúgó-szövetség, amelyben Észak-Korea csapata játszik. Az amerikai angolban a „football” általában egy másik sportot jelent, ezért amikor amerikai futballról beszélünk, ezt külön jelezzük.
+
+### Két szó, amelyet a németben kerülünk
+
+A német változatról: ha németül olvasod az NK Lenst, két szót sehol sem találsz:
+
+- **„Führer”**, mert Adolf Hitlerre, a náci diktátorra emlékeztet. A Kimekre helyette a „Machthaber” („akiknél a hatalom van”) szót használjuk, az Államvezetés téma pedig németül „Staatsführung” („államvezetés”).
+- **„Anschluss”**, mert Ausztria 1938-as bekebelezésére emlékeztet a náci Németország által. Korea japán annektálására az „Annexion” szót használjuk.
+
 ## Helyesbítések
 
 Ha hibázunk, kijavítjuk, és megírjuk, mit változtattunk. Ha hibát veszel észre, kérjük, szólj nekünk; az elérhetőségünk hamarosan itt lesz.
 
-_Utolsó frissítés: 2026. november 29._
+_Utolsó frissítés: 2026. november 30._

@@ -42,6 +42,7 @@ class HandleInertiaRequests extends Middleware
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
             'locales' => $this->locales(),
+            'languageChoice' => fn () => $this->languageChoice($request),
             // Interface strings of the current language (lang/{locale}.json), keyed by the English text.
             'translations' => fn () => app('translator')->getLoader()->load(app()->getLocale(), '*', '*'),
             // Feed sections for the phone menu, which is on every public page.
@@ -51,6 +52,54 @@ class HandleInertiaRequests extends Middleware
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /**
+     * Whether the visitor still has to pick a language. New visitors are asked once, on a screen
+     * that lists all the languages alike, instead of being dropped into the default (Romanian):
+     * nobody forgets to switch, and nobody is pushed into a language they did not want.
+     * The browser's language is only a suggestion, shown first; it is never applied on its own.
+     *
+     * @return array{chosen: bool, suggested: string|null, prompts: array<string, string>}
+     */
+    private function languageChoice(Request $request): array
+    {
+        /** @var array<string, string> $supported */
+        $supported = config('locales.supported');
+        $saved = $request->cookie(config('locales.cookie'));
+        $chosen = $request->user()?->preferredLocale() !== null
+            || (is_string($saved) && array_key_exists($saved, $supported));
+
+        if ($chosen) {
+            return ['chosen' => true, 'suggested' => null, 'prompts' => []];
+        }
+
+        /** @var array<string, string> $prompts */
+        $prompts = config('locales.prompts');
+
+        return ['chosen' => false, 'suggested' => $this->browserLanguage($request), 'prompts' => $prompts];
+    }
+
+    /**
+     * The first of the browser's languages, in its order of preference, that NK Lens speaks.
+     * Only the main language counts ("pt-BR" is Portuguese); Norwegian browsers may send "no"
+     * or "nn", which get the Bokmål interface. None, when the browser asks for none of ours.
+     */
+    private function browserLanguage(Request $request): ?string
+    {
+        /** @var array<string, string> $supported */
+        $supported = config('locales.supported');
+
+        foreach ($request->getLanguages() as $language) {
+            $code = strtolower(strtok(str_replace('-', '_', $language), '_') ?: '');
+            $code = in_array($code, ['no', 'nn'], true) ? 'nb' : $code;
+
+            if (array_key_exists($code, $supported)) {
+                return $code;
+            }
+        }
+
+        return null;
     }
 
     /**

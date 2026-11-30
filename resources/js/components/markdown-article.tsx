@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { useEffect, useRef } from 'react';
+import KeepHyphenated from '@/components/keep-hyphenated';
 import SectionsLayout from '@/components/sections-layout';
 import { useTranslation } from '@/hooks/use-translation';
 import { warningBox } from '@/lib/warning-colors';
@@ -81,7 +82,7 @@ export default function MarkdownArticle({ page, children, afterIntro }: Props) {
                         lang={page.locale}
                         className="font-display text-3xl leading-tight font-bold sm:text-4xl"
                     >
-                        {page.title}
+                        <KeepHyphenated text={page.title} />
                     </h1>
 
                     <div ref={bodyRef} lang={page.locale}>

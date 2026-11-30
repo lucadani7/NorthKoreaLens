@@ -53,6 +53,65 @@ class LocaleTest extends TestCase
             );
     }
 
+    public function test_new_visitors_are_asked_to_choose_with_their_browser_language_suggested(): void
+    {
+        $this->withHeader('Accept-Language', 'de-DE,de;q=0.9,en;q=0.8')
+            ->get(route('home'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('languageChoice.chosen', false)
+                ->where('languageChoice.suggested', 'de')
+                ->where('languageChoice.prompts.de', 'Wähle deine Sprache')
+                ->has('languageChoice.prompts', count(config('locales.supported')))
+            );
+    }
+
+    public function test_no_language_is_suggested_when_the_browser_sends_none_we_have(): void
+    {
+        foreach (['ja-JP,ja;q=0.9', 'zh-CN', ''] as $header) {
+            $this->withHeader('Accept-Language', $header)
+                ->get(route('home'))
+                ->assertInertia(fn (Assert $page) => $page
+                    ->where('languageChoice.chosen', false)
+                    ->where('languageChoice.suggested', null)
+                );
+        }
+    }
+
+    public function test_norwegian_browsers_get_bokmal_suggested(): void
+    {
+        foreach (['no', 'nb-NO', 'nn'] as $header) {
+            $this->withHeader('Accept-Language', $header)
+                ->get(route('home'))
+                ->assertInertia(fn (Assert $page) => $page->where('languageChoice.suggested', 'nb'));
+        }
+    }
+
+    public function test_the_first_browser_language_we_speak_is_suggested(): void
+    {
+        $this->withHeader('Accept-Language', 'ja-JP,ja;q=0.9,pt-BR;q=0.8,en;q=0.7')
+            ->get(route('home'))
+            ->assertInertia(fn (Assert $page) => $page->where('languageChoice.suggested', 'pt'));
+    }
+
+    public function test_visitors_who_already_chose_are_not_asked_again(): void
+    {
+        $this->withCookie('locale', 'ko')
+            ->get(route('home'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('languageChoice.chosen', true)
+                ->where('languageChoice.prompts', [])
+            );
+
+        $this->actingAs(User::factory()->create(['locale' => 'hu']))
+            ->get(route('home'))
+            ->assertInertia(fn (Assert $page) => $page->where('languageChoice.chosen', true));
+    }
+
+    public function test_every_language_has_a_prompt_on_the_first_screen(): void
+    {
+        $this->assertSame(array_keys(config('locales.supported')), array_keys(config('locales.prompts')));
+    }
+
     public function test_visitors_can_pick_a_language(): void
     {
         $this->from(route('home'))

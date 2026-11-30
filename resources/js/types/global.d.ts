@@ -13,6 +13,11 @@ declare module '@inertiajs/core' {
             auth: Auth;
             locale: string;
             locales: { code: string; name: string }[];
+            languageChoice: {
+                chosen: boolean;
+                suggested: string | null;
+                prompts: Record<string, string>;
+            };
             translations: Record<string, string>;
             sections: App.Data.CategoryData[];
             sidebarOpen: boolean;

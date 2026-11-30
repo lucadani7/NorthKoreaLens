@@ -19,7 +19,7 @@ export default function NoExcerptNotice({
     const text =
         reason === 'propaganda_only'
             ? t(
-                  'This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarise.',
+                  'This Rodong Sinmun article contains only propaganda, with no verifiable facts, so there is nothing to summarize.',
               )
             : reason === 'text_not_found'
               ? t(

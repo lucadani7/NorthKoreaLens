@@ -75,10 +75,35 @@ Din 30 decembrie 2025, ediția tipărită a Rodong Sinmun poate fi citită în C
 
 Postările scrise de echipa NK Lens sunt marcate ca fiind ale noastre. Spunem de unde vin informațiile și, când ceva e nesigur sau neconfirmat, o spunem deschis.
 
-Despre versiunea în germană: dacă citești NK Lens în germană, nu vei găsi nicăieri două cuvinte:
+## Ascultarea articolelor
 
-- **„Führer”**, pentru că amintește de Adolf Hitler, dictatorul nazist. Pentru familia Kim folosim în schimb „Machthaber” („cei care dețin puterea”), iar tema Lideri se numește „Staatsführung” („conducerea statului”).
-- **„Anschluss”**, pentru că amintește de anexarea Austriei de către Germania nazistă, în 1938. Pentru anexarea Coreei de către Japonia scriem „Annexion”.
+Postările scrise de echipa NK Lens au și o variantă audio, în fiecare limbă în care apar.
+
+### De ce o facem
+
+Ca cititorii cărora le e greu să citească de pe ecran, de exemplu nevăzătorii, cei cu vedere slabă sau cei cu dislexie, să poată urmări și ei povestea, și ca oricine să poată asculta din mers.
+
+### Ce postări au variantă audio
+
+- **Postările echipei NK Lens:** da, în fiecare limbă.
+- **Articolele de pe alte site-uri:** nu. Arătăm doar titlul și rezumatul lor, iar textul le aparține. Unele dintre aceste surse publică videoclipuri pe YouTube, pe care le afișăm la postările lor; altele oferă audio doar abonaților.
+- **Rodong Sinmun:** nu. Rodong Sinmun nu are deloc variantă audio, și nici noi nu vrem să facem una: citită de o voce caldă și prietenoasă, propaganda ar suna ca o reclamă la ea însăși. La Phenian, un crainic oficial citește oricum cu mai mult patos decât ar reuși Google.
+
+### Ce auzi
+
+- titlul, mottoul, dacă există, și textul;
+- tabelele, citite rând cu rând;
+- când o postare citează un limbaj vulgar, mai întâi un scurt avertisment.
+
+### Cum e făcută varianta audio
+
+- **Textul** e citit de voci sintetice Google Cloud Text-to-Speech, câte o voce fixă pentru fiecare limbă.
+- **Mottourile** sunt recitate în limba lor de Gemini-TTS, de la Google, cu ritmul unui vers.
+- Articolele nu sunt înregistrate de un crainic: tot sunetul e generat de calculator.
+
+### Confidențialitatea ta
+
+Varianta audio e creată o singură dată, pe serverul nostru, când o postare e publicată sau modificată, și salvată ca fișier MP3 obișnuit. Când apeși play, asculți acel fișier de pe NK Lens, așa că Google nu află niciodată cine ascultă.
 
 ## Căutare
 
@@ -114,8 +139,47 @@ Dezavantajul: pleci de pe NK Lens ca să citești răspunsul, iar calitatea lui 
 
 Unii dintre cei care vorbesc despre Coreea de Nord se pun pe ei sau pe familiile lor în pericol. Nu publicăm detalii care ar putea identifica un dezertor sau rudele lui fără acordul lor. Profilurile de pe NK Lens pot folosi un pseudonim și nu afișăm locația cititorilor.
 
+## Limbi și convenții
+
+Fiecare articol de pe NK Lens apare în 13 limbi. Unele reguli sunt aceleași pentru toate, iar fiecare limbă are și câteva reguli proprii.
+
+### În toate limbile
+
+- Nu scriem niciodată doar „Coreea” pentru una dintre cele două țări: spunem Coreea de Nord sau Coreea de Sud, iar pentru întreg, Peninsula Coreeană. Doar „Coreea” înseamnă numai țara de dinainte de împărțirea din 1948, de exemplu Coreea sub ocupație japoneză. Numele proprii își păstrează forma obișnuită, de exemplu Războiul din Coreea sau Partidul Muncii din Coreea.
+- Numele coreene se scriu fără cratimă, în forma pe care o folosește deja fiecare limbă: Kim Il Sung, Kim Jong Il, Kim Jong Un.
+- Secolele se scriu cu cifre arabe, niciodată cu cifre romane.
+- Cuvintele nu se despart niciodată în silabe la capăt de rând: un cuvânt care nu încape trece întreg pe rândul următor, la fel și un cuvânt cu cratimă.
+- Fiecare afirmație are o sursă, trecută sub articol.
+
+### Limbă cu limbă
+
+- **English:** engleza americană, la ortografie (color, recognize) și la date (July 27, 1953). O excepție: football, nu soccer (vezi mai jos).
+- **Română:** Phenian; Peninsula Coreeană; ne adresăm cititorului cu „tu”.
+- **한국어:** standardul sud-coreean (북한, 남한); instituțiile nord-coreene își păstrează grafia proprie, de exemplu 로동신문.
+- **Deutsch:** „du”; Pjöngjang; „Kollektivschuld” în loc de „Sippenhaft”; și două cuvinte pe care nu le folosim niciodată (vezi mai jos).
+- **Français:** „vous”.
+- **Español:** „tú”; Pionyang; „compañeros”, nu „camaradas”.
+- **Italiano:** „tu”.
+- **Português:** portugheza braziliană, cu „você”; „companheiros”, nu „camaradas”.
+- **Türkçe:** „sen”; numele coreene care încep cu I primesc İ cu punct, cum se așteaptă cititorii turci: Kim İl Sung, Kim Jong İl.
+- **Norsk:** bokmål, cu „du”.
+- **Русский:** „вы”; Ким Ир Сен, Ким Чен Ир, Ким Чен Ын; «Нодон синмун».
+- **Українська:** „ви”; Кім Ір Сен, Кім Чен Ір, Кім Чен Ин; «Нодон синмун».
+- **Magyar:** „te”; Phenjan; Kim Ir Szen, Kim Dzsong Il, Kim Dzsong Un; Rodong Szinmun.
+
+### Football, nu soccer
+
+Cu o singură excepție: scriem **football**, nu „soccer”. NK Lens e scris pentru cititori din toată lumea, iar aproape peste tot jocul se numește „football”; la fel îl numesc și organizațiile care îl conduc, FIFA și Confederația Asiatică de Fotbal, în care joacă echipa Coreei de Nord. În engleza americană, „football” înseamnă de obicei alt sport, așa că, atunci când ne referim la fotbalul american, o spunem explicit.
+
+### Două cuvinte pe care le evităm în germană
+
+Despre versiunea în germană: dacă citești NK Lens în germană, nu vei găsi nicăieri două cuvinte:
+
+- **„Führer”**, pentru că amintește de Adolf Hitler, dictatorul nazist. Pentru familia Kim folosim în schimb „Machthaber” („cei care dețin puterea”), iar tema Lideri se numește „Staatsführung” („conducerea statului”).
+- **„Anschluss”**, pentru că amintește de anexarea Austriei de către Germania nazistă, în 1938. Pentru anexarea Coreei de către Japonia scriem „Annexion”.
+
 ## Corecturi
 
 Când greșim, corectăm și spunem ce am schimbat. Dacă observi o greșeală, te rugăm să ne spui; o adresă de contact va apărea aici în curând.
 
-_Ultima actualizare: 29 noiembrie 2026._
+_Ultima actualizare: 30 noiembrie 2026._

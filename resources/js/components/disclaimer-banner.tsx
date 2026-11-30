@@ -3,7 +3,11 @@ import { useTranslation } from '@/hooks/use-translation';
 import { warningBox, warningIcon } from '@/lib/warning-colors';
 import { cn } from '@/lib/utils';
 
-/** Always visible on public pages: NK Lens must never look affiliated with the regime. */
+/**
+ * Always visible on public pages: NK Lens must never look affiliated with the regime.
+ * It opens with what NK Lens is, not with a denial: a first-time reader who sees "NK"
+ * next to "not affiliated with the DPRK" may wonder whether it is a North Korean outlet.
+ */
 export default function DisclaimerBanner() {
     const { t } = useTranslation();
 
@@ -17,9 +21,12 @@ export default function DisclaimerBanner() {
                 <p className="text-sm leading-relaxed">
                     <strong>
                         {t(
-                            'NK Lens is not affiliated with the government of the DPRK and does not support the regime in Pyongyang.',
+                            'NK Lens: North Korea explained with sources, not propaganda.',
                         )}
                     </strong>{' '}
+                    {t(
+                        'NK Lens is not affiliated with the government of the DPRK and does not support the regime in Pyongyang.',
+                    )}{' '}
                     {t(
                         'Items in the Propaganda section are shown for information only, with editorial context.',
                     )}

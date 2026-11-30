@@ -199,7 +199,7 @@ function MobileMenu() {
 
                 <section className="border-t border-border px-3 pt-4">
                     <h2 className="px-2 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                        {t('Colour theme')}
+                        {t('Color theme')}
                     </h2>
                     <ul>
                         {THEMES.map(({ value, icon: Icon, label }) => {

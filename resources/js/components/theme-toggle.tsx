@@ -19,7 +19,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
     return (
         <div
             role="group"
-            aria-label={t('Colour theme')}
+            aria-label={t('Color theme')}
             className={cn('flex rounded-full bg-white/15 p-1', className)}
         >
             {OPTIONS.map(({ value, icon: Icon, label }) => (

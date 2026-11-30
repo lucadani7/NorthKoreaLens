@@ -2,6 +2,7 @@
 
 namespace App\Data;
 
+use App\Support\KeepHyphenated;
 use Illuminate\Support\Str;
 use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
 use Spatie\LaravelData\Data;
@@ -46,7 +47,7 @@ class TeamMemberData extends Data
             return null;
         }
 
-        return trim(Str::inlineMarkdown($markdown, PageData::markdownOptions(), [new ExternalLinkExtension]));
+        return KeepHyphenated::html(trim(Str::inlineMarkdown($markdown, PageData::markdownOptions(), [new ExternalLinkExtension])));
     }
 
     /** One translated field, or null when it is not written in any language. */

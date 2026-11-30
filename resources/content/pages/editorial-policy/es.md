@@ -75,10 +75,35 @@ Desde el 30 de diciembre de 2025, la edición impresa del Rodong Sinmun puede le
 
 Las publicaciones escritas por el equipo de NK Lens están marcadas como nuestras. Decimos de dónde viene nuestra información y, cuando algo es incierto o no está confirmado, lo decimos claramente.
 
-Sobre el alemán: si lees NK Lens en alemán, hay dos palabras que no encontrarás en ningún sitio:
+## Escuchar los artículos
 
-- **«Führer»**, porque recuerda a Adolf Hitler, el dictador nazi. Para los Kim usamos en su lugar «Machthaber» («quienes tienen el poder»), y el tema Líderes se llama «Staatsführung» («dirección del Estado»).
-- **«Anschluss»**, porque recuerda la anexión de Austria por la Alemania nazi en 1938. Para la anexión de Corea por Japón escribimos «Annexion».
+Las publicaciones escritas por el equipo de NK Lens tienen también una versión en audio, en cada idioma en que aparecen.
+
+### Por qué lo hacemos
+
+Para que los lectores a quienes les cuesta leer en pantalla, por ejemplo las personas ciegas o con baja visión o con dislexia, también puedan seguir la historia, y para que cualquiera pueda escuchar sobre la marcha.
+
+### Qué publicaciones tienen audio
+
+- **Publicaciones del equipo de NK Lens:** sí, en cada idioma.
+- **Artículos de otros sitios:** no. Solo mostramos su título y su resumen, y el texto les pertenece. Algunas de estas fuentes publican vídeos en YouTube, que mostramos en sus publicaciones; otras ofrecen el audio solo a sus suscriptores.
+- **Rodong Sinmun:** no. Rodong Sinmun no tiene ninguna versión en audio, y nosotros tampoco queremos hacer una: leída por una voz cálida y amable, la propaganda sonaría como un anuncio de sí misma. En Pionyang, un locutor oficial lee de todos modos con más patetismo del que lograría Google.
+
+### Qué oyes
+
+- el título, el epígrafe si lo hay, y el texto;
+- las tablas, leídas fila por fila;
+- cuando una publicación cita lenguaje vulgar, primero un breve aviso.
+
+### Cómo se hace el audio
+
+- **El texto** lo leen voces sintéticas de Google Cloud Text-to-Speech, una voz fija para cada idioma.
+- **Los epígrafes** los recita en su propio idioma Gemini-TTS, de Google, con el ritmo de un verso.
+- Ningún locutor graba los artículos: todo el audio lo genera un ordenador.
+
+### Tu privacidad
+
+El audio se crea una sola vez, en nuestro servidor, cuando una publicación se publica o se modifica, y se guarda como un archivo MP3 normal. Cuando pulsas reproducir, escuchas ese archivo desde NK Lens, así que Google nunca sabe quién escucha.
 
 ## Búsqueda
 
@@ -114,8 +139,47 @@ La desventaja: sales de NK Lens para leer la respuesta, y su calidad depende del
 
 Algunas personas que hablan sobre Corea del Norte se ponen en peligro a sí mismas o a sus familias. No publicamos datos que puedan identificar a un desertor o a sus familiares sin su consentimiento. Los perfiles de NK Lens pueden usar un seudónimo, y no mostramos la ubicación de los lectores.
 
+## Idiomas y convenciones
+
+Cada artículo de NK Lens se publica en 13 idiomas. Algunas reglas valen para todos, y cada idioma tiene además unas cuantas propias.
+
+### En todos los idiomas
+
+- Nunca escribimos solo «Corea» para referirnos a uno de los dos países: decimos Corea del Norte o Corea del Sur, y península coreana para el conjunto. «Corea» a secas designa solo el país anterior a la división de 1948, por ejemplo Corea bajo dominio japonés. Los nombres propios conservan su forma habitual, como la guerra de Corea o el Partido del Trabajo de Corea.
+- Los nombres coreanos se escriben sin guion, en la forma que ya usa cada idioma: Kim Il Sung, Kim Jong Il, Kim Jong Un.
+- Los siglos se escriben con números arábigos, nunca romanos.
+- Las palabras nunca se dividen en sílabas al final de una línea: una palabra que no cabe pasa entera a la línea siguiente, y lo mismo una palabra con guion.
+- Cada afirmación tiene una fuente, indicada debajo del artículo.
+
+### Idioma por idioma
+
+- **English:** inglés estadounidense, en la ortografía (color, recognize) y en las fechas (July 27, 1953). Una excepción: football, no soccer (ver más abajo).
+- **Română:** Phenian; Peninsula Coreeană; tratamos al lector de «tu».
+- **한국어:** la norma surcoreana (북한, 남한); las instituciones norcoreanas conservan su propia grafía, como 로동신문.
+- **Deutsch:** «du»; Pjöngjang; «Kollektivschuld» en lugar de «Sippenhaft»; y dos palabras que nunca usamos (ver más abajo).
+- **Français:** «vous».
+- **Español:** «tú»; Pionyang; «compañeros», no «camaradas».
+- **Italiano:** «tu».
+- **Português:** portugués de Brasil, con «você»; «companheiros», no «camaradas».
+- **Türkçe:** «sen»; los nombres coreanos que empiezan por I llevan la İ con punto, como esperan los lectores turcos: Kim İl Sung, Kim Jong İl.
+- **Norsk:** bokmål, con «du».
+- **Русский:** «вы»; Ким Ир Сен, Ким Чен Ир, Ким Чен Ын; «Нодон синмун».
+- **Українська:** «ви»; Кім Ір Сен, Кім Чен Ір, Кім Чен Ин; «Нодон синмун».
+- **Magyar:** «te»; Phenjan; Kim Ir Szen, Kim Dzsong Il, Kim Dzsong Un; Rodong Szinmun.
+
+### Football, no soccer
+
+Con una sola excepción: escribimos **football**, no soccer. NK Lens está escrito para lectores de todo el mundo, y casi en todas partes este deporte se llama football; así lo llaman también los organismos que lo organizan, la FIFA y la Confederación Asiática de Fútbol, en la que juega la selección de Corea del Norte. En inglés estadounidense, «football» suele designar otro deporte, así que cuando hablamos de fútbol americano lo decimos expresamente.
+
+### Dos palabras que evitamos en alemán
+
+Sobre el alemán: si lees NK Lens en alemán, hay dos palabras que no encontrarás en ningún sitio:
+
+- **«Führer»**, porque recuerda a Adolf Hitler, el dictador nazi. Para los Kim usamos en su lugar «Machthaber» («quienes tienen el poder»), y el tema Líderes se llama «Staatsführung» («dirección del Estado»).
+- **«Anschluss»**, porque recuerda la anexión de Austria por la Alemania nazi en 1938. Para la anexión de Corea por Japón escribimos «Annexion».
+
 ## Correcciones
 
 Cuando nos equivocamos, lo corregimos y decimos qué hemos cambiado. Si ves un error, avísanos; pronto aparecerá aquí una dirección de contacto.
 
-_Última actualización: 29 de noviembre de 2026._
+_Última actualización: 30 de noviembre de 2026._

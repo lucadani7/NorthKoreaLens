@@ -31,13 +31,14 @@ const SOURCE_TYPE_LABELS: Record<App.Enums.SourceType, string> = {
     state_media: 'North Korean state media',
 };
 
-function initials(name: string): string {
+/** Capitals follow the reader's language: in Turkish the capital of "i" is "İ", not "I". */
+function initials(name: string, locale: string): string {
     return name
         .split(/\s+/)
         .map((word) => word[0])
         .join('')
         .slice(0, 2)
-        .toUpperCase();
+        .toLocaleUpperCase(locale);
 }
 
 export default function PostCard({
@@ -93,7 +94,7 @@ export default function PostCard({
                                   : 'bg-nk-blue/10 text-nk-blue dark:bg-nk-blue/30 dark:text-white',
                         )}
                     >
-                        {initials(author)}
+                        {initials(author, locale)}
                     </div>
                 )}
                 <div className="min-w-0 flex-1">

@@ -2,6 +2,7 @@
 
 namespace App\Data;
 
+use App\Support\KeepHyphenated;
 use Illuminate\Support\Str;
 use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
 use League\CommonMark\Extension\Table\TableExtension;
@@ -83,7 +84,7 @@ class PageData extends Data
             slug: $slug,
             title: $title,
             description: $description,
-            html: $html,
+            html: KeepHyphenated::html($html),
             locale: $locale,
         );
     }

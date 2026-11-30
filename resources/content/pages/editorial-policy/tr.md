@@ -75,10 +75,35 @@ Bulunduğun ülkeyi yalnızca internet bağlantından öğreniriz; bu bize ülke
 
 NK Lens ekibinin yazdığı gönderiler bizim olarak işaretlenir. Bilgilerimizin nereden geldiğini söyler, bir şey belirsiz ya da doğrulanmamışsa bunu açıkça belirtiriz.
 
-Almanca hakkında: NK Lens'i Almanca okursan şu iki kelimeyi hiçbir yerde bulamazsın:
+## Makaleleri dinlemek
 
-- **“Führer”**, çünkü Nazi diktatörü Adolf Hitler'i hatırlatıyor. Kim ailesi için onun yerine “Machthaber” (“iktidarı elinde tutanlar”) kelimesini kullanıyoruz; Liderler konusu ise “Staatsführung” (“devlet yönetimi”) adını taşıyor.
-- **“Anschluss”**, çünkü 1938'de Nazi Almanyası'nın Avusturya'yı ilhakını hatırlatıyor. Japonya'nın Kore'yi ilhakı için “Annexion” yazıyoruz.
+NK Lens ekibinin yazdığı gönderilerin, yayımlandıkları her dilde sesli bir sürümü de vardır.
+
+### Neden yapıyoruz
+
+Ekrandan okumakta zorlanan okurlar, örneğin görme engelliler, az görenler ya da disleksisi olanlar da hikâyeyi takip edebilsin ve herkes yolda dinleyebilsin diye.
+
+### Hangi gönderilerin sesli sürümü var
+
+- **NK Lens ekibinin gönderileri:** Evet, her dilde.
+- **Başka sitelerin makaleleri:** Hayır. Yalnızca başlıklarını ve özetlerini gösteririz, metin onlara aittir. Bu kaynakların bazıları YouTube'da video yayımlar ve biz bu videoları onların gönderilerinde gösteririz; bazıları ise sesli içeriği yalnızca abonelerine sunar.
+- **Rodong Sinmun:** Hayır. Rodong Sinmun'un hiç sesli sürümü yoktur ve biz de yapmak istemiyoruz: Sıcak, sevimli bir sesle okunan propaganda, kendi reklamı gibi duyulurdu. Zaten Pyongyang'da resmî bir spiker, Google'ın asla beceremeyeceği bir coşkuyla okur.
+
+### Ne duyarsın
+
+- başlık, varsa epigraf ve metin;
+- satır satır okunan tablolar;
+- bir gönderi kaba bir dil alıntılıyorsa en başta kısa bir uyarı.
+
+### Ses nasıl hazırlanır
+
+- **Metni** Google Cloud Text-to-Speech'in yapay sesleri okur, her dil için sabit bir ses.
+- **Epigrafları** Google'ın Gemini-TTS'i kendi dillerinde, bir dizenin ritmiyle okur.
+- Makaleleri hiçbir seslendirmen kaydetmez: Seslerin hepsi bilgisayar tarafından üretilir.
+
+### Gizliliğin
+
+Ses kaydı, bir gönderi yayımlandığında ya da değiştirildiğinde sunucumuzda bir kez oluşturulur ve sıradan bir MP3 dosyası olarak saklanır. Oynat'a bastığında bu dosyayı NK Lens'ten dinlersin; yani Google kimin dinlediğini asla öğrenmez.
 
 ## Arama
 
@@ -114,8 +139,47 @@ Dezavantajı: Yanıtı okumak için NK Lens'ten ayrılırsın ve yanıtın kalit
 
 Kuzey Kore hakkında konuşan bazı insanlar kendilerini ya da ailelerini tehlikeye atıyor. Bir sığınmacıyı ya da yakınlarını, onların onayı olmadan tanınır kılabilecek ayrıntıları yayımlamıyoruz. NK Lens'teki profiller takma ad kullanabilir ve okurların konumunu göstermiyoruz.
 
+## Diller ve yazım kuralları
+
+NK Lens'teki her makale 13 dilde yayımlanır. Bazı kurallar hepsi için geçerlidir, her dilin de kendine özgü birkaç kuralı vardır.
+
+### Bütün dillerde
+
+- İki ülkeden biri için asla yalnızca “Kore” yazmayız: Kuzey Kore ya da Güney Kore deriz, bütünü için de Kore Yarımadası. Yalnızca “Kore” dediğimizde sadece 1948'deki bölünmeden önceki ülkeyi, örneğin Japon yönetimindeki Kore'yi kastederiz. Kore Savaşı ya da Kore İşçi Partisi gibi özel adlar alışılmış biçimlerini korur.
+- Kore adlarını tiresiz ve her dilin zaten kullandığı biçimde yazarız: Kim İl Sung, Kim Jong İl, Kim Jong Un.
+- Yüzyılları Roma rakamlarıyla değil, Arap rakamlarıyla yazarız.
+- Sözcükler satır sonunda asla hecelere bölünmez: Sığmayan bir sözcük, kısa çizgili sözcükler de dahil, bütün olarak bir sonraki satıra geçer.
+- Her iddianın bir kaynağı vardır ve makalenin altında yer alır.
+
+### Dil dil
+
+- **English:** yazımda (color, recognize) ve tarihlerde (July 27, 1953) Amerikan İngilizcesi. Tek istisna: soccer değil, football (aşağıya bakın).
+- **Română:** Phenian; Peninsula Coreeană; okura “tu” diye hitap ederiz.
+- **한국어:** Güney Kore standardı (북한, 남한); Kuzey Kore kurumları kendi yazımlarını korur, örneğin 로동신문.
+- **Deutsch:** “du”; Pjöngjang; “Sippenhaft” yerine “Kollektivschuld”; ve hiç kullanmadığımız iki kelime (aşağıya bakın).
+- **Français:** “vous”.
+- **Español:** “tú”; Pionyang; “camaradas” değil, “compañeros”.
+- **Italiano:** “tu”.
+- **Português:** “você” ile Brezilya Portekizcesi; “camaradas” değil, “companheiros”.
+- **Türkçe:** “sen”; I ile başlayan Kore adları, Türk okurların beklediği gibi noktalı İ ile yazılır: Kim İl Sung, Kim Jong İl.
+- **Norsk:** “du” ile bokmål.
+- **Русский:** “вы”; Ким Ир Сен, Ким Чен Ир, Ким Чен Ын; «Нодон синмун».
+- **Українська:** “ви”; Кім Ір Сен, Кім Чен Ір, Кім Чен Ин; «Нодон синмун».
+- **Magyar:** “te”; Phenjan; Kim Ir Szen, Kim Dzsong Il, Kim Dzsong Un; Rodong Szinmun.
+
+### Soccer değil, football
+
+Tek bir istisna var: soccer değil, **football** yazıyoruz. NK Lens dünyanın her yerindeki okurlar için yazılıyor ve bu oyun neredeyse her yerde football diye anılıyor; onu düzenleyen kuruluşlar, FIFA ve Kuzey Kore takımının oynadığı Asya Futbol Konfederasyonu da böyle adlandırıyor. Amerikan İngilizcesinde “football” genellikle başka bir sporu ifade eder; Amerikan futbolundan söz ettiğimizde bunu açıkça belirtiriz.
+
+### Almancada kaçındığımız iki kelime
+
+Almanca hakkında: NK Lens'i Almanca okursan şu iki kelimeyi hiçbir yerde bulamazsın:
+
+- **“Führer”**, çünkü Nazi diktatörü Adolf Hitler'i hatırlatıyor. Kim ailesi için onun yerine “Machthaber” (“iktidarı elinde tutanlar”) kelimesini kullanıyoruz; Liderler konusu ise “Staatsführung” (“devlet yönetimi”) adını taşıyor.
+- **“Anschluss”**, çünkü 1938'de Nazi Almanyası'nın Avusturya'yı ilhakını hatırlatıyor. Japonya'nın Kore'yi ilhakı için “Annexion” yazıyoruz.
+
 ## Düzeltmeler
 
 Bir hata yaptığımızda düzeltir ve neyi değiştirdiğimizi söyleriz. Bir hata fark edersen lütfen bize bildir; yakında burada bir iletişim adresi olacak.
 
-_Son güncelleme: 29 Kasım 2026._
+_Son güncelleme: 30 Kasım 2026._

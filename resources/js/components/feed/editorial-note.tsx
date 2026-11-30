@@ -1,3 +1,4 @@
+import KeepHyphenated from '@/components/keep-hyphenated';
 import { useTranslation } from '@/hooks/use-translation';
 
 /** The team's context next to a post, above all under propaganda. */
@@ -10,7 +11,7 @@ export default function EditorialNote({ note }: { note: string }) {
                 {t("What the article doesn't say")}
             </h3>
             <p className="text-[15px] leading-relaxed whitespace-pre-line text-slate-800 dark:text-slate-200">
-                {note}
+                <KeepHyphenated text={note} />
             </p>
         </aside>
     );

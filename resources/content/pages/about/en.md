@@ -18,7 +18,7 @@ Seeing these accounts side by side makes it easier to compare what is said, noti
 - **Analysis** from researchers and specialist outlets.
 - **Human rights** reporting, including the stories of people who left the country.
 - **Curiosities** about history, language and everyday life, written by our team.
-- **Propaganda**: headlines from North Korean state media, always labelled and shown with editorial context.
+- **Propaganda**: headlines from North Korean state media, always labeled and shown with editorial context.
 - **Discussions**, where readers can ask questions and share what they know.
 
 ## Who we are
@@ -35,4 +35,4 @@ NK Lens is a one-person project for now. Read more about [the team](/team).
 
 We link to the original article for every story from another source and show only its title and a short excerpt. Our own posts are written by the team. The way we choose, label and correct content is described in our [editorial policy](/editorial-policy), and every outlet we use is listed on the [sources](/sources) page.
 
-_Last updated: 23 November 2026._
+_Last updated: November 23, 2026._

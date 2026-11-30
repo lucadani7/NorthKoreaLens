@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import DisclaimerBanner from '@/components/disclaimer-banner';
+import LanguageWelcome from '@/components/language-welcome';
 import SiteHeader from '@/components/site-header';
 import { useTranslation } from '@/hooks/use-translation';
 
@@ -17,6 +18,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         <div className="flex min-h-svh flex-col bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             <SiteHeader />
             <DisclaimerBanner />
+            <LanguageWelcome />
 
             <div className="flex-1">{children}</div>
 

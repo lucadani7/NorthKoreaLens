@@ -21,7 +21,7 @@ return [
         'fr' => 'Français',
         'es' => 'Español',
         'it' => 'Italiano',
-        'pt' => 'Português',
+        'pt' => 'Português (Brasil)',
         'tr' => 'Türkçe',
         'nb' => 'Norsk bokmål',
         'ru' => 'Русский',
@@ -44,6 +44,23 @@ return [
         'ru' => 'Russian',
         'uk' => 'Ukrainian',
         'hu' => 'Hungarian',
+    ],
+
+    /** "Choose your language" in each language, for the screen new visitors see first. */
+    'prompts' => [
+        'en' => 'Choose your language',
+        'ro' => 'Alege limba',
+        'ko' => '언어를 선택하세요',
+        'de' => 'Wähle deine Sprache',
+        'fr' => 'Choisissez votre langue',
+        'es' => 'Elige tu idioma',
+        'it' => 'Scegli la tua lingua',
+        'pt' => 'Escolha seu idioma',
+        'tr' => 'Dilini seç',
+        'nb' => 'Velg språk',
+        'ru' => 'Выберите язык',
+        'uk' => 'Оберіть мову',
+        'hu' => 'Válassz nyelvet',
     ],
 
     /** Name of the cookie that remembers the visitor's choice. */
