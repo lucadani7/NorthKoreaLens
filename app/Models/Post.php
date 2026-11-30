@@ -35,6 +35,7 @@ use Laravel\Scout\Searchable;
  * @property Carbon|null $proposal_analyzed_at
  * @property string|null $epigraph A short verse or quote shown above the text, in every language
  * @property string|null $epigraph_language The language of the epigraph (a supported locale), for the audio
+ * @property bool $strong_language The post quotes vulgar language; readers are warned first
  * @property string|null $original_url
  * @property string|null $guid
  * @property string|null $image_url
@@ -91,6 +92,7 @@ class Post extends Model
         'proposed_editorial_note',
         'epigraph',
         'epigraph_language',
+        'strong_language',
         'original_url',
         'guid',
         'image_url',
@@ -106,6 +108,7 @@ class Post extends Model
             'published_at' => 'datetime',
             'source_published_at' => 'datetime',
             'is_nklens_original' => 'boolean',
+            'strong_language' => 'boolean',
             'audio_generated_at' => 'datetime',
             'proposal_techniques' => 'array',
             'propaganda_techniques' => 'array',

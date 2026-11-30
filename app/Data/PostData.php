@@ -34,6 +34,8 @@ class PostData extends Data
         public array $propagandaTechniques,
         /** A short verse or quote shown centred above the text, the same in every language. */
         public ?string $epigraph,
+        /** The post quotes vulgar language: a warning is shown before the text. */
+        public bool $strongLanguage,
         /** True for team posts with full text, shown on the post page. */
         public bool $hasBody,
         /** True when the original exists but is not linked for this visitor (South Korea). */
@@ -72,6 +74,7 @@ class PostData extends Data
             editorialNote: $editorialNote,
             propagandaTechniques: $post->shownPropagandaTechniques(),
             epigraph: $post->epigraph,
+            strongLanguage: (bool) $post->strong_language,
             hasBody: filled($post->body),
             linkWithheld: ! $linkAllowed,
             youtubeId: $linkAllowed ? YouTube::videoId($post->original_url) : null,

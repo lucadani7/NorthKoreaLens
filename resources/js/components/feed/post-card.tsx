@@ -7,6 +7,7 @@ import PropagandaTechniques from '@/components/feed/propaganda-techniques';
 import NkLensLogo from '@/components/nk-lens-logo';
 import PublishedAt from '@/components/published-at';
 import SourceNotice from '@/components/feed/source-notice';
+import StrongLanguageNotice from '@/components/feed/strong-language-notice';
 import YouTubeEmbed from '@/components/youtube-embed';
 import PropagandaBanner from '@/components/feed/propaganda-banner';
 import { useTranslation } from '@/hooks/use-translation';
@@ -126,6 +127,9 @@ export default function PostCard({
             </div>
 
             <div className="px-5 pt-3 pb-4">
+                {post.strongLanguage && (
+                    <StrongLanguageNotice className="mb-3" />
+                )}
                 <h2 className="font-display text-xl leading-snug font-bold">
                     <Link
                         href={show(post.id)}

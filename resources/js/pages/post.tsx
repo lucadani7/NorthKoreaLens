@@ -2,6 +2,7 @@ import KeepHyphenated from '@/components/keep-hyphenated';
 import { Head, Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import AskAi from '@/components/ask-ai';
+import ArticleTable, { isTable } from '@/components/feed/article-table';
 import EditorialNote from '@/components/feed/editorial-note';
 import NoExcerptNotice from '@/components/feed/no-excerpt-notice';
 import PropagandaTechniques from '@/components/feed/propaganda-techniques';
@@ -9,6 +10,7 @@ import NkLensLogo from '@/components/nk-lens-logo';
 import PostAudioPlayer from '@/components/post-audio-player';
 import PublishedAt from '@/components/published-at';
 import SourceNotice from '@/components/feed/source-notice';
+import StrongLanguageNotice from '@/components/feed/strong-language-notice';
 import YouTubeEmbed from '@/components/youtube-embed';
 import PropagandaBanner from '@/components/feed/propaganda-banner';
 import SectionsLayout from '@/components/sections-layout';
@@ -35,7 +37,7 @@ export default function Post({ post, body, audioUrl, now, related }: Props) {
     const { t, locale } = useTranslation();
     const author = post.source?.name ?? 'NK Lens';
     // Plain text only: paragraphs are separated by blank lines, nothing is rendered as HTML.
-    // A paragraph that starts with "## " is shown as a section heading.
+    // A paragraph that starts with "## " is shown as a section heading, one whose lines start with "|" as a table.
     const paragraphs = (body ?? '')
         .split(/\n{2,}/)
         .filter((paragraph) => paragraph.trim() !== '');
@@ -159,6 +161,8 @@ export default function Post({ post, body, audioUrl, now, related }: Props) {
                             )
                         )}
 
+                        {post.strongLanguage && <StrongLanguageNotice />}
+
                         {paragraphs.length > 0 ? (
                             <div
                                 lang={post.contentLocale}
@@ -170,7 +174,12 @@ export default function Post({ post, body, audioUrl, now, related }: Props) {
                                     </p>
                                 )}
                                 {paragraphs.map((paragraph, index) =>
-                                    paragraph.startsWith('## ') ? (
+                                    isTable(paragraph) ? (
+                                        <ArticleTable
+                                            key={index}
+                                            text={paragraph}
+                                        />
+                                    ) : paragraph.startsWith('## ') ? (
                                         <h2
                                             key={index}
                                             className="pt-3 text-xl font-bold text-slate-900 dark:text-slate-100"

@@ -16,6 +16,7 @@ class TopicSeeder extends Seeder
         'daily-life',
         'romania',
         'gdr',
+        'cuba',
     ];
 
     public function run(): void

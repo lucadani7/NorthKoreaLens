@@ -11,6 +11,7 @@ use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -174,6 +175,14 @@ class PostForm
                         ->helperText('Optional verse or quote, shown centred in bold italics above the text. One line per row; the same in every language.')
                         ->rows(5)
                         ->columnSpanFull(),
+                    Select::make('epigraph_language')
+                        ->label('Language of the epigraph')
+                        ->options(config('locales.supported'))
+                        ->placeholder('Unknown (not read in the audio)')
+                        ->helperText('The audio recites the epigraph with a voice for this language.'),
+                    Toggle::make('strong_language')
+                        ->label('Contains vulgar language')
+                        ->helperText('Readers see a warning above the text, and the audio reads it before the title.'),
                 ]),
         ]);
     }

@@ -229,7 +229,12 @@ class PostAudioService
             return null;
         }
 
-        $text = $this->plainText($record->title."\n".(string) $record->body);
+        // A post that quotes vulgar language warns listeners first, as the page warns readers.
+        $warning = $post->strong_language
+            ? __('Warning: this article contains a quote with vulgar language.', [], $locale).' '
+            : '';
+        $body = $this->speakableBody((string) $record->body);
+        $text = $this->plainText($warning.$record->title."\n".$body);
 
         if ($text === '') {
             return null;
@@ -244,14 +249,14 @@ class PostAudioService
         }
 
         // Title, then the epigraph in its own language, then the text, as on the page.
-        $title = $this->plainText($record->title);
+        $title = $this->plainText($warning.$record->title);
 
         return [
             'record' => $record,
             'parts' => array_values(array_filter([
                 ['text' => $title, ...$readerVoice],
                 $epigraph,
-                ['text' => $this->plainText((string) $record->body), ...$readerVoice],
+                ['text' => $this->plainText($body), ...$readerVoice],
             ], fn (array $part) => $part['text'] !== '')),
             'hash' => hash('sha256', implode("\0", [$hash, $epigraph['language_code'], $epigraph['voice_name'], $epigraph['model'], $epigraph['prompt'], $epigraph['text']])),
         ];
@@ -310,6 +315,44 @@ class PostAudioService
         return $locale === $post->language
             ? $post
             : $post->translationFor($locale);
+    }
+
+    /**
+     * The body as it should be read aloud. A table (a paragraph whose lines start with "|") is read
+     * row by row, each value after its column heading, instead of reading out the pipes.
+     */
+    private function speakableBody(string $body): string
+    {
+        $paragraphs = preg_split('/\n{2,}/', $body) ?: [];
+
+        return implode("\n\n", array_map(function (string $paragraph): string {
+            $lines = array_values(array_filter(array_map('trim', explode("\n", trim($paragraph))), fn (string $line) => $line !== ''));
+
+            if ($lines === [] || array_filter($lines, fn (string $line) => ! str_starts_with($line, '|')) !== []) {
+                return $paragraph;
+            }
+
+            $rows = array_map(
+                fn (string $line) => array_map('trim', explode('|', (string) preg_replace('/^\||\|$/', '', $line))),
+                array_values(array_filter($lines, fn (string $line) => preg_match('/^\|[\s:|-]+\|?$/', $line) !== 1)),
+            );
+            $headings = array_shift($rows) ?? [];
+            $sentences = [];
+
+            foreach ($rows as $cells) {
+                $label = $cells[0];
+                $values = [];
+
+                foreach (array_slice($cells, 1, null, true) as $index => $cell) {
+                    $heading = $headings[$index] ?? '';
+                    $values[] = $heading !== '' ? "{$heading}: {$cell}" : $cell;
+                }
+
+                $sentences[] = rtrim(implode('. ', array_filter([$label, ...$values], fn (string $part) => $part !== '')), '.').'.';
+            }
+
+            return implode("\n", $sentences);
+        }, $paragraphs));
     }
 
     private function plainText(string $content): string

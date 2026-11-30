@@ -287,6 +287,41 @@ class PostAudioServiceTest extends TestCase
         (new PostAudioService($synthesizer))->generate((int) $post->getKey(), 'en');
     }
 
+    public function test_listeners_are_warned_first_about_vulgar_language(): void
+    {
+        Storage::fake('public');
+
+        $post = $this->originalPost('Article body.');
+        $post->forceFill(['strong_language' => true])->saveQuietly();
+
+        $synthesizer = Mockery::mock(SpeechSynthesizer::class);
+        $synthesizer->shouldReceive('synthesize')->once()
+            ->with(
+                'Warning: this article contains a quote with vulgar language. Article title Article body.',
+                'en-US',
+                'en-US-Neural2-F',
+            )->andReturn('audio');
+
+        (new PostAudioService($synthesizer))->generate((int) $post->getKey(), 'en');
+    }
+
+    public function test_a_table_is_read_row_by_row_without_the_pipes(): void
+    {
+        Storage::fake('public');
+
+        $post = $this->originalPost("Intro.\n\n| | Facebook | NK Lens |\n|---|---|---|\n| Topic | Anything | North Korea |\n| Languages | Many | 13 |\n\nEnd.");
+
+        $synthesizer = Mockery::mock(SpeechSynthesizer::class);
+        $synthesizer->shouldReceive('synthesize')->once()
+            ->with(
+                'Article title Intro. Topic. Facebook: Anything. NK Lens: North Korea. Languages. Facebook: Many. NK Lens: 13. End.',
+                'en-US',
+                'en-US-Neural2-F',
+            )->andReturn('audio');
+
+        (new PostAudioService($synthesizer))->generate((int) $post->getKey(), 'en');
+    }
+
     private function originalPost(string $body, string $language = 'en'): Post
     {
         return Post::factory()

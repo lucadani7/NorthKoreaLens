@@ -72,6 +72,8 @@ class ImportTeamPosts extends Command
                     'epigraph' => $entry['epigraph'] ?? null,
                     // The language it is written in, so the audio reads it with the right voice.
                     'epigraph_language' => $entry['epigraph_language'] ?? null,
+                    // Quotes vulgar language: a warning is shown and read before the text.
+                    'strong_language' => (bool) ($entry['strong_language'] ?? false),
                     'language' => 'en',
                     // A YouTube link here is played on the post page.
                     'original_url' => $entry['original_url'] ?? null,

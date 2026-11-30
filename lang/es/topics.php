@@ -8,4 +8,5 @@ return [
     'daily-life' => 'Vida cotidiana',
     'romania' => 'Corea del Norte y Rumanía',
     'gdr' => 'Corea del Norte y la RDA',
+    'cuba' => 'Corea del Norte y Cuba',
 ];
