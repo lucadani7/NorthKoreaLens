@@ -65,6 +65,8 @@ class ImportTeamPosts extends Command
                 $post->fill([
                     'category_id' => $category->id,
                     'title' => $english['title'],
+                    // Set when the title stays the same in every language, so the audio reads it in that language.
+                    'title_language' => $entry['title_language'] ?? null,
                     'excerpt' => $english['excerpt'] ?? null,
                     'body' => $english['body'] ?? null,
                     'editorial_note' => $english['editorial_note'] ?? null,

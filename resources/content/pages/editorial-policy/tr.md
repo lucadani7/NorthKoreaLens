@@ -154,7 +154,7 @@ NK Lens'teki her makale 13 dilde yayımlanır. Bazı kurallar hepsi için geçer
 ### Dil dil
 
 - **English:** yazımda (color, recognize) ve tarihlerde (July 27, 1953) Amerikan İngilizcesi. Tek istisna: soccer değil, football (aşağıya bakın).
-- **Română:** Phenian; Peninsula Coreeană; okura “tu” diye hitap ederiz.
+- **Română:** Phenian; Peninsula Coreeană; okura “tu” diye hitap ederiz; Ortodoks, Katolik ve diğer gelenekler arasında seçim yapmamak için “Hristos” ya da “Cristos” olmadan yalnızca “Isus” yazarız.
 - **한국어:** Güney Kore standardı (북한, 남한); Kuzey Kore kurumları kendi yazımlarını korur, örneğin 로동신문.
 - **Deutsch:** “du”; Pjöngjang; “Sippenhaft” yerine “Kollektivschuld”; ve hiç kullanmadığımız iki kelime (aşağıya bakın).
 - **Français:** “vous”.

@@ -273,6 +273,40 @@ class PostAudioServiceTest extends TestCase
         $this->assertSame('titleversebody', Storage::disk('public')->get((string) $post->refresh()->audio_path));
     }
 
+    public function test_a_title_kept_in_french_is_read_with_the_french_voice(): void
+    {
+        Storage::fake('public');
+
+        $post = $this->originalPost('Article body.');
+        $post->forceFill(['title' => 'Mon beau sapin est… rouge', 'title_language' => 'fr', 'strong_language' => true])->saveQuietly();
+
+        $synthesizer = Mockery::mock(SpeechSynthesizer::class);
+        $synthesizer->shouldReceive('synthesize')->once()->ordered()
+            ->with('Warning: this article contains a quote with vulgar language.', 'en-US', 'en-US-Neural2-F')->andReturn('warning');
+        $synthesizer->shouldReceive('synthesize')->once()->ordered()
+            ->with('Mon beau sapin est… rouge', 'fr-FR', 'fr-FR-Neural2-A')->andReturn('titre');
+        $synthesizer->shouldReceive('synthesize')->once()->ordered()
+            ->with('Article body.', 'en-US', 'en-US-Neural2-F')->andReturn('body');
+
+        (new PostAudioService($synthesizer))->generate((int) $post->getKey(), 'en');
+
+        $this->assertSame('warningtitrebody', Storage::disk('public')->get((string) $post->refresh()->audio_path));
+    }
+
+    public function test_a_title_in_the_readers_own_language_is_read_with_one_voice(): void
+    {
+        Storage::fake('public');
+
+        $post = $this->originalPost('Article body.');
+        $post->forceFill(['title_language' => 'en'])->saveQuietly();
+
+        $synthesizer = Mockery::mock(SpeechSynthesizer::class);
+        $synthesizer->shouldReceive('synthesize')->once()
+            ->with('Article title Article body.', 'en-US', 'en-US-Neural2-F')->andReturn('audio');
+
+        (new PostAudioService($synthesizer))->generate((int) $post->getKey(), 'en');
+    }
+
     public function test_an_epigraph_in_an_unknown_language_is_not_read(): void
     {
         Storage::fake('public');

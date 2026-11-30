@@ -10,7 +10,7 @@ class PostObserver
 {
     public function saved(Post $post): void
     {
-        if (! $post->wasRecentlyCreated && ! $post->wasChanged(['title', 'body', 'epigraph', 'epigraph_language', 'strong_language', 'language', 'published_at', 'source_id'])) {
+        if (! $post->wasRecentlyCreated && ! $post->wasChanged(['title', 'title_language', 'body', 'epigraph', 'epigraph_language', 'strong_language', 'language', 'published_at', 'source_id'])) {
             return;
         }
 

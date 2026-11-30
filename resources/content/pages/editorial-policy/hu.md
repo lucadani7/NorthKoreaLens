@@ -154,7 +154,7 @@ Az NK Lens minden cikke 13 nyelven jelenik meg. Néhány szabály mindegyikre é
 ### Nyelvenként
 
 - **English:** amerikai angol, a helyesírásban (color, recognize) és a dátumokban (July 27, 1953). Egy kivétel: football, nem soccer (lásd lent).
-- **Română:** Phenian; Peninsula Coreeană; az olvasót „tu”-nak szólítjuk.
+- **Română:** Phenian; Peninsula Coreeană; az olvasót „tu”-nak szólítjuk; „Isus”, „Hristos” vagy „Cristos” nélkül, hogy ne válasszunk az ortodox, a katolikus és más hagyományok között.
 - **한국어:** a dél-koreai norma (북한, 남한); az észak-koreai intézmények megtartják saját írásmódjukat, például 로동신문.
 - **Deutsch:** „du”; Pjöngjang; „Sippenhaft” helyett „Kollektivschuld”; és két szó, amelyet soha nem használunk (lásd lent).
 - **Français:** „vous”.

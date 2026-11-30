@@ -154,7 +154,7 @@ Ogni articolo di NK Lens esce in 13 lingue. Alcune regole valgono per tutte, e o
 ### Lingua per lingua
 
 - **English:** inglese americano, nell'ortografia (color, recognize) e nelle date (July 27, 1953). Un'eccezione: football, non soccer (vedi sotto).
-- **Română:** Phenian; Peninsula Coreeană; diamo del «tu» al lettore.
+- **Română:** Phenian; Peninsula Coreeană; diamo del «tu» al lettore; «Isus», senza «Hristos» o «Cristos», per non scegliere tra la tradizione ortodossa, quella cattolica e le altre.
 - **한국어:** lo standard sudcoreano (북한, 남한); le istituzioni nordcoreane mantengono la propria grafia, come 로동신문.
 - **Deutsch:** «du»; Pjöngjang; «Kollektivschuld» invece di «Sippenhaft»; e due parole che non usiamo mai (vedi sotto).
 - **Français:** «vous».

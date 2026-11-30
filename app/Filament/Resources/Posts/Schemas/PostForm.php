@@ -175,6 +175,11 @@ class PostForm
                         ->helperText('Optional verse or quote, shown centred in bold italics above the text. One line per row; the same in every language.')
                         ->rows(5)
                         ->columnSpanFull(),
+                    Select::make('title_language')
+                        ->label('Language of the title')
+                        ->options(config('locales.supported'))
+                        ->placeholder('The language of each translation')
+                        ->helperText('Only for a title kept the same in every language: the audio reads it with a voice for this language.'),
                     Select::make('epigraph_language')
                         ->label('Language of the epigraph')
                         ->options(config('locales.supported'))

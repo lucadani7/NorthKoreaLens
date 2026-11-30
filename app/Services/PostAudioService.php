@@ -243,23 +243,52 @@ class PostAudioService
         $hash = hash('sha256', $locale."\0".$voice['language_code']."\0".$voice['name']."\0".$text);
         $readerVoice = ['language_code' => $voice['language_code'], 'voice_name' => $voice['name']];
         $epigraph = $this->epigraphPart($post);
+        $titleVoice = $this->titleVoice($post, $locale);
 
-        if ($epigraph === null) {
+        if ($epigraph === null && $titleVoice === null) {
             return ['record' => $record, 'parts' => [['text' => $text, ...$readerVoice]], 'hash' => $hash];
         }
 
-        // Title, then the epigraph in its own language, then the text, as on the page.
-        $title = $this->plainText($warning.$record->title);
+        // Title, then the epigraph in its own language, then the text, as on the page. A title kept
+        // the same in every language (e.g. a French one) is read with a voice for its own language.
+        $parts = $titleVoice === null
+            ? [['text' => $this->plainText($warning.$record->title), ...$readerVoice]]
+            : [['text' => $this->plainText($warning), ...$readerVoice], ['text' => $this->plainText((string) $record->title), ...$titleVoice]];
+
+        if ($epigraph !== null) {
+            $parts[] = $epigraph;
+        }
+
+        $parts[] = ['text' => $this->plainText($body), ...$readerVoice];
+        $extra = $epigraph === null ? [] : [$epigraph['language_code'], $epigraph['voice_name'], $epigraph['model'], $epigraph['prompt'], $epigraph['text']];
+
+        if ($titleVoice !== null) {
+            $extra = [...$extra, 'title', $titleVoice['language_code'], $titleVoice['voice_name']];
+        }
 
         return [
             'record' => $record,
-            'parts' => array_values(array_filter([
-                ['text' => $title, ...$readerVoice],
-                $epigraph,
-                ['text' => $this->plainText($body), ...$readerVoice],
-            ], fn (array $part) => $part['text'] !== '')),
-            'hash' => hash('sha256', implode("\0", [$hash, $epigraph['language_code'], $epigraph['voice_name'], $epigraph['model'], $epigraph['prompt'], $epigraph['text']])),
+            'parts' => array_values(array_filter($parts, fn (array $part) => $part['text'] !== '')),
+            'hash' => hash('sha256', implode("\0", [$hash, ...$extra])),
         ];
+    }
+
+    /**
+     * The voice for a title kept the same in every language, when it differs from the reader's.
+     *
+     * @return array{language_code: string, voice_name: string}|null
+     */
+    private function titleVoice(Post $post, string $locale): ?array
+    {
+        $language = (string) $post->title_language;
+        $voice = config('services.google_tts.voices.'.$language);
+
+        if ($language === '' || $language === $locale || ! is_array($voice)
+            || ! is_string($voice['language_code'] ?? null) || ! is_string($voice['name'] ?? null)) {
+            return null;
+        }
+
+        return ['language_code' => $voice['language_code'], 'voice_name' => $voice['name']];
     }
 
     /**

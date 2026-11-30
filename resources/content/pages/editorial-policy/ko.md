@@ -154,7 +154,7 @@ NK Lens의 모든 기사는 13개 언어로 게재됩니다. 모든 언어에 �
 ### 언어별 원칙
 
 - **English:** 철자(color, recognize)와 날짜(July 27, 1953) 모두 미국 영어. 단, soccer가 아니라 football이라고 씁니다(아래 참조).
-- **Română:** Phenian, Peninsula Coreeană, 독자를 ‘tu’로 부릅니다.
+- **Română:** Phenian, Peninsula Coreeană, 독자를 ‘tu’로 부릅니다. 정교회, 가톨릭 등 어느 전통도 택하지 않도록 ‘Hristos’나 ‘Cristos’ 없이 ‘Isus’라고만 씁니다.
 - **한국어:** 한국의 표준어(북한, 남한). 북한 기관 이름은 로동신문처럼 북한의 표기를 그대로 씁니다.
 - **Deutsch:** ‘du’, Pjöngjang, ‘Sippenhaft’ 대신 ‘Kollektivschuld’. 그리고 절대 쓰지 않는 두 단어가 있습니다(아래 참조).
 - **Français:** ‘vous’.

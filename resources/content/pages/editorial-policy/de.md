@@ -154,7 +154,7 @@ Jeder Artikel auf NK Lens erscheint in 13 Sprachen. Einige Regeln gelten für al
 ### Sprache für Sprache
 
 - **English:** amerikanisches Englisch, bei der Schreibung (color, recognize) und bei Datumsangaben (July 27, 1953). Eine Ausnahme: football, nicht soccer (siehe unten).
-- **Română:** Phenian; Peninsula Coreeană; wir sprechen die Leser mit „tu“ an.
+- **Română:** Phenian; Peninsula Coreeană; wir sprechen die Leser mit „tu“ an; „Isus“ ohne „Hristos“ oder „Cristos“, um nicht zwischen orthodoxer, katholischer und anderen Traditionen zu wählen.
 - **한국어:** der südkoreanische Standard (북한, 남한); nordkoreanische Institutionen behalten ihre eigene Schreibung, etwa 로동신문.
 - **Deutsch:** „du“; Pjöngjang; „Kollektivschuld“ statt „Sippenhaft“; und zwei Wörter, die wir nie verwenden (siehe unten).
 - **Français:** „vous“.
