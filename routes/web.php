@@ -19,6 +19,7 @@ Route::post('locale', LocaleController::class)->name('locale.update');
 Route::get('about', PageController::class)->defaults('page', 'about')->name('about');
 Route::get('editorial-policy', PageController::class)->defaults('page', 'editorial-policy')->name('editorial-policy');
 Route::get('how-to-help', PageController::class)->defaults('page', 'how-to-help')->name('how-to-help');
+Route::get('updates', PageController::class)->defaults('page', 'updates')->name('updates');
 Route::get('sources', SourcesController::class)->name('sources');
 Route::get('glossary', GlossaryController::class)->name('glossary');
 Route::get('team', TeamController::class)->name('team');

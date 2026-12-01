@@ -215,6 +215,16 @@
         @apply bg-slate-50 dark:bg-slate-800/40;
     }
 
+    /* The journal of major updates: each date is a blue label, and its text hangs from it on a
+       line, so the dates stand apart from what happened on them. */
+    .nk-journal h2 {
+        @apply mt-10 inline-block rounded-full bg-nk-blue/10 px-4 py-1.5 text-base font-bold text-nk-blue-dark dark:bg-nk-blue/30 dark:text-white;
+    }
+
+    .nk-journal h2 ~ p {
+        @apply mt-0 ml-4 border-l-2 border-nk-blue/30 pt-3 pl-5 dark:border-sky-300/30;
+    }
+
     /* Korean wraps between words, not inside them ("지지하지", not "지 / 지하지"). */
     :lang(ko) {
         word-break: keep-all;

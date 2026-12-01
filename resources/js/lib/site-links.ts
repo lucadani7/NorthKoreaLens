@@ -1,4 +1,11 @@
-import { about, editorialPolicy, howToHelp, sources, team } from '@/routes';
+import {
+    about,
+    editorialPolicy,
+    howToHelp,
+    sources,
+    team,
+    updates,
+} from '@/routes';
 
 /** Pages about NK Lens, in the header (and the phone menu) on every public page. */
 export const SITE_LINKS = [
@@ -7,4 +14,5 @@ export const SITE_LINKS = [
     { title: 'Editorial policy', href: editorialPolicy() },
     { title: 'Sources', href: sources() },
     { title: 'How you can help', href: howToHelp() },
+    { title: 'Major updates', href: updates() },
 ];

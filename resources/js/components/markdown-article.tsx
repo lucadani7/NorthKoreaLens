@@ -15,6 +15,8 @@ type Props = {
     afterIntro?: ReactNode;
     /** The section to highlight in the sections column, e.g. "glossary". */
     active?: string | null;
+    /** A journal (the major updates): dates shown as labels, each with its text on a line below. */
+    journal?: boolean;
 };
 
 /** A page the team wrote in Markdown, rendered on the server. */
@@ -23,6 +25,7 @@ export default function MarkdownArticle({
     children,
     afterIntro,
     active = null,
+    journal = false,
 }: Props) {
     const { t, locale } = useTranslation();
     const bodyRef = useRef<HTMLDivElement>(null);
@@ -94,14 +97,20 @@ export default function MarkdownArticle({
 
                     <div ref={bodyRef} lang={page.locale}>
                         <div
-                            className="nk-prose mt-6"
+                            className={cn(
+                                'nk-prose mt-6',
+                                journal && 'nk-journal',
+                            )}
                             // Our own Markdown, rendered by the server with raw HTML stripped.
                             dangerouslySetInnerHTML={{ __html: intro }}
                         />
                         {afterIntro}
                         {rest && (
                             <div
-                                className="nk-prose mt-6"
+                                className={cn(
+                                    'nk-prose mt-6',
+                                    journal && 'nk-journal',
+                                )}
                                 dangerouslySetInnerHTML={{ __html: rest }}
                             />
                         )}

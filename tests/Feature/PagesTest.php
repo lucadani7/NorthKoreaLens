@@ -32,6 +32,7 @@ class PagesTest extends TestCase
             'about' => ['about', 'About NK Lens'],
             'editorial policy' => ['editorial-policy', 'Editorial policy'],
             'how to help' => ['how-to-help', 'How you can help'],
+            'major updates' => ['updates', 'Major updates'],
         ];
     }
 
@@ -104,7 +105,7 @@ class PagesTest extends TestCase
 
     public function test_every_page_exists_in_every_interface_language(): void
     {
-        foreach (['about', 'team', 'editorial-policy', 'how-to-help', 'sources', 'glossary'] as $slug) {
+        foreach (['about', 'team', 'editorial-policy', 'how-to-help', 'sources', 'glossary', 'updates'] as $slug) {
             $english = PageData::load($slug, 'en');
             $this->assertNotNull($english);
 
