@@ -52,6 +52,28 @@ avoid: string[],
 description: string,
 sources: string[],
 };
+export type MarketItemData = {
+key: string,
+name: string,
+unit: string,
+};
+export type MarketObservationData = {
+date: string,
+place: string,
+item: string,
+price: number,
+source: string,
+};
+export type MarketPlaceData = {
+key: string,
+name: string,
+};
+export type MarketSourceData = {
+key: string,
+name: string,
+title: string,
+url: string,
+};
 export type PageData = {
 slug: string,
 title: string,

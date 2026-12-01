@@ -3,15 +3,17 @@ import { Fragment } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
 import { isCuriosity } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
-import { calendar, glossary, home } from '@/routes';
+import { calendar, glossary, home, marketPrices } from '@/routes';
 
 /** The section the home page shows (Category::DEFAULT). */
 export const DEFAULT_SECTION = 'news';
 
-/** The glossary and the calendar are not feed sections, but they are listed among them, right after News. */
+/** The glossary, the calendar and the market prices are not feed sections, but they are listed among them, right after News. */
 export const GLOSSARY = 'glossary';
 
 export const CALENDAR = 'calendar';
+
+export const MARKET_PRICES = 'market-prices';
 
 type Props = {
     categories: App.Data.CategoryData[];
@@ -116,6 +118,14 @@ export default function CategoryNav({
                                 onNavigate={onNavigate}
                             >
                                 {t('Intercorean Calendar')}
+                            </NavLink>
+                            <NavLink
+                                href={marketPrices()}
+                                active={active === MARKET_PRICES}
+                                reference
+                                onNavigate={onNavigate}
+                            >
+                                {t('Black market prices')}
                             </NavLink>
                         </>
                     )}

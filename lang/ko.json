@@ -330,5 +330,12 @@
     "Juche :year": "주체 :year년",
     "Korean Peninsula time (UTC+9)": "한반도 시간(UTC+9)",
     "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "참고: 한반도는 이미 :date입니다. 이 달력은 서울과 평양의 시간(UTC+9)을 따르며, 이는 사용자가 있는 곳의 시간과 다를 수 있습니다.",
-    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "참고: 한반도는 아직 :date입니다. 이 달력은 서울과 평양의 시간(UTC+9)을 따르며, 이는 사용자가 있는 곳의 시간과 다를 수 있습니다."
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "참고: 한반도는 아직 :date입니다. 이 달력은 서울과 평양의 시간(UTC+9)을 따르며, 이는 사용자가 있는 곳의 시간과 다를 수 있습니다.",
+    "Black market prices": "장마당 물가",
+    "won per kg": "원/kg",
+    "won per US dollar": "원/미국 달러",
+    "won per Chinese yuan": "원/중국 위안",
+    "Place": "지역",
+    "Price": "가격",
+    "We cannot run a survey of our own: independent journalism is not allowed in North Korea, and people who send information abroad risk years of forced labor, a political prison camp or even execution. The figures here come from the surveys of newsrooms that have sources inside the country, and every value has its source.": "우리는 자체 조사를 할 수 없습니다. 북한에서는 독립 언론이 허용되지 않으며, 외부로 정보를 보내는 사람은 수년의 강제 노동, 정치범수용소, 심지어 처형까지 당할 수 있습니다. 여기 실린 수치는 북한 내부에 소식통을 둔 매체들의 조사에서 나온 것이며, 모든 값에 출처를 밝혔습니다."
 }

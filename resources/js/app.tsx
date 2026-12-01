@@ -23,6 +23,7 @@ void createInertiaApp({
             case name === 'team':
             case name === 'glossary':
             case name === 'calendar':
+            case name === 'market-prices':
                 return PublicLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;

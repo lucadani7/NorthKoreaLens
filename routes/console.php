@@ -13,3 +13,6 @@ Schedule::command('feeds:fetch')->hourly()->withoutOverlapping();
 
 // Send Rodong Sinmun posts to the Unspun service again when their text could not be read.
 Schedule::command('posts:unspin')->dailyAt('04:17')->withoutOverlapping();
+
+// Propose black market prices from new Daily NK market reports; a person accepts them in the admin panel.
+Schedule::command('market-prices:scan')->dailyAt('05:23')->withoutOverlapping();

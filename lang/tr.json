@@ -330,5 +330,12 @@
     "Juche :year": "Juche :year",
     "Korean Peninsula time (UTC+9)": "Kore Yarımadası saati (UTC+9)",
     "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Dikkat: Kore Yarımadası'nda şu an tarih zaten :date. Takvim Seul ve Pyongyang saatini (UTC+9) izler; bu saat bulunduğun yerin saatinden farklı olabilir.",
-    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Dikkat: Kore Yarımadası'nda tarih hâlâ :date. Takvim Seul ve Pyongyang saatini (UTC+9) izler; bu saat bulunduğun yerin saatinden farklı olabilir."
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Dikkat: Kore Yarımadası'nda tarih hâlâ :date. Takvim Seul ve Pyongyang saatini (UTC+9) izler; bu saat bulunduğun yerin saatinden farklı olabilir.",
+    "Black market prices": "Karaborsa fiyatları",
+    "won per kg": "won/kg",
+    "won per US dollar": "won/ABD doları",
+    "won per Chinese yuan": "won/Çin yuanı",
+    "Place": "Yer",
+    "Price": "Fiyat",
+    "We cannot run a survey of our own: independent journalism is not allowed in North Korea, and people who send information abroad risk years of forced labor, a political prison camp or even execution. The figures here come from the surveys of newsrooms that have sources inside the country, and every value has its source.": "Kendi anketimizi yapamıyoruz: Kuzey Kore'de bağımsız gazeteciliğe izin verilmiyor ve dışarıya bilgi gönderenler yıllarca zorla çalıştırılma, siyasi tutuklu kampı, hatta idam riskiyle karşı karşıya. Buradaki rakamlar ülke içinde kaynakları olan yayın kuruluşlarının anketlerinden geliyor ve her değerin kaynağı var."
 }

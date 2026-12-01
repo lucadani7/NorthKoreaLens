@@ -6,6 +6,7 @@ use App\Calendar\IntercoreanCalendar;
 use App\Editorial\PostLinter;
 use App\Editorial\Violation;
 use App\Glossary\Glossary;
+use App\Markets\MarketPrices;
 use Illuminate\Console\Command;
 
 /**
@@ -15,7 +16,7 @@ use Illuminate\Console\Command;
 class LintTeamPosts extends Command
 {
     protected $signature = 'posts:lint
-        {files?* : JSON files to check; every team post file when left out (the glossary and the calendar are always checked)}
+        {files?* : JSON files to check; every team post file when left out (the glossary, the calendar and the market prices are always checked)}
         {--strict : Fail on warnings too}
         {--notices : Also show notices, for rules to review by eye}';
 
@@ -24,8 +25,8 @@ class LintTeamPosts extends Command
     public function handle(PostLinter $linter): int
     {
         /** @var list<string> $files */
-        // The glossary and the calendar have their own formats and are checked below.
-        $files = $this->argument('files') ?: array_values(array_filter(glob(database_path('data/*/*.json')) ?: [], fn (string $file) => ! in_array(basename(dirname($file)), ['glossary', 'calendar'], true)));
+        // The glossary, the calendar and the market prices have their own formats and are checked below.
+        $files = $this->argument('files') ?: array_values(array_filter(glob(database_path('data/*/*.json')) ?: [], fn (string $file) => ! in_array(basename(dirname($file)), ['glossary', 'calendar', 'market-prices'], true)));
         $errors = 0;
         $warnings = 0;
         $notices = 0;
@@ -74,6 +75,12 @@ class LintTeamPosts extends Command
                     default => $warnings++,
                 };
             }
+        }
+
+        // The black market prices: every value complete, with a known source.
+        foreach (MarketPrices::fromFile()->problems(array_map('strval', array_keys((array) config('locales.supported', [])))) as $problem) {
+            $this->error("market-prices {$problem}");
+            $errors++;
         }
 
         $failed = $errors > 0 || ($this->option('strict') && $warnings > 0);

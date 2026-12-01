@@ -1,0 +1,844 @@
+{
+    "items": [
+        {
+            "key": "rice",
+            "unit": "kg",
+            "names": {
+                "en": "Rice",
+                "ro": "Orez",
+                "ko": "쌀",
+                "de": "Reis",
+                "fr": "Riz",
+                "es": "Arroz",
+                "it": "Riso",
+                "pt": "Arroz",
+                "tr": "Pirinç",
+                "nb": "Ris",
+                "ru": "Рис",
+                "uk": "Рис",
+                "hu": "Rizs"
+            }
+        },
+        {
+            "key": "corn",
+            "unit": "kg",
+            "names": {
+                "en": "Corn",
+                "ro": "Porumb",
+                "ko": "옥수수",
+                "de": "Mais",
+                "fr": "Maïs",
+                "es": "Maíz",
+                "it": "Mais",
+                "pt": "Milho",
+                "tr": "Mısır",
+                "nb": "Mais",
+                "ru": "Кукуруза",
+                "uk": "Кукурудза",
+                "hu": "Kukorica"
+            }
+        },
+        {
+            "key": "gasoline",
+            "unit": "kg",
+            "names": {
+                "en": "Gasoline",
+                "ro": "Benzină",
+                "ko": "휘발유",
+                "de": "Benzin",
+                "fr": "Essence",
+                "es": "Gasolina",
+                "it": "Benzina",
+                "pt": "Gasolina",
+                "tr": "Benzin",
+                "nb": "Bensin",
+                "ru": "Бензин",
+                "uk": "Бензин",
+                "hu": "Benzin"
+            }
+        },
+        {
+            "key": "diesel",
+            "unit": "kg",
+            "names": {
+                "en": "Diesel",
+                "ro": "Motorină",
+                "ko": "경유",
+                "de": "Diesel",
+                "fr": "Gazole",
+                "es": "Gasóleo",
+                "it": "Gasolio",
+                "pt": "Diesel",
+                "tr": "Motorin",
+                "nb": "Diesel",
+                "ru": "Дизельное топливо",
+                "uk": "Дизельне пальне",
+                "hu": "Gázolaj"
+            }
+        },
+        {
+            "key": "usd",
+            "unit": "usd",
+            "names": {
+                "en": "US dollar",
+                "ro": "Dolar american",
+                "ko": "미국 달러",
+                "de": "US-Dollar",
+                "fr": "Dollar américain",
+                "es": "Dólar estadounidense",
+                "it": "Dollaro statunitense",
+                "pt": "Dólar americano",
+                "tr": "ABD doları",
+                "nb": "Amerikansk dollar",
+                "ru": "Доллар США",
+                "uk": "Долар США",
+                "hu": "Amerikai dollár"
+            }
+        },
+        {
+            "key": "cny",
+            "unit": "cny",
+            "names": {
+                "en": "Chinese yuan",
+                "ro": "Yuan chinezesc",
+                "ko": "중국 위안",
+                "de": "Chinesischer Yuan",
+                "fr": "Yuan chinois",
+                "es": "Yuan chino",
+                "it": "Yuan cinese",
+                "pt": "Yuan chinês",
+                "tr": "Çin yuanı",
+                "nb": "Kinesisk yuan",
+                "ru": "Китайский юань",
+                "uk": "Китайський юань",
+                "hu": "Kínai jüan"
+            }
+        }
+    ],
+    "places": [
+        {
+            "key": "pyongyang",
+            "names": {
+                "en": "Pyongyang",
+                "ro": "Phenian",
+                "ko": "평양",
+                "de": "Pjöngjang",
+                "fr": "Pyongyang",
+                "es": "Pionyang",
+                "it": "Pyongyang",
+                "pt": "Pyongyang",
+                "tr": "Pyongyang",
+                "nb": "Pyongyang",
+                "ru": "Пхеньян",
+                "uk": "Пхеньян",
+                "hu": "Phenjan"
+            }
+        },
+        {
+            "key": "sinuiju",
+            "names": {
+                "en": "Sinuiju",
+                "ro": "Sinuiju",
+                "ko": "신의주",
+                "de": "Sinuiju",
+                "fr": "Sinuiju",
+                "es": "Sinuiju",
+                "it": "Sinuiju",
+                "pt": "Sinuiju",
+                "tr": "Sinuiju",
+                "nb": "Sinuiju",
+                "ru": "Синыйджу",
+                "uk": "Сінийджу",
+                "hu": "Szinidzsu"
+            }
+        },
+        {
+            "key": "hyesan",
+            "names": {
+                "en": "Hyesan",
+                "ro": "Hyesan",
+                "ko": "혜산",
+                "de": "Hyesan",
+                "fr": "Hyesan",
+                "es": "Hyesan",
+                "it": "Hyesan",
+                "pt": "Hyesan",
+                "tr": "Hyesan",
+                "nb": "Hyesan",
+                "ru": "Хесан",
+                "uk": "Хесан",
+                "hu": "Hjeszan"
+            }
+        },
+        {
+            "key": "north-provinces",
+            "names": {
+                "en": "North Hamgyong and Ryanggang",
+                "ro": "Hamgyong de Nord și Ryanggang",
+                "ko": "함경북도·량강도",
+                "de": "Nord-Hamgyong und Ryanggang",
+                "fr": "Hamgyong du Nord et Ryanggang",
+                "es": "Hamgyong del Norte y Ryanggang",
+                "it": "Hamgyong Settentrionale e Ryanggang",
+                "pt": "Hamgyong do Norte e Ryanggang",
+                "tr": "Kuzey Hamgyong ve Ryanggang",
+                "nb": "Nord-Hamgyong og Ryanggang",
+                "ru": "Северная Хамгён и Рянган",
+                "uk": "Північна Хамгьон і Рянган",
+                "hu": "Észak-Hamgjong és Rjanggang"
+            }
+        }
+    ],
+    "sources": [
+        {
+            "key": "dnk-2025-08-highest-since-2009",
+            "name": "Daily NK",
+            "title": "New data shows N. Korea rice prices hit highest level since 2009 currency reform",
+            "url": "https://www.dailynk.com/english/new-data-north-korea-rice-prices-hit-highest-level-since-2009-currency-reform/"
+        },
+        {
+            "key": "dnk-2025-08-malnutrition",
+            "name": "Daily NK",
+            "title": "Malnutrition spreads across North Korea as food prices surge over 50 percent",
+            "url": "https://www.dailynk.com/english/malnutrition-spreads-across-north-korea-food-prices-surge-over-50-percent/"
+        },
+        {
+            "key": "dnk-2025-09-china-visit",
+            "name": "Daily NK",
+            "title": "N. Korea's currency plunges after Kim Jong Un's China visit",
+            "url": "https://www.dailynk.com/english/n-koreas-currency-plunges-after-kim-jong-uns-china-visit/"
+        },
+        {
+            "key": "dnk-2026-01-corn-surges",
+            "name": "Daily NK",
+            "title": "Rice prices fall but corn surges, squeezing North Korea's poorest consumers",
+            "url": "https://www.dailynk.com/english/rice-prices-fall-but-corn-surges-squeezing-north-koreas-poorest-consumers/"
+        },
+        {
+            "key": "dnk-2026-02-downward-trend",
+            "name": "Daily NK",
+            "title": "North Korean market prices continue downward trend as currency rates fall",
+            "url": "https://www.dailynk.com/english/north-korean-market-prices-continue-downward-trend-as-currency-rates-fall/"
+        },
+        {
+            "key": "dnk-2026-03-record-highs",
+            "name": "Daily NK",
+            "title": "Rice and corn prices hit record highs in North Korea amid China transport revival",
+            "url": "https://www.dailynk.com/english/rice-and-corn-prices-hit-record-highs-in-north-korea-amid-china-transport-revival/"
+        },
+        {
+            "key": "ap-2026-03-prices",
+            "name": "ASIAPRESS",
+            "title": "Prices in North Korea are rising sharply (survey of 13 March 2026)",
+            "url": "https://www.asiapress.org/rimjin-gang/2026/03/society-economy/prices/"
+        },
+        {
+            "key": "dnk-2026-04-dollar-record",
+            "name": "Daily NK",
+            "title": "North Korea's black market dollar rate breaks all-time record",
+            "url": "https://www.dailynk.com/english/north-korea-exchange-rate-record-high/"
+        },
+        {
+            "key": "dnk-2026-04-ease",
+            "name": "Daily NK",
+            "title": "North Korea market prices ease in April 2026",
+            "url": "https://www.dailynk.com/english/north-korea-market-prices-ease-april-2026/"
+        },
+        {
+            "key": "dnk-2026-05-surge",
+            "name": "Daily NK",
+            "title": "North Korea market prices surge again in May 2026",
+            "url": "https://www.dailynk.com/english/north-korea-market-prices-surge-grain-fuel-2026/"
+        },
+        {
+            "key": "dnk-2026-06-record",
+            "name": "Daily NK",
+            "title": "Rice and corn prices hit record highs in North Korean markets",
+            "url": "https://www.dailynk.com/english/north-korea-rice-corn-prices-record-high/"
+        },
+        {
+            "key": "dnk-2026-07-fall",
+            "name": "Daily NK",
+            "title": "North Korea rice prices drop nearly 20%",
+            "url": "https://www.dailynk.com/english/north-korea-rice-prices-fall/"
+        },
+        {
+            "key": "dnk-2026-09-first-fall",
+            "name": "Daily NK",
+            "title": "North Korea's rice prices fall for the first time in two months",
+            "url": "https://www.dailynk.com/english/north-korea-rice-prices-fall-market-survey/"
+        },
+        {
+            "key": "dnk-2026-09-yuan",
+            "name": "Daily NK",
+            "title": "Yuan loses ground against dollar as North Korean market prices keep falling",
+            "url": "https://www.dailynk.com/english/north-korea-market-prices-rice-corn-exchange-rate/"
+        },
+        {
+            "key": "dnk-2026-10-climb",
+            "name": "Daily NK",
+            "title": "Rice prices climb again in North Korea as fresh corn drives grain prices down",
+            "url": "https://www.dailynk.com/english/north-korea-rice-prices-rise-corn-yuan-fall/"
+        },
+        {
+            "key": "dnk-2026-11-harvest",
+            "name": "Daily NK",
+            "title": "Rice prices fall 10% in North Korea after harvest",
+            "url": "https://www.dailynk.com/english/north-korea-rice-prices-fall-harvest-yuan-exchange-rate/"
+        },
+        {
+            "key": "dnk-2026-11-small-traders",
+            "name": "Daily NK",
+            "title": "Weak won pushes North Korea's small retailers out of business",
+            "url": "https://www.dailynk.com/english/north-korea-exchange-rate-small-traders-quit-markets/"
+        }
+    ],
+    "observations": [
+        {
+            "date": "2025-03-14",
+            "place": "north-provinces",
+            "item": "cny",
+            "price": 3100,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2025-03-14",
+            "place": "north-provinces",
+            "item": "corn",
+            "price": 3300,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2025-03-14",
+            "place": "north-provinces",
+            "item": "diesel",
+            "price": 16700,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2025-03-14",
+            "place": "north-provinces",
+            "item": "gasoline",
+            "price": 19000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2025-03-14",
+            "place": "north-provinces",
+            "item": "rice",
+            "price": 8700,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2025-03-14",
+            "place": "north-provinces",
+            "item": "usd",
+            "price": 22400,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2025-07-19",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 13800,
+            "source": "dnk-2025-08-highest-since-2009"
+        },
+        {
+            "date": "2025-08-03",
+            "place": "hyesan",
+            "item": "rice",
+            "price": 15300,
+            "source": "dnk-2025-08-highest-since-2009"
+        },
+        {
+            "date": "2025-08-03",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 15200,
+            "source": "dnk-2025-08-highest-since-2009"
+        },
+        {
+            "date": "2025-08-03",
+            "place": "sinuiju",
+            "item": "rice",
+            "price": 15250,
+            "source": "dnk-2025-08-highest-since-2009"
+        },
+        {
+            "date": "2025-08-17",
+            "place": "hyesan",
+            "item": "rice",
+            "price": 24000,
+            "source": "dnk-2025-08-malnutrition"
+        },
+        {
+            "date": "2025-08-17",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 23200,
+            "source": "dnk-2025-08-malnutrition"
+        },
+        {
+            "date": "2025-08-17",
+            "place": "sinuiju",
+            "item": "rice",
+            "price": 23300,
+            "source": "dnk-2025-08-malnutrition"
+        },
+        {
+            "date": "2025-08-31",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 24000,
+            "source": "dnk-2025-09-china-visit"
+        },
+        {
+            "date": "2025-08-31",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 43400,
+            "source": "dnk-2025-09-china-visit"
+        },
+        {
+            "date": "2025-09-15",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 25700,
+            "source": "dnk-2025-09-china-visit"
+        },
+        {
+            "date": "2025-09-15",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 31000,
+            "source": "dnk-2025-09-china-visit"
+        },
+        {
+            "date": "2025-11-23",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 35300,
+            "source": "dnk-2026-11-small-traders"
+        },
+        {
+            "date": "2026-01-04",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 39200,
+            "source": "dnk-2026-01-corn-surges"
+        },
+        {
+            "date": "2026-02-01",
+            "place": "pyongyang",
+            "item": "cny",
+            "price": 5000,
+            "source": "dnk-2026-02-downward-trend"
+        },
+        {
+            "date": "2026-02-01",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 35700,
+            "source": "dnk-2026-02-downward-trend"
+        },
+        {
+            "date": "2026-03-06",
+            "place": "north-provinces",
+            "item": "cny",
+            "price": 6400,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-06",
+            "place": "north-provinces",
+            "item": "corn",
+            "price": 4200,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-06",
+            "place": "north-provinces",
+            "item": "diesel",
+            "price": 42000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-06",
+            "place": "north-provinces",
+            "item": "gasoline",
+            "price": 45000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-06",
+            "place": "north-provinces",
+            "item": "rice",
+            "price": 23000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-06",
+            "place": "north-provinces",
+            "item": "usd",
+            "price": 45000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-13",
+            "place": "north-provinces",
+            "item": "cny",
+            "price": 7200,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-13",
+            "place": "north-provinces",
+            "item": "corn",
+            "price": 4500,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-13",
+            "place": "north-provinces",
+            "item": "diesel",
+            "price": 62000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-13",
+            "place": "north-provinces",
+            "item": "gasoline",
+            "price": 64000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-13",
+            "place": "north-provinces",
+            "item": "rice",
+            "price": 24000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-13",
+            "place": "north-provinces",
+            "item": "usd",
+            "price": 52000,
+            "source": "ap-2026-03-prices"
+        },
+        {
+            "date": "2026-03-15",
+            "place": "pyongyang",
+            "item": "corn",
+            "price": 8000,
+            "source": "dnk-2026-03-record-highs"
+        },
+        {
+            "date": "2026-03-15",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 51300,
+            "source": "dnk-2026-03-record-highs"
+        },
+        {
+            "date": "2026-03-29",
+            "place": "pyongyang",
+            "item": "diesel",
+            "price": 57800,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-03-29",
+            "place": "pyongyang",
+            "item": "gasoline",
+            "price": 59700,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-03-29",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 25300,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-03-29",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 54200,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-04-12",
+            "place": "hyesan",
+            "item": "cny",
+            "price": 8550,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-04-12",
+            "place": "sinuiju",
+            "item": "cny",
+            "price": 8530,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-04-12",
+            "place": "pyongyang",
+            "item": "corn",
+            "price": 9700,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-04-12",
+            "place": "pyongyang",
+            "item": "diesel",
+            "price": 72600,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-04-12",
+            "place": "pyongyang",
+            "item": "gasoline",
+            "price": 77700,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-04-12",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 31300,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-04-12",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 70100,
+            "source": "dnk-2026-04-dollar-record"
+        },
+        {
+            "date": "2026-04-26",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 31000,
+            "source": "dnk-2026-04-ease"
+        },
+        {
+            "date": "2026-05-10",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 32700,
+            "source": "dnk-2026-05-surge"
+        },
+        {
+            "date": "2026-06-07",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 38500,
+            "source": "dnk-2026-06-record"
+        },
+        {
+            "date": "2026-06-07",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 65200,
+            "source": "dnk-2026-06-record"
+        },
+        {
+            "date": "2026-07-05",
+            "place": "hyesan",
+            "item": "cny",
+            "price": 8930,
+            "source": "dnk-2026-07-fall"
+        },
+        {
+            "date": "2026-07-05",
+            "place": "sinuiju",
+            "item": "cny",
+            "price": 8920,
+            "source": "dnk-2026-07-fall"
+        },
+        {
+            "date": "2026-07-05",
+            "place": "pyongyang",
+            "item": "corn",
+            "price": 11000,
+            "source": "dnk-2026-07-fall"
+        },
+        {
+            "date": "2026-07-05",
+            "place": "hyesan",
+            "item": "rice",
+            "price": 31300,
+            "source": "dnk-2026-07-fall"
+        },
+        {
+            "date": "2026-07-05",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 31200,
+            "source": "dnk-2026-07-fall"
+        },
+        {
+            "date": "2026-07-05",
+            "place": "sinuiju",
+            "item": "rice",
+            "price": 31000,
+            "source": "dnk-2026-07-fall"
+        },
+        {
+            "date": "2026-07-05",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 60000,
+            "source": "dnk-2026-07-fall"
+        },
+        {
+            "date": "2026-08-30",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 45100,
+            "source": "dnk-2026-09-first-fall"
+        },
+        {
+            "date": "2026-09-27",
+            "place": "hyesan",
+            "item": "corn",
+            "price": 16000,
+            "source": "dnk-2026-09-yuan"
+        },
+        {
+            "date": "2026-09-27",
+            "place": "pyongyang",
+            "item": "corn",
+            "price": 16300,
+            "source": "dnk-2026-09-yuan"
+        },
+        {
+            "date": "2026-09-27",
+            "place": "sinuiju",
+            "item": "corn",
+            "price": 16100,
+            "source": "dnk-2026-09-yuan"
+        },
+        {
+            "date": "2026-09-27",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 40800,
+            "source": "dnk-2026-10-climb"
+        },
+        {
+            "date": "2026-09-27",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 69100,
+            "source": "dnk-2026-09-yuan"
+        },
+        {
+            "date": "2026-10-11",
+            "place": "hyesan",
+            "item": "cny",
+            "price": 11320,
+            "source": "dnk-2026-10-climb"
+        },
+        {
+            "date": "2026-10-11",
+            "place": "sinuiju",
+            "item": "cny",
+            "price": 11340,
+            "source": "dnk-2026-10-climb"
+        },
+        {
+            "date": "2026-10-11",
+            "place": "pyongyang",
+            "item": "corn",
+            "price": 14800,
+            "source": "dnk-2026-10-climb"
+        },
+        {
+            "date": "2026-10-11",
+            "place": "hyesan",
+            "item": "rice",
+            "price": 43800,
+            "source": "dnk-2026-10-climb"
+        },
+        {
+            "date": "2026-10-11",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 43500,
+            "source": "dnk-2026-10-climb"
+        },
+        {
+            "date": "2026-10-11",
+            "place": "sinuiju",
+            "item": "rice",
+            "price": 43700,
+            "source": "dnk-2026-10-climb"
+        },
+        {
+            "date": "2026-10-11",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 71200,
+            "source": "dnk-2026-10-climb"
+        },
+        {
+            "date": "2026-11-08",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 50300,
+            "source": "dnk-2026-11-harvest"
+        },
+        {
+            "date": "2026-11-22",
+            "place": "hyesan",
+            "item": "cny",
+            "price": 11800,
+            "source": "dnk-2026-11-harvest"
+        },
+        {
+            "date": "2026-11-22",
+            "place": "sinuiju",
+            "item": "cny",
+            "price": 11800,
+            "source": "dnk-2026-11-harvest"
+        },
+        {
+            "date": "2026-11-22",
+            "place": "hyesan",
+            "item": "corn",
+            "price": 13600,
+            "source": "dnk-2026-11-harvest"
+        },
+        {
+            "date": "2026-11-22",
+            "place": "pyongyang",
+            "item": "corn",
+            "price": 13700,
+            "source": "dnk-2026-11-harvest"
+        },
+        {
+            "date": "2026-11-22",
+            "place": "sinuiju",
+            "item": "corn",
+            "price": 13800,
+            "source": "dnk-2026-11-harvest"
+        },
+        {
+            "date": "2026-11-22",
+            "place": "pyongyang",
+            "item": "rice",
+            "price": 45300,
+            "source": "dnk-2026-11-harvest"
+        },
+        {
+            "date": "2026-11-22",
+            "place": "pyongyang",
+            "item": "usd",
+            "price": 70200,
+            "source": "dnk-2026-11-harvest"
+        }
+    ]
+}
