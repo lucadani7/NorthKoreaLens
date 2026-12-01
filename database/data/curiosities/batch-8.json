@@ -82,9 +82,7 @@
                 "body": "Hangul írással Kim Il Sung neve 김일성: három szótag, a Kim családnév és egy kétszótagú utónév. A hangulban sosem kell eldönteni, hogyan kapcsolódjon a két szótag. A latin ábécében viszont igen, és a két Korea másként válaszolt erre. Ez minden koreai névre igaz; Kim Il Sung nevét azért hozzuk példának, mert ő alapította az észak-koreai államot.\n\nÉszak-Korea 1992-ben elfogadott latin betűs átírási szabályai a családnevet teszik előre, utána szóközt, és minden kínai eredetű szótagot külön, nagybetűvel írnak. Ezért írja az észak-koreai sajtó, hogy Kim Il Sung, Kim Jong Il és Kim Jong Un.\n\nDél-Korea 2000-ben elfogadott szabályai szerint az utónév szótagjait főszabályként egybe kell írni, de kötőjelet is megengednek közöttük: Min Yongha vagy Min Yong-ha. A gyakorlatban a kötőjel nagyon elterjedt, ezért írják a dél-koreai lapok, például a The Korea Times, hogy Kim Jong-il. Egyik írásmód sem hibás: mindegyik a két Korea egyikének szabályait követi.",
                 "editorial_note": "Források:\n- North Korea, “Guideline for the romanization of Korean” (submitted to the UN Conference on the Standardization of Geographical Names): https://unstats.un.org/unsd/geoinfo/ungegn/docs/8th-uncsgn-docs/inf/8th_UNCSGN_econf.94_INF.72.pdf\n- National Institute of Korean Language, “Romanization of Korean”: https://korean.go.kr/front_eng/roman/roman_01.do\n- Wikipedia, “McCune–Reischauer” (the North Korean variant): https://en.wikipedia.org/wiki/McCune%E2%80%93Reischauer\n- The Korea Times, “Debunking late Kim Jong-il golf myth” (2012): https://www.koreatimes.co.kr/southkorea/20121031/debunking-late-kim-jong-il-golf-myth"
             },
-            "lint_allow": [
-                "kim-hyphen"
-            ]
+            "lint_allow": ["kim-hyphen"]
         },
         {
             "key": "kim-family-name",
