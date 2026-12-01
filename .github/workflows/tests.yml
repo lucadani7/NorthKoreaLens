@@ -55,6 +55,10 @@ jobs:
           tools: composer:v2
           coverage: none
 
+      # The lunisolar dates of the Intercorean Calendar come from ICU, which can differ between versions.
+      - name: ICU version
+        run: php -r 'echo INTL_ICU_VERSION, PHP_EOL;'
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
