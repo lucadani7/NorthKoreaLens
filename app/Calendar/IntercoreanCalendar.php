@@ -59,6 +59,9 @@ class IntercoreanCalendar
     /** @var array<int, array<string, array{dates: list<string>, substitutes: list<string>}>> */
     private array $daysOff = [];
 
+    /** @var array<int, array<string, list<string>>> Lunisolar dates by Gregorian year, shared by every instance. */
+    private static array $lunarDays = [];
+
     /**
      * @param  list<array<string, mixed>>  $entries
      */
@@ -181,9 +184,11 @@ class IntercoreanCalendar
     }
 
     /**
-     * The Korean lunisolar date of a Gregorian day.
+     * The Korean lunisolar date of a Gregorian day: the month, the day and whether the month is
+     * a leap (intercalary) one. Only these fields are read from ICU; how it numbers the lunar
+     * year differs between ICU versions.
      *
-     * @return array{year: int, month: int, day: int, leap: bool}|null
+     * @return array{month: int, day: int, leap: bool}|null
      */
     public static function toLunar(string $date): ?array
     {
@@ -197,7 +202,6 @@ class IntercoreanCalendar
         $calendar->setTime(self::millis($date) + 3 * 3600 * 1000);
 
         return [
-            'year' => (int) $calendar->get(IntlCalendar::FIELD_EXTENDED_YEAR) - 2333,
             'month' => (int) $calendar->get(IntlCalendar::FIELD_MONTH) + 1,
             'day' => (int) $calendar->get(IntlCalendar::FIELD_DAY_OF_MONTH),
             'leap' => (int) $calendar->get(IntlCalendar::FIELD_IS_LEAP_MONTH) === 1,
@@ -205,25 +209,46 @@ class IntercoreanCalendar
     }
 
     /**
-     * The Gregorian day of a lunisolar date; the lunar year is counted like the Gregorian one
-     * it mostly falls in (its first month starts between late January and late February).
+     * The Gregorian days of a year that have a given lunisolar date (not in a leap month): one
+     * for most dates, two for some in the 11th and 12th months, which come back in December.
+     *
+     * @return list<string>
      */
-    public static function fromLunar(int $year, int $month, int $day): ?string
+    public static function fromLunar(int $year, int $month, int $day): array
     {
-        $calendar = self::dangi();
+        return self::lunarDays($year)["{$month}-{$day}"] ?? [];
+    }
 
-        if ($calendar === null) {
-            return null;
+    /**
+     * Every day of a Gregorian year by its lunisolar date ("8-15" => ["2026-09-25"]), worked out
+     * day by day so the lunar year never has to be named.
+     *
+     * @return array<string, list<string>>
+     */
+    private static function lunarDays(int $year): array
+    {
+        if (isset(self::$lunarDays[$year])) {
+            return self::$lunarDays[$year];
         }
 
-        $calendar->clear();
-        $calendar->set(IntlCalendar::FIELD_EXTENDED_YEAR, $year + 2333);
-        $calendar->set(IntlCalendar::FIELD_MONTH, $month - 1);
-        $calendar->set(IntlCalendar::FIELD_IS_LEAP_MONTH, 0);
-        $calendar->set(IntlCalendar::FIELD_DAY_OF_MONTH, $day);
-        $calendar->set(IntlCalendar::FIELD_HOUR_OF_DAY, 12);
+        $days = [];
+        $date = "{$year}-01-01";
 
-        return self::dateOf($calendar->getTime());
+        while (str_starts_with($date, (string) $year)) {
+            $lunar = self::toLunar($date);
+
+            if ($lunar === null) {
+                break;
+            }
+
+            if (! $lunar['leap']) {
+                $days["{$lunar['month']}-{$lunar['day']}"][] = $date;
+            }
+
+            $date = self::addDays($date, 1);
+        }
+
+        return self::$lunarDays[$year] = $days;
     }
 
     /** Easter Sunday in the Gregorian calendar (the anonymous Gregorian algorithm). */
@@ -300,7 +325,7 @@ class IntercoreanCalendar
 
         $dates = match ($rule['type'] ?? null) {
             'fixed' => checkdate($month, $day, $year) ? [sprintf('%04d-%02d-%02d', $year, $month, $day)] : [],
-            'lunar' => [self::fromLunar($year, $month, $day), self::fromLunar($year - 1, $month, $day)],
+            'lunar' => self::fromLunar($year, $month, $day),
             'lunar_stem' => [self::firstStemDay($year, $month, (string) ($rule['stem'] ?? 'jeong'))],
             'easter' => [self::addDays(self::easter($year), (int) ($rule['offset'] ?? 0))],
             'islamic' => self::islamicDates($year, $month, $day),
@@ -413,7 +438,7 @@ class IntercoreanCalendar
 
     private static function firstStemDay(int $year, int $month, string $stem): ?string
     {
-        $first = self::fromLunar($year, $month, 1);
+        $first = self::fromLunar($year, $month, 1)[0] ?? null;
         $wanted = array_search($stem, self::STEMS, true);
 
         if ($first === null || $wanted === false) {
@@ -434,6 +459,7 @@ class IntercoreanCalendar
     /**
      * The days in a Gregorian year that have a given Islamic date (Umm al-Qura calendar): an
      * Islamic year is 11 days shorter, so a date can fall twice in one Gregorian year, or once.
+     * Like the lunisolar dates, only the month and the day are read from ICU.
      *
      * @return list<string>
      */
@@ -444,18 +470,17 @@ class IntercoreanCalendar
         }
 
         $calendar = IntlCalendar::createInstance('UTC', 'en_US@calendar=islamic-umalqura');
-
-        $calendar->setTime(self::millis("{$year}-01-01"));
-        $first = (int) $calendar->get(IntlCalendar::FIELD_EXTENDED_YEAR);
         $dates = [];
+        $date = "{$year}-01-01";
 
-        foreach ([$first, $first + 1] as $islamicYear) {
-            $calendar->clear();
-            $calendar->set(IntlCalendar::FIELD_EXTENDED_YEAR, $islamicYear);
-            $calendar->set(IntlCalendar::FIELD_MONTH, $month - 1);
-            $calendar->set(IntlCalendar::FIELD_DAY_OF_MONTH, $day);
-            $calendar->set(IntlCalendar::FIELD_HOUR_OF_DAY, 12);
-            $dates[] = self::dateOf($calendar->getTime(), 'UTC');
+        while (str_starts_with($date, (string) $year)) {
+            $calendar->setTime(self::millis($date) + 12 * 3600 * 1000);
+
+            if ((int) $calendar->get(IntlCalendar::FIELD_MONTH) + 1 === $month && (int) $calendar->get(IntlCalendar::FIELD_DAY_OF_MONTH) === $day) {
+                $dates[] = $date;
+            }
+
+            $date = self::addDays($date, 1);
         }
 
         return $dates;
