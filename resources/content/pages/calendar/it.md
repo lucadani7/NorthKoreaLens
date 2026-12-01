@@ -2,6 +2,8 @@
 
 Qui trovi le feste e gli eventi storici della penisola coreana: quelli della Corea del Nord, quelli della Corea del Sud e quelli che i due Stati hanno in comune.
 
+**Perché intercoreano?** Perché la penisola coreana ha due Stati, ma fino al 1945 ha avuto una sola storia, e molti giorni ciascuna parte li celebra a modo suo.
+
 - **Nord, Sud e intercoreano.** Ogni giorno ha un'etichetta. Intercoreano indica ciò che riguarda tutta la penisola: la storia prima del 1945, le feste celebrate da entrambi gli Stati e i rapporti tra loro.
 - **Calcolato per ogni anno.** Le feste che seguono il calendario lunisolare, come Seollal e Chuseok, ma anche la Pasqua e le feste musulmane sono calcolate per ogni anno, così come i giorni festivi sostitutivi della Corea del Sud.
 - **Tre modi di scrivere una data.** Per ciò che accadde fino al 1896, quando la Corea adottò il calendario gregoriano, mostriamo anche la data del calendario lunisolare. Tra il 1912 e il 2024 mostriamo anche l'anno Juche, con cui la Corea del Nord contò gli anni fino al 2024. Le altre date sono solo gregoriane.

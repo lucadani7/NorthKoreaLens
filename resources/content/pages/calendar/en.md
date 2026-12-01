@@ -2,6 +2,8 @@
 
 Here are the holidays and historical events of the Korean Peninsula: North Korea's, South Korea's and those the two share.
 
+**Why Intercorean?** Because the Korean Peninsula has two states but, until 1945, one history, and many days that each side marks in its own way.
+
 - **North, South and Intercorean.** Every day has a label. Intercorean means what belongs to the whole peninsula: the history before 1945, the holidays both states keep and the relations between them.
 - **Worked out for any year.** Holidays that follow the lunisolar calendar, such as Seollal and Chuseok, as well as Easter and the Muslim holidays, are computed for every year, and so are South Korea's substitute days off.
 - **Three ways of writing a date.** For what happened up to 1896, when Korea adopted the Gregorian calendar, we also show the date in the lunisolar calendar. Between 1912 and 2024 we also show the Juche year, by which North Korea counted the years until 2024. All other dates are Gregorian only.

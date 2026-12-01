@@ -2,6 +2,8 @@
 
 Her finner du helligdagene og de historiske hendelsene på Koreahalvøya: Nord-Koreas, Sør-Koreas og dem de to statene deler.
 
+**Hvorfor interkoreansk?** Fordi Koreahalvøya har to stater, men fram til 1945 én felles historie, og mange dager markerer hver side på sin egen måte.
+
 - **Nord, Sør og interkoreansk.** Hver dag har en merkelapp. Interkoreansk betyr det som gjelder hele halvøya: historien før 1945, helligdagene begge statene feirer, og forholdet mellom dem.
 - **Regnet ut for hvert år.** Helligdager som følger lunisolarkalenderen, som Seollal og Chuseok, og også påske og de muslimske høytidene regnes ut for hvert år, det samme gjør Sør-Koreas erstatningsfridager.
 - **Tre måter å skrive en dato på.** For det som skjedde fram til 1896, da Korea innførte den gregorianske kalenderen, viser vi også datoen i lunisolarkalenderen. Mellom 1912 og 2024 viser vi også Juche-året, som Nord-Korea talte årene etter fram til 2024. Alle andre datoer er bare gregorianske.
