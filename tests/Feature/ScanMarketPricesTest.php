@@ -70,4 +70,31 @@ class ScanMarketPricesTest extends TestCase
         $proposal->reject();
         $this->assertSame(0, $count());
     }
+
+    public function test_the_scan_proposes_asiapress_survey_tables(): void
+    {
+        $this->seed(CategorySeeder::class);
+        $source = Source::factory()->create(['slug' => 'asiapress', 'name' => 'ASIAPRESS']);
+
+        Post::factory()->for($source)->create([
+            'title' => 'Prices in North Korea are rising sharply',
+            'original_url' => 'https://www.asiapress.org/rimjin-gang/2026/03/society-economy/prices/',
+            'source_published_at' => now(),
+            'body' => str_repeat('ASIAPRESS conducts surveys in North Hamgyong and Ryanggang. ', 30)
+                .'2025/3/14 | 2026/3/6 | 2026/3/20 | Gasoline | 19,000 →45,000 →64,000 '
+                .'| Diesel | 16,700 →42,000 →62,000',
+        ]);
+
+        $this->artisan('market-prices:scan')->assertSuccessful();
+
+        $this->assertSame(2, MarketPriceProposal::count());
+        $this->assertTrue(MarketPriceProposal::where('item', 'diesel')->exists());
+        $this->assertTrue(MarketPriceProposal::where('item', 'gasoline')->exists());
+        $proposal = MarketPriceProposal::where('item', 'gasoline')->firstOrFail();
+        $this->assertSame(['north-provinces', 64000, '2026-03-20'], [
+            $proposal->place,
+            $proposal->price,
+            $proposal->date->toDateString(),
+        ]);
+    }
 }

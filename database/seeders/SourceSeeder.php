@@ -30,6 +30,13 @@ class SourceSeeder extends Seeder
                 'feed_url' => 'https://www.dailynk.com/english/feed/',
             ],
             [
+                'name' => 'ASIAPRESS',
+                'slug' => 'asiapress',
+                'type' => SourceType::Independent,
+                'website_url' => 'https://www.asiapress.org/rimjin-gang/',
+                'feed_url' => 'https://www.asiapress.org/rimjin-gang/feed/',
+            ],
+            [
                 'name' => '38 North',
                 'slug' => '38-north',
                 'type' => SourceType::Analysis,

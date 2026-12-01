@@ -34,6 +34,7 @@ class PriceExtractor
         'pyongyang' => '/\bPyongyang\b/',
         'sinuiju' => '/\bSinuiju\b/',
         'hyesan' => '/\bHyesan\b/',
+        'north-provinces' => '/\b(?:North\s+Hamgyong(?:\s+and|\s*,?\s+and)?|Ryanggang|northern\s+provinces)\b/i',
     ];
 
     private const MONTHS = [
@@ -60,9 +61,9 @@ class PriceExtractor
     public function extract(string $text, DateTimeImmutable $published): array
     {
         $text = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5)));
+        $found = $this->surveyTable($text, $published);
         // Split after a full stop, not after "Nov." or "Sept." and not inside "0.6".
         $sentences = preg_split('/(?<![A-Z][a-z]\.)(?<![A-Z][a-z]{2}\.)(?<=[.!?])\s+(?=[A-Z"“])/u', $text) ?: [];
-        $found = [];
         $lastDate = null;
         $lastPlace = null;
 
@@ -117,6 +118,115 @@ class PriceExtractor
 
             $lastDate = $dates[0] ?? $lastDate;
             $lastPlace = $places === [] ? $lastPlace : (string) array_key_first($places);
+        }
+
+        return $found;
+    }
+
+    /**
+     * ASIAPRESS publishes several surveys as tables whose values are numbers rather than sentences
+     * ending in "won". Read the latest arrow-separated column and keep the survey date and place.
+     *
+     * @return list<array{date: string, place: string, item: string, price: int, sentence: string, flags: list<string>}>
+     */
+    private function surveyTable(string $text, DateTimeImmutable $published): array
+    {
+        $date = null;
+
+        if (preg_match_all('#\b(\d{4})/(\d{1,2})/(\d{1,2})\b#', $text, $dates, PREG_SET_ORDER) > 0) {
+            foreach ($dates as $dateMatch) {
+                $year = (int) $dateMatch[1];
+                $month = (int) $dateMatch[2];
+                $day = (int) $dateMatch[3];
+
+                if (checkdate($month, $day, $year)) {
+                    $candidate = sprintf('%04d-%02d-%02d', $year, $month, $day);
+                    $date = $date === null || $candidate > $date ? $candidate : $date;
+                }
+            }
+        }
+
+        if ($date === null) {
+            $dates = $this->dates($text, $published);
+            $date = $dates[0] ?? null;
+        }
+
+        $place = null;
+
+        if (preg_match('/\b(?:North\s+Hamgyong|Ryanggang|northern\s+provinces)\b/i', $text) === 1) {
+            $place = 'north-provinces';
+        } elseif (preg_match('/\bHyesan\b/i', $text) === 1) {
+            $place = 'hyesan';
+        } elseif (preg_match('/\bSinuiju\b/i', $text) === 1) {
+            $place = 'sinuiju';
+        } elseif (preg_match('/\bPyongyang\b/i', $text) === 1) {
+            $place = 'pyongyang';
+        }
+
+        if ($date === null || $place === null) {
+            return [];
+        }
+
+        $rows = [
+            'gasoline' => '/\b(?:gasoline|petrol)\b/i',
+            'diesel' => '/\bdiesel\b/i',
+            'rice' => '/\b(?:white\s+)?rice\b/i',
+            'corn' => '/\b(?:corn|maize)\b/i',
+            'cny' => '/\b(?:Chinese\s+yuan|yuan|RMB|CNY)\b/i',
+            'usd' => '/\b(?:US\s+dollar|dollars?|USD)\b/i',
+        ];
+
+        $found = [];
+        $normalized = str_replace(['→', '⇒', '->'], [' → ', ' → ', ' → '], $text);
+
+        foreach ($rows as $item => $pattern) {
+            if (preg_match($pattern, $normalized, $match, PREG_OFFSET_CAPTURE) !== 1) {
+                continue;
+            }
+
+            $row = substr($normalized, $match[0][1], 220);
+            $next = null;
+
+            foreach ($rows as $otherItem => $otherPattern) {
+                if ($otherItem === $item) {
+                    continue;
+                }
+
+                if (preg_match($otherPattern, $row, $otherMatch, PREG_OFFSET_CAPTURE) === 1
+                    && $otherMatch[0][1] > 0
+                    && ($next === null || $otherMatch[0][1] < $next)) {
+                    $next = $otherMatch[0][1];
+                }
+            }
+
+            if ($next !== null) {
+                $row = substr($row, 0, $next);
+            }
+
+            if (preg_match_all('#→\s*(\d{1,3}(?:,\d{3})+|\d{4,6})#', $row, $prices) > 0) {
+                $latestPrice = end($prices[1]);
+
+                if (! is_string($latestPrice)) {
+                    continue;
+                }
+
+                $number = (int) str_replace(',', '', $latestPrice);
+            } else {
+                continue;
+            }
+
+            if ($number <= 0) {
+                continue;
+            }
+
+            $found[] = [
+                'date' => $date,
+                'place' => $place,
+                'item' => $item,
+                'price' => $number,
+                'sentence' => trim(preg_replace('/\s+/u', ' ', $row) ?? $row),
+                'flags' => ['survey-table'],
+            ];
         }
 
         return $found;

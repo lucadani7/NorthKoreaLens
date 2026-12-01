@@ -6,47 +6,46 @@ use App\Markets\MarketPrices;
 use App\Markets\PriceExtractor;
 use App\Models\MarketPriceProposal;
 use App\Models\Post;
-use App\Models\Source;
 use DateTimeImmutable;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use Throwable;
 
 /**
- * Reads Daily NK's recent market reports (already imported by feeds:fetch) and proposes the prices
- * they mention. Nothing reaches the site until someone accepts it under "Market prices" in the
- * admin panel.
+ * Reads recent Daily NK and ASIAPRESS market reports (already imported by feeds:fetch) and proposes
+ * the prices they mention. Nothing reaches the site until someone accepts it under "Market prices"
+ * in the admin panel.
  */
 class ScanMarketPrices extends Command
 {
     protected $signature = 'market-prices:scan {--days=30 : How far back to look for reports}';
 
-    protected $description = 'Propose black market prices from recent Daily NK market reports';
+    protected $description = 'Propose black market prices from recent Daily NK and ASIAPRESS reports';
 
     /** Titles that announce a market report. */
     private const TITLE = '/\b(?:prices?|rice|corn|exchange rates?|won|dollar|yuan|markets?)\b/i';
 
     public function handle(PriceExtractor $extractor): int
     {
-        $source = Source::where('slug', 'daily-nk')->first();
-
-        if ($source === null) {
-            $this->warn('There is no Daily NK source.');
-
-            return self::SUCCESS;
-        }
-
         $since = now()->subDays((int) $this->option('days'));
         $posts = Post::query()
-            ->where('source_id', $source->id)
+            ->whereHas('source', fn ($query) => $query->whereIn('slug', ['daily-nk', 'asiapress']))
             ->where(fn ($query) => $query->where('source_published_at', '>=', $since)->orWhere('created_at', '>=', $since))
+            ->with('source')
             ->get()
-            ->filter(fn (Post $post) => preg_match(self::TITLE, (string) $post->title) === 1);
+            ->filter(fn (Post $post) => $post->source?->slug === 'asiapress'
+                || preg_match(self::TITLE, (string) $post->title) === 1);
 
         $known = MarketPrices::current();
         $created = 0;
 
         foreach ($posts as $post) {
+            $source = $post->source;
+
+            if ($source === null) {
+                continue;
+            }
+
             $published = DateTimeImmutable::createFromInterface($post->source_published_at ?? $post->published_at ?? $post->created_at ?? now());
 
             foreach ($extractor->extract($this->textOf($post), $published) as $found) {
@@ -100,9 +99,11 @@ class ScanMarketPrices extends Command
             return $body;
         }
 
-        // The paragraphs of the page, without menus and scripts.
-        preg_match_all('#<p\b[^>]*>(.*?)</p>#is', $html, $paragraphs);
+        // Keep table and paragraph boundaries so ASIAPRESS survey tables remain readable.
+        $html = preg_replace('#<(?:script|style)\b[^>]*>.*?</(?:script|style)>#is', ' ', $html) ?? $html;
+        $html = preg_replace('#</(?:p|div|tr|h1|h2|h3|h4|li|br)>#i', '$0 ', $html) ?? $html;
+        $html = preg_replace('#</(?:td|th)>#i', '$0 | ', $html) ?? $html;
 
-        return implode(' ', array_map('strip_tags', $paragraphs[1]));
+        return html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5);
     }
 }

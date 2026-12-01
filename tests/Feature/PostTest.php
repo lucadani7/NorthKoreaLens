@@ -104,8 +104,9 @@ class PostTest extends TestCase
 
         $this->assertSame(9, Category::count());
         $this->assertTrue(Source::where('slug', 'rodong-sinmun')->first()->type->isPropaganda());
-        // 38 North is seeded inactive; UHN Plus and National Geographic join the active sources.
-        $this->assertSame(9, Source::fetchable()->count());
+        // 38 North is seeded inactive; ASIAPRESS, UHN Plus and National Geographic join the active sources.
+        $this->assertSame(10, Source::fetchable()->count());
+        $this->assertTrue(Source::fetchable()->where('slug', 'asiapress')->exists());
 
         $charles = Source::where('slug', 'charles-north-korea')->firstOrFail();
         $this->assertSame('human-rights', $charles->importCategory()->slug);

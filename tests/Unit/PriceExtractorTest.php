@@ -70,4 +70,22 @@ class PriceExtractorTest extends TestCase
 
         $this->assertSame('2026-12-28', $found[0]['date']);
     }
+
+    public function test_asiapress_survey_tables(): void
+    {
+        $found = $this->extract('ASIAPRESS conducts surveys in North Hamgyong and Ryanggang. '
+            .'2025/3/14 | 2026/3/6 | 2026/3/13 | Gasoline | 19,000 →45,000 →64,000 '
+            .'| Diesel | 16,700 →42,000 →62,000 | White rice | 8,700 →23,000 →24,000');
+
+        $this->assertSame(
+            ['gasoline', 'diesel', 'rice'],
+            array_map(fn (array $row) => $row['item'], $found),
+        );
+        $this->assertSame(['2026-03-13', 'north-provinces', 64000], [
+            $found[0]['date'],
+            $found[0]['place'],
+            $found[0]['price'],
+        ]);
+        $this->assertContains('survey-table', $found[0]['flags']);
+    }
 }
