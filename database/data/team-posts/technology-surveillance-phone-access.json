@@ -3,9 +3,7 @@
         {
             "key": "phone-not-free-window",
             "category": "technology-surveillance",
-            "topics": [
-                "daily-life"
-            ],
+            "topics": ["daily-life"],
             "original_url": null,
             "en": {
                 "title": "In North Korea, a phone is not a free window to the world",
