@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import AskAi from '@/components/ask-ai';
 import ArticleTable, { isTable } from '@/components/feed/article-table';
 import EditorialNote from '@/components/feed/editorial-note';
+import GlossaryText, { firstMentions } from '@/components/glossary-text';
 import NoExcerptNotice from '@/components/feed/no-excerpt-notice';
 import PropagandaTechniques from '@/components/feed/propaganda-techniques';
 import NkLensLogo from '@/components/nk-lens-logo';
@@ -31,9 +32,18 @@ type Props = {
     now: string;
     /** Up to three other posts that share a topic. */
     related: App.Data.PostData[];
+    /** Glossary terms named in the text, linked at their first mention. */
+    glossary: App.Data.GlossaryTermData[];
 };
 
-export default function Post({ post, body, audioUrl, now, related }: Props) {
+export default function Post({
+    post,
+    body,
+    audioUrl,
+    now,
+    related,
+    glossary,
+}: Props) {
     const { t, locale } = useTranslation();
     const author = post.source?.name ?? 'NK Lens';
     // Plain text only: paragraphs are separated by blank lines, nothing is rendered as HTML.
@@ -41,6 +51,13 @@ export default function Post({ post, body, audioUrl, now, related }: Props) {
     const paragraphs = (body ?? '')
         .split(/\n{2,}/)
         .filter((paragraph) => paragraph.trim() !== '');
+    // Only ordinary paragraphs link to the glossary, not headings or tables.
+    const glossaryLinks = firstMentions(
+        paragraphs.map((paragraph) =>
+            isTable(paragraph) || paragraph.startsWith('## ') ? '' : paragraph,
+        ),
+        glossary,
+    );
 
     return (
         <>
@@ -193,7 +210,10 @@ export default function Post({ post, body, audioUrl, now, related }: Props) {
                                             key={index}
                                             className="whitespace-pre-line"
                                         >
-                                            <KeepHyphenated text={paragraph} />
+                                            <GlossaryText
+                                                text={paragraph}
+                                                terms={glossaryLinks[index]}
+                                            />
                                         </p>
                                     ),
                                 )}

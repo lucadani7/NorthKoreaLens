@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Glossary\Glossary;
+use App\Models\Category;
+use App\Models\Post;
 use Database\Seeders\CategorySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -94,6 +96,33 @@ class GlossaryTest extends TestCase
 
                 $this->assertSame($sorted, $names);
             });
+    }
+
+    public function test_a_post_gets_the_glossary_terms_it_names_in_order(): void
+    {
+        $post = Post::factory()->ownContent()
+            ->for(Category::where('slug', 'curiosities')->firstOrFail())
+            ->create([
+                'title' => 'A walk in Pyongyang',
+                'body' => "The ideology is called Juche.\n\nIn Pyongyang, juche is everywhere.",
+                'language' => 'en',
+            ]);
+        $post->translations()->create(['locale' => 'ro', 'title' => 'Plimbare', 'body' => 'O plimbare prin Phenian.']);
+
+        $this->get(route('posts.show', $post))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('glossary.0.key', 'juche')
+                ->where('glossary.1.key', 'pyongyang')
+                ->has('glossary', 2)
+            );
+
+        $this->withCookie('locale', 'ro')
+            ->get(route('posts.show', $post))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('glossary.0.key', 'pyongyang')
+                ->where('glossary.0.name', 'Phenian')
+                ->has('glossary', 1)
+            );
     }
 
     public function test_every_term_has_a_unique_key(): void

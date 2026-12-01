@@ -47,6 +47,35 @@ class Glossary
         return self::$terms = array_values(array_filter($terms, 'is_array'));
     }
 
+    /**
+     * The terms whose name, in the given language, appears in a text, in the order of their first
+     * appearance: the post page links that first mention to the glossary.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function termsIn(string $text, string $locale): array
+    {
+        $found = [];
+
+        foreach (self::terms() as $term) {
+            $name = self::ownText($term, 'names', $locale);
+
+            if ($name === null) {
+                continue;
+            }
+
+            $pattern = '/(?<![\p{L}\p{N}])'.preg_quote($name, '/').'(?![\p{L}\p{N}])/iu';
+
+            if (preg_match($pattern, $text, $match, PREG_OFFSET_CAPTURE) === 1) {
+                $found[] = [$match[0][1], $term];
+            }
+        }
+
+        usort($found, fn (array $a, array $b) => $a[0] <=> $b[0]);
+
+        return array_map(fn (array $pair) => $pair[1], $found);
+    }
+
     /** Forgets the loaded file, e.g. after a test writes a new one. */
     public static function flush(): void
     {

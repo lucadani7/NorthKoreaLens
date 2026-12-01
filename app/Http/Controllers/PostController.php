@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Data\GlossaryTermData;
 use App\Data\PostData;
+use App\Glossary\Glossary;
 use App\Models\Post;
 use App\Services\PostAudioService;
 use Inertia\Inertia;
@@ -28,11 +30,18 @@ class PostController extends Controller
             ->limit(3)
             ->get();
 
+        // Glossary terms named in the text: the page links their first mention to the glossary.
+        $body = (string) $post->localized('body', $locale);
+        $glossary = $post->isOriginalByNkLens() && $body !== ''
+            ? array_map(fn (array $term) => GlossaryTermData::fromTerm($term, $audioLocale), Glossary::termsIn($body, $audioLocale))
+            : [];
+
         return Inertia::render('post', [
             'post' => PostData::fromModel($post, includeOriginalEditorialNote: true),
             // Full text only exists for content written by the NK Lens team.
             'body' => $post->localized('body', $locale),
             'audioUrl' => $post->isOriginalByNkLens() ? $audio->audioUrlFor($post, $audioLocale) : null,
+            'glossary' => $glossary,
             'related' => PostData::collect($related),
             // Highlighted in the sections column and the phone menu.
             'activeCategory' => $post->category->slug,

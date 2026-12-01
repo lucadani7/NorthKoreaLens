@@ -26,6 +26,7 @@ class PostLinter
             ...$this->checkStructure($post),
             ...$this->checkPatterns($post),
             ...$this->checkGlossary($post),
+            ...$this->checkNumbers($post),
             ...$this->checkLanguageFields($post),
         ];
 
@@ -291,6 +292,124 @@ class PostLinter
         }
 
         return $violations;
+    }
+
+    /**
+     * The same years, scores and numbers of 100 or more in every language as in English. A wrong
+     * score ("2-1" for "1-2" is fine: languages put the winner or the subject first) or a year that
+     * a translation lost shows up here.
+     *
+     * @param  array<string, mixed>  $post
+     * @return list<Violation>
+     */
+    private function checkNumbers(array $post): array
+    {
+        $settings = config('editorial.numbers');
+
+        if (! is_array($settings) || ! is_array($post['en'] ?? null)) {
+            return [];
+        }
+
+        $level = in_array($settings['level'] ?? null, [Violation::ERROR, Violation::NOTICE], true) ? (string) $settings['level'] : Violation::WARNING;
+        $english = $this->numbersIn($post['en'], 'en', $settings);
+        $violations = [];
+
+        foreach ($this->locales() as $locale) {
+            $texts = $post[$locale] ?? null;
+
+            if ($locale === 'en' || ! is_array($texts)) {
+                continue;
+            }
+
+            $expected = $english;
+
+            // Korean counts in units of ten thousand (6만 3000) and writes small numbers its own way:
+            // only years and scores are compared.
+            if ($locale === 'ko') {
+                $expected = array_values(array_filter($expected, fn (string $number) => ! str_starts_with($number, 'number ')));
+            }
+
+            $found = $this->numbersIn($texts, $locale, $settings);
+
+            if ($locale === 'ko') {
+                $found = array_values(array_filter($found, fn (string $number) => ! str_starts_with($number, 'number ')));
+            }
+            $missing = array_values(array_diff($expected, $found));
+            $extra = array_values(array_diff($found, $expected));
+
+            if ($missing !== [] || $extra !== []) {
+                $parts = array_filter([
+                    $missing !== [] ? 'missing '.implode(', ', $missing) : null,
+                    $extra !== [] ? 'not in English '.implode(', ', $extra) : null,
+                ]);
+                $violations[] = new Violation('same-numbers', $level, 'Numbers differ from English: '.implode('; ', $parts).'.', $locale, 'body');
+            }
+        }
+
+        return $violations;
+    }
+
+    /**
+     * The distinct years ("year 1950"), scores ("score 7-0", larger first) and other numbers of 100
+     * or more ("number 63644") in a language's title, excerpt and body.
+     *
+     * @param  array<string, mixed>  $texts
+     * @param  array<string, mixed>  $settings
+     * @return list<string>
+     */
+    private function numbersIn(array $texts, string $locale, array $settings): array
+    {
+        $text = implode("\n", array_map(fn (string $field) => is_string($texts[$field] ?? null) ? $texts[$field] : '', ['title', 'excerpt', 'body']));
+        $text = str_replace(["\u{00A0}", "\u{202F}"], ' ', $text);
+
+        foreach ((array) ($settings['decades'] ?? []) as $pattern) {
+            $text = is_string($pattern) ? (string) preg_replace($pattern, ' ', $text) : $text;
+        }
+
+        if ($locale === 'ko') {
+            // 6만 3000 → 63000.
+            $text = (string) preg_replace_callback('/(\d+)만\s*(\d{1,4})?/u', fn (array $m) => (string) ((int) $m[1] * 10000 + (int) ($m[2] ?? 0)), $text);
+        }
+
+        // Thousands separators (63,644 / 63.644 / 63 644) go, decimal commas become points.
+        $text = (string) preg_replace('/(?<=\d)[., ](?=\d{3}(?!\d))/u', '', $text);
+        $text = (string) preg_replace('/(?<=\d),(?=\d)/u', '.', $text);
+
+        // Clock times (15:14, 15.00, 15h00) are written differently from language to language.
+        $text = (string) preg_replace('/(?<![\d.])(?:[01]?\d|2[0-4])[:.h][0-5]\d(?!\d)/u', ' ', $text);
+
+        // "Million" may take an ending (milyonu, millióan); "thousand" may not ("mil" is also a prefix).
+        foreach (['billion' => [1_000_000_000, '\p{L}*'], 'million' => [1_000_000, '\p{L}*'], 'thousand' => [1_000, '(?!\p{L})']] as $word => [$factor, $after]) {
+            if (is_string($settings[$word] ?? null)) {
+                $text = (string) preg_replace_callback('/(\d+(?:\.\d+)?)\s?(?:de\s)?'.$settings[$word].$after.'/u',
+                    fn (array $m) => (string) round((float) $m[1] * $factor), $text);
+            }
+        }
+
+        $found = [];
+        $scores = is_array($settings['scores'] ?? null) ? $settings['scores'] : [];
+
+        foreach (array_filter([$scores['*'] ?? null, $scores[$locale] ?? null], 'is_string') as $score) {
+            preg_match_all($score, $text, $matches, PREG_SET_ORDER);
+
+            foreach ($matches as $match) {
+                $found[] = 'score '.max((int) $match[1], (int) $match[2]).'-'.min((int) $match[1], (int) $match[2]);
+            }
+
+            $text = (string) preg_replace($score, ' ', $text);
+        }
+
+        preg_match_all('/(?<![\d.])(\d+(?:\.\d+)?)(?!\d|\.\d)/u', $text, $matches);
+
+        foreach ($matches[1] as $number) {
+            if (preg_match('/\A(?:1\d{3}|20\d{2})\z/', $number) === 1) {
+                $found[] = "year {$number}";
+            } elseif ((float) $number >= 100 || str_contains($number, '.')) {
+                $found[] = "number {$number}";
+            }
+        }
+
+        return array_values(array_unique($found));
     }
 
     /**

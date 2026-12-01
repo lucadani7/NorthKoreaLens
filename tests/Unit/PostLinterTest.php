@@ -154,7 +154,7 @@ class PostLinterTest extends TestCase
     public function test_bare_korea_is_only_a_notice(): void
     {
         $post = $this->samplePost();
-        $post['ro']['body'] = str_replace('Text', 'Coreea de Nord, Coreea de Sud și Peninsula Coreeană. Coreea în 1910', $post['ro']['body']);
+        $post['ro']['body'] = str_replace('Text', 'Coreea de Nord, Coreea de Sud și Peninsula Coreeană. Coreea de odinioară', $post['ro']['body']);
 
         $warnings = array_filter((new PostLinter)->lint($post), fn (Violation $v) => $v->rule === 'bare-korea');
 
@@ -212,6 +212,34 @@ class PostLinterTest extends TestCase
 
         $this->assertNotEmpty(Glossary::terms());
         $this->assertSame([], $violations);
+    }
+
+    public function test_every_language_gives_the_same_years_scores_and_numbers(): void
+    {
+        $post = $this->samplePost();
+        $post['en']['body'] = str_replace('Text', 'In 1966 they lost 1-2, in front of 63,644 people and 65 million viewers.', $post['en']['body']);
+        $post['ro']['body'] = str_replace('Text', 'În 1966 au pierdut cu 2-1, în fața a 63.644 de oameni și 65 de milioane de telespectatori.', $post['ro']['body']);
+        $post['fr']['body'] = str_replace('Text', 'En 1966, ils ont perdu 1-2 devant 63'."\u{00A0}".'644 personnes et 65 millions de téléspectateurs.', $post['fr']['body']);
+        $post['ko']['body'] = str_replace('Text', '1966년 6만 3644명 앞에서 1-2로 졌다.', $post['ko']['body']);
+        $post['de']['body'] = str_replace('Text', 'Im Jahr 1967 verloren sie 1:2 vor 63.644 Menschen und 65 Millionen Zuschauern.', $post['de']['body']);
+
+        $warnings = array_values(array_filter((new PostLinter)->lint($post), fn (Violation $v) => $v->rule === 'same-numbers'));
+
+        // Only German, with 1967 for 1966; the languages missing the sentence entirely are reported too.
+        $this->assertContains('de', array_map(fn (Violation $v) => $v->locale, $warnings));
+        $this->assertNotContains('ro', array_map(fn (Violation $v) => $v->locale, $warnings));
+        $this->assertNotContains('fr', array_map(fn (Violation $v) => $v->locale, $warnings));
+        $this->assertNotContains('ko', array_map(fn (Violation $v) => $v->locale, $warnings));
+        $this->assertSame(Violation::WARNING, $warnings[0]->level);
+    }
+
+    public function test_decades_and_clock_times_are_not_compared(): void
+    {
+        $post = $this->samplePost();
+        $post['en']['body'] = str_replace('Text', 'In the 1990s, at 3 p.m.', $post['en']['body']);
+        $post['ro']['body'] = str_replace('Text', 'În anii \'90, la ora 15:00.', $post['ro']['body']);
+
+        $this->assertSame([], (new PostLinter)->lint($post));
     }
 
     public function test_an_epigraph_needs_a_supported_language(): void

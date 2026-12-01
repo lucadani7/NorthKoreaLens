@@ -29,6 +29,33 @@ return [
     // Every post has these fields, filled in, in every supported language.
     'required_fields' => $all,
 
+    // Every language gives the same years, scores and numbers of 100 or more as English: a warning
+    // when one is missing or extra. Decades ("the 1960s", "anii '60") and clock times are left out,
+    // because languages write them differently; "65 million" and "65 de milioane" count as one number.
+    'numbers' => [
+        'level' => 'warning',
+        'decades' => [
+            '/\b\d{3}0s\b/u',
+            "/[‘'’]\\d0s?\\b/u",
+            "/[‘'’]\\d{2}(?!\\d)/u",
+            "/\\b\\d{3}0(?:er|-x|-х|-ті|-тих|'lar|'ler|-tallet|년대)\\p{L}*/u",
+            '/\b\d{3}0-(?:as|es)\p{L}* év\p{L}*/u',
+            '/(?:années|anos|años|anni|anii|anilor|década de|décadas de|decada de) \d{4}\b/u',
+            '/\b\d{3}0-(?:е|є|ые|ых|ті|тих|х)(?!\p{L})/u',
+            "/\\b\\d{3}0'l[ıiuü]\\p{L}*/u",
+        ],
+        // Scores (and short ranges such as 10–12), read as "larger-smaller" so that 1-2 and 2-1 match:
+        // languages differ on who comes first.
+        'scores' => [
+            '*' => '/(?<![\d.])(\d{1,2}) ?[-–:] ?(\d{1,2})(?!\d|\.\d)/u',
+            'pt' => '/(?<![\d.])(?<!de )(?<!entre )(\d{1,2}) a (\d{1,2})(?!\d| (?:anos|meses|dias|horas|mil))/u',
+            'ko' => '/(?<![\d.])(\d{1,2})대(\d{1,2})(?!\d)/u',
+        ],
+        'thousand' => '(?:thousand|mii|mil|mille|mila|Tausend|tusen|bin|тысяч\p{L}*|тисяч\p{L}*|ezer\p{L}*|천)',
+        'billion' => '(?:billions?|miliarde|miliard|Milliarden|Milliarde|milliards?|miliardi|miliardo|bilhões|bilhão|milyar|milliarder|milliard|миллиард\p{L}*|мільярд\p{L}*|milliárd)',
+        'million' => '(?:millions?|milioane|milion|Millionen|Million|millones|millón|milioni|milione|milhões|milhão|milyon|millioner|миллион\p{L}*|мільйон\p{L}*|millió|백만)',
+    ],
+
     'rules' => [
 
         // "Führer" and "Anschluss" and the words built on them (Führerin, Führerprinzip, Anführer,
