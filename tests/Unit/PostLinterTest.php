@@ -4,6 +4,7 @@ namespace Tests\Unit;
 
 use App\Editorial\PostLinter;
 use App\Editorial\Violation;
+use App\Glossary\Glossary;
 use Tests\TestCase;
 
 class PostLinterTest extends TestCase
@@ -111,7 +112,7 @@ class PostLinterTest extends TestCase
         $post['en']['body'] = str_replace('Text', 'Kim Il-sung and Kim Jong-un', $post['en']['body']);
         $post['ru']['excerpt'] = 'Ким Чен-ын.';
 
-        $this->assertSame(['kim-hyphen'], $this->rules($post));
+        $this->assertContains('kim-hyphen', $this->rules($post));
     }
 
     public function test_no_links_to_north_korean_sites_anywhere(): void
@@ -166,9 +167,51 @@ class PostLinterTest extends TestCase
     {
         $post = $this->samplePost();
         $post['en']['title'] = 'Why we write Kim Il Sung, not Kim Il-sung';
-        $post['lint_allow'] = ['kim-hyphen'];
+        $post['lint_allow'] = ['kim-hyphen', 'glossary'];
 
         $this->assertSame([], (new PostLinter)->lint($post));
+    }
+
+    public function test_forms_the_glossary_avoids_are_errors(): void
+    {
+        $post = $this->samplePost();
+        $post['ru']['body'] = str_replace('Text', 'Ким Чжон Ын', $post['ru']['body']);
+        $post['ro']['title'] = 'Plimbare prin Pyongyang';
+
+        $this->assertEqualsCanonicalizing(['glossary:kim-jong-un', 'glossary:pyongyang'], $this->rules($post));
+    }
+
+    public function test_proper_names_listed_in_the_glossary_are_allowed(): void
+    {
+        $post = $this->samplePost();
+        $post['de']['body'] = str_replace('Text', 'Laut der Zeitung The Pyongyang Times', $post['de']['body']);
+
+        $this->assertSame([], (new PostLinter)->lint($post));
+    }
+
+    public function test_a_post_can_be_exempted_from_one_glossary_term(): void
+    {
+        $post = $this->samplePost();
+        $post['ro']['title'] = 'De ce scriem Phenian, nu Pyongyang';
+        $post['lint_allow'] = ['glossary:pyongyang'];
+
+        $this->assertSame([], (new PostLinter)->lint($post));
+    }
+
+    public function test_every_glossary_term_is_complete_in_every_language(): void
+    {
+        $violations = [];
+
+        foreach (Glossary::terms() as $term) {
+            foreach ((new PostLinter)->lintTerm($term) as $violation) {
+                if (! $violation->isNotice()) {
+                    $violations[] = "{$term['key']} {$violation->describe()}";
+                }
+            }
+        }
+
+        $this->assertNotEmpty(Glossary::terms());
+        $this->assertSame([], $violations);
     }
 
     public function test_an_epigraph_needs_a_supported_language(): void

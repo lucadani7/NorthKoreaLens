@@ -247,7 +247,8 @@
                 "excerpt": "A román nyelv az orosz közvetítésével vette át a koreai neveket, és néhány írásmód meg is maradt.",
                 "body": "Románul Észak-Korea alapítóját gyakran Kim Ir Sennek, fővárosát pedig Pheniannak nevezik. Egyik írásmód sem közvetlenül a koreaiból származik.\n\n1950 után a román sajtó az oroszból és más szláv nyelvekből vette át a koreai neveket. Oroszul a főváros Пхеньян, ebből lett a Phenian, a vezető pedig Ким Ир Сен, ebből lett a Kim Ir Sen, rendszerint három nagybetűs szótagban.\n\nLiviu Groza nyelvész szerint a Phenian (és a beszélt Fenian változat) valójában közelebb áll a koreai kiejtéshez, mint a Pyongyang. Az újabb román szövegek egyre inkább a Kim Il Sung alakot használják, amely a McCune–Reischauer-féle átírást követi. A volt keleti blokk más nyelvei is megőriztek hasonló alakokat: a litvánban például szintén Kim Ir Sen.",
                 "editorial_note": "Források:\n- Liviu Groza, „Observaţii referitoare la folosirea cuvintelor coreene în limba română” (Editura Academiei, 2013), pp. 454–459: https://www.diacronia.ro/indexing/details/A464"
-            }
+            },
+            "lint_allow": ["glossary:pyongyang"]
         },
         {
             "key": "juche-calendar",

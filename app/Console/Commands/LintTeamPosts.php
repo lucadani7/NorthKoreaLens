@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Editorial\PostLinter;
 use App\Editorial\Violation;
+use App\Glossary\Glossary;
 use Illuminate\Console\Command;
 
 /**
@@ -13,7 +14,7 @@ use Illuminate\Console\Command;
 class LintTeamPosts extends Command
 {
     protected $signature = 'posts:lint
-        {files?* : JSON files to check; every team post file when left out}
+        {files?* : JSON files to check; every team post file when left out (the glossary is always checked)}
         {--strict : Fail on warnings too}
         {--notices : Also show notices, for rules to review by eye}';
 
@@ -22,7 +23,8 @@ class LintTeamPosts extends Command
     public function handle(PostLinter $linter): int
     {
         /** @var list<string> $files */
-        $files = $this->argument('files') ?: (glob(database_path('data/*/*.json')) ?: []);
+        // The glossary has its own format and is checked below.
+        $files = $this->argument('files') ?: array_values(array_filter(glob(database_path('data/*/*.json')) ?: [], fn (string $file) => basename(dirname($file)) !== 'glossary'));
         $errors = 0;
         $warnings = 0;
         $notices = 0;
@@ -52,6 +54,20 @@ class LintTeamPosts extends Command
                         default => $warnings++,
                     };
                 }
+            }
+        }
+
+        // The glossary itself: every term complete, in every language.
+        foreach (Glossary::terms() as $term) {
+            $violations = $linter->lintTerm($term);
+            self::report($this, 'glossary '.(string) ($term['key'] ?? '?'), $violations, (bool) $this->option('notices'));
+
+            foreach ($violations as $violation) {
+                match (true) {
+                    $violation->isError() => $errors++,
+                    $violation->isNotice() => $notices++,
+                    default => $warnings++,
+                };
             }
         }
 

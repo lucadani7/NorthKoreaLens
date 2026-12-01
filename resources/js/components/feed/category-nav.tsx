@@ -1,11 +1,15 @@
 import { Link } from '@inertiajs/react';
+import { Fragment } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
 import { isCuriosity } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
-import { home } from '@/routes';
+import { glossary, home } from '@/routes';
 
 /** The section the home page shows (Category::DEFAULT). */
 export const DEFAULT_SECTION = 'news';
+
+/** The glossary is not a feed section, but it is listed among them, right after News. */
+export const GLOSSARY = 'glossary';
 
 type Props = {
     categories: App.Data.CategoryData[];
@@ -20,6 +24,7 @@ function NavLink({
     active,
     propaganda,
     curiosity,
+    reference,
     onNavigate,
     children,
 }: {
@@ -27,6 +32,8 @@ function NavLink({
     active: boolean;
     propaganda?: boolean;
     curiosity?: boolean;
+    /** A reference page rather than a feed, e.g. the glossary. */
+    reference?: boolean;
     onNavigate?: () => void;
     children: string;
 }) {
@@ -50,7 +57,9 @@ function NavLink({
                         ? 'bg-nk-red-dark'
                         : curiosity
                           ? 'bg-nk-green'
-                          : 'bg-nk-blue',
+                          : reference
+                            ? 'bg-slate-500'
+                            : 'bg-nk-blue',
                 )}
             />
             {children}
@@ -73,21 +82,32 @@ export default function CategoryNav({
             className={cn('flex flex-col gap-1', className)}
         >
             {categories.map((category) => (
-                <NavLink
-                    key={category.id}
-                    href={
-                        // The home page is the News section: no "All" view.
-                        category.slug === DEFAULT_SECTION
-                            ? home()
-                            : home({ query: { category: category.slug } })
-                    }
-                    active={active === category.slug}
-                    propaganda={category.isPropaganda}
-                    curiosity={isCuriosity(category.slug)}
-                    onNavigate={onNavigate}
-                >
-                    {category.name}
-                </NavLink>
+                <Fragment key={category.id}>
+                    <NavLink
+                        href={
+                            // The home page is the News section: no "All" view.
+                            category.slug === DEFAULT_SECTION
+                                ? home()
+                                : home({ query: { category: category.slug } })
+                        }
+                        active={active === category.slug}
+                        propaganda={category.isPropaganda}
+                        curiosity={isCuriosity(category.slug)}
+                        onNavigate={onNavigate}
+                    >
+                        {category.name}
+                    </NavLink>
+                    {category.slug === DEFAULT_SECTION && (
+                        <NavLink
+                            href={glossary()}
+                            active={active === GLOSSARY}
+                            reference
+                            onNavigate={onNavigate}
+                        >
+                            {t('Glossary of terms')}
+                        </NavLink>
+                    )}
+                </Fragment>
             ))}
         </nav>
     );

@@ -1,0 +1,1511 @@
+{
+    "terms": [
+        {
+            "key": "kim-il-sung",
+            "type": "person",
+            "korean": "김일성",
+            "names": {
+                "en": "Kim Il Sung",
+                "ro": "Kim Il Sung",
+                "ko": "김일성",
+                "de": "Kim Il Sung",
+                "fr": "Kim Il Sung",
+                "es": "Kim Il Sung",
+                "it": "Kim Il Sung",
+                "pt": "Kim Il Sung",
+                "tr": "Kim İl Sung",
+                "nb": "Kim Il Sung",
+                "ru": "Ким Ир Сен",
+                "uk": "Кім Ір Сен",
+                "hu": "Kim Ir Szen"
+            },
+            "birth_name": {
+                "en": "Kim Song Ju",
+                "ro": "Kim Song Ju",
+                "ko": "김성주",
+                "de": "Kim Song Ju",
+                "fr": "Kim Song Ju",
+                "es": "Kim Song Ju",
+                "it": "Kim Song Ju",
+                "pt": "Kim Song Ju",
+                "tr": "Kim Song Ju",
+                "nb": "Kim Song Ju",
+                "ru": "Ким Сон Чжу",
+                "uk": "Кім Сон Джу",
+                "hu": "Kim Szong Dzsu"
+            },
+            "avoid": {
+                "*": ["Kim Il-sung", "Kim Il-Sung"],
+                "tr": ["Kim Il Sung", "Kim İl-sung"],
+                "ru": ["Ким Ир-сен"],
+                "uk": ["Кім Ір-сен"],
+                "hu": ["Kim Ir-szen"]
+            },
+            "descriptions": {
+                "en": "Founder of North Korea, which he ruled from 1948 until his death in 1994. The regime calls him the country's \"Eternal President\".",
+                "ro": "Fondatorul Coreei de Nord, pe care a condus-o din 1948 până la moartea sa, în 1994. Regimul îl numește „Președintele Etern” al țării.",
+                "ko": "1948년부터 1994년 사망할 때까지 북한을 통치한 북한의 창건자다. 북한 정권은 그를 나라의 '영원한 주석'이라고 부른다.",
+                "de": "Gründer Nordkoreas, das er von 1948 bis zu seinem Tod 1994 regierte. Das Regime nennt ihn den „Ewigen Präsidenten“ des Landes.",
+                "fr": "Fondateur de la Corée du Nord, qu'il a dirigée de 1948 à sa mort en 1994. Le régime l'appelle le « Président éternel » du pays.",
+                "es": "Fundador de Corea del Norte, que gobernó desde 1948 hasta su muerte en 1994. El régimen lo llama el «Presidente Eterno» del país.",
+                "it": "Fondatore della Corea del Nord, che ha governato dal 1948 fino alla morte, nel 1994. Il regime lo chiama il \"Presidente eterno\" del Paese.",
+                "pt": "Fundador da Coreia do Norte, que governou de 1948 até morrer, em 1994. O regime o chama de \"Presidente Eterno\" do país.",
+                "tr": "1948'den 1994'teki ölümüne kadar yönettiği Kuzey Kore'nin kurucusu. Rejim onu ülkenin \"Ebedî Başkanı\" olarak anıyor.",
+                "nb": "Grunnleggeren av Nord-Korea, som han styrte fra 1948 til han døde i 1994. Regimet kaller ham landets «evige president».",
+                "ru": "Основатель Северной Кореи, правивший страной с 1948 года до своей смерти в 1994 году. Режим называет его «Вечным президентом» страны.",
+                "uk": "Засновник Північної Кореї, який правив країною з 1948 року до своєї смерті 1994 року. Режим називає його «Вічним президентом» країни.",
+                "hu": "Észak-Korea alapítója, aki 1948-tól 1994-ben bekövetkezett haláláig irányította az országot. A rezsim az ország „Örökös elnökének” nevezi."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “Kim Il-Sung”: https://www.britannica.com/biography/Kim-Il-Sung"
+            ]
+        },
+        {
+            "key": "kim-jong-il",
+            "type": "person",
+            "korean": "김정일",
+            "names": {
+                "en": "Kim Jong Il",
+                "ro": "Kim Jong Il",
+                "ko": "김정일",
+                "de": "Kim Jong Il",
+                "fr": "Kim Jong Il",
+                "es": "Kim Jong Il",
+                "it": "Kim Jong Il",
+                "pt": "Kim Jong Il",
+                "tr": "Kim Jong İl",
+                "nb": "Kim Jong Il",
+                "ru": "Ким Чен Ир",
+                "uk": "Кім Чен Ір",
+                "hu": "Kim Dzsong Il"
+            },
+            "birth_name": {
+                "en": "Yuri Irsenovich Kim",
+                "ro": "Iuri Irsenovici Kim",
+                "ko": "유리 이르세노비치 김",
+                "de": "Juri Irsenowitsch Kim",
+                "fr": "Iouri Irsenovitch Kim",
+                "es": "Yuri Irsénovich Kim",
+                "it": "Jurij Irsenovič Kim",
+                "pt": "Yuri Irsenovich Kim",
+                "tr": "Yuri İrsenoviç Kim",
+                "nb": "Jurij Irsenovitsj Kim",
+                "ru": "Юрий Ирсенович Ким",
+                "uk": "Юрій Ірсенович Кім",
+                "hu": "Jurij Irszenovics Kim"
+            },
+            "avoid": {
+                "*": ["Kim Jong-il", "Kim Jong-Il"],
+                "tr": ["Kim Jong Il", "Kim Jong-il"],
+                "ru": ["Ким Чжон Ир", "Ким Чжон Ил", "Ким Чен-ир"],
+                "uk": ["Кім Чжон Ір", "Кім Чен-ір"],
+                "hu": ["Kim Dzsong-il"]
+            },
+            "descriptions": {
+                "en": "Son of Kim Il Sung and ruler of North Korea from 1994 until his death in 2011. His years in power began with the famine of the 1990s.",
+                "ro": "Fiul lui Kim Il Sung, conducătorul Coreei de Nord din 1994 până la moartea sa, în 2011. Anii lui la putere au început cu foametea din anii '90.",
+                "ko": "김일성의 아들로, 1994년부터 2011년 사망할 때까지 북한을 통치했다. 그의 통치는 1990년대 대기근과 함께 시작됐다.",
+                "de": "Sohn von Kim Il Sung und Machthaber Nordkoreas von 1994 bis zu seinem Tod 2011. Seine Herrschaft begann mit der Hungersnot der 1990er-Jahre.",
+                "fr": "Fils de Kim Il Sung, il a dirigé la Corée du Nord de 1994 à sa mort en 2011. Ses années au pouvoir ont commencé avec la famine des années 1990.",
+                "es": "Hijo de Kim Il Sung, gobernó Corea del Norte desde 1994 hasta su muerte en 2011. Sus años en el poder empezaron con la hambruna de los años noventa.",
+                "it": "Figlio di Kim Il Sung, ha governato la Corea del Nord dal 1994 fino alla morte, nel 2011. I suoi anni al potere sono cominciati con la carestia degli anni Novanta.",
+                "pt": "Filho de Kim Il Sung, governou a Coreia do Norte de 1994 até morrer, em 2011. Seus anos no poder começaram com a fome dos anos 1990.",
+                "tr": "Kim İl Sung'un oğlu; 1994'ten 2011'deki ölümüne kadar Kuzey Kore'yi yönetti. İktidar yılları 1990'ların kıtlığıyla başladı.",
+                "nb": "Sønn av Kim Il Sung og Nord-Koreas hersker fra 1994 til han døde i 2011. Årene hans ved makten begynte med hungersnøden på 1990-tallet.",
+                "ru": "Сын Ким Ир Сена, правитель Северной Кореи с 1994 года до своей смерти в 2011 году. Его правление началось с голода 1990-х годов.",
+                "uk": "Син Кім Ір Сена, правитель Північної Кореї з 1994 року до своєї смерті 2011 року. Його правління почалося з голоду 1990-х років.",
+                "hu": "Kim Ir Szen fia, aki 1994-től 2011-ben bekövetkezett haláláig irányította Észak-Koreát. Uralma az 1990-es évek éhínségével kezdődött."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “Kim Jong-Il”: https://www.britannica.com/biography/Kim-Jong-Il"
+            ]
+        },
+        {
+            "key": "kim-jong-un",
+            "type": "person",
+            "korean": "김정은",
+            "names": {
+                "en": "Kim Jong Un",
+                "ro": "Kim Jong Un",
+                "ko": "김정은",
+                "de": "Kim Jong Un",
+                "fr": "Kim Jong Un",
+                "es": "Kim Jong Un",
+                "it": "Kim Jong Un",
+                "pt": "Kim Jong Un",
+                "tr": "Kim Jong Un",
+                "nb": "Kim Jong Un",
+                "ru": "Ким Чен Ын",
+                "uk": "Кім Чен Ин",
+                "hu": "Kim Dzsong Un"
+            },
+            "avoid": {
+                "*": ["Kim Jong-un", "Kim Jong-Un"],
+                "ru": ["Ким Чжон Ын", "Ким Чен-ын", "Ким Чен Ун"],
+                "uk": ["Кім Чжон Ин", "Кім Чен Ун", "Кім Чен-ин"],
+                "hu": ["Kim Dzsong-un"]
+            },
+            "descriptions": {
+                "en": "Son of Kim Jong Il and ruler of North Korea since December 2011, the third generation of the Kim family in power.",
+                "ro": "Fiul lui Kim Jong Il, conducătorul Coreei de Nord din decembrie 2011, a treia generație a familiei Kim la putere.",
+                "ko": "김정일의 아들로, 2011년 12월부터 북한을 통치하고 있다. 권력을 쥔 김씨 일가의 3대째다.",
+                "de": "Sohn von Kim Jong Il und seit Dezember 2011 Machthaber Nordkoreas, die dritte Generation der Familie Kim an der Macht.",
+                "fr": "Fils de Kim Jong Il, il dirige la Corée du Nord depuis décembre 2011 : la troisième génération de la famille Kim au pouvoir.",
+                "es": "Hijo de Kim Jong Il, gobierna Corea del Norte desde diciembre de 2011: la tercera generación de la familia Kim en el poder.",
+                "it": "Figlio di Kim Jong Il, governa la Corea del Nord dal dicembre 2011: la terza generazione della famiglia Kim al potere.",
+                "pt": "Filho de Kim Jong Il, governa a Coreia do Norte desde dezembro de 2011: a terceira geração da família Kim no poder.",
+                "tr": "Kim Jong İl'in oğlu; Aralık 2011'den beri Kuzey Kore'yi yönetiyor. İktidardaki Kim ailesinin üçüncü kuşağı.",
+                "nb": "Sønn av Kim Jong Il og Nord-Koreas hersker siden desember 2011, den tredje generasjonen av Kim-familien ved makten.",
+                "ru": "Сын Ким Чен Ира, правитель Северной Кореи с декабря 2011 года, третье поколение семьи Кимов у власти.",
+                "uk": "Син Кім Чен Іра, правитель Північної Кореї з грудня 2011 року, третє покоління родини Кімів при владі.",
+                "hu": "Kim Dzsong Il fia, 2011 decembere óta Észak-Korea vezetője, a hatalmon lévő Kim család harmadik nemzedéke."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “Kim Jong-Un”: https://www.britannica.com/biography/Kim-Jong-Un"
+            ]
+        },
+        {
+            "key": "kim-yo-jong",
+            "type": "person",
+            "korean": "김여정",
+            "names": {
+                "en": "Kim Yo Jong",
+                "ro": "Kim Yo Jong",
+                "ko": "김여정",
+                "de": "Kim Yo Jong",
+                "fr": "Kim Yo Jong",
+                "es": "Kim Yo Jong",
+                "it": "Kim Yo Jong",
+                "pt": "Kim Yo Jong",
+                "tr": "Kim Yo Jong",
+                "nb": "Kim Yo Jong",
+                "ru": "Ким Ё Чжон",
+                "uk": "Кім Йо Чжон",
+                "hu": "Kim Jo Dzsong"
+            },
+            "avoid": {
+                "*": ["Kim Yo-jong", "Kim Yo-Jong"],
+                "ru": ["Ким Ё-чжон", "Ким Е Чжон"]
+            },
+            "descriptions": {
+                "en": "Younger sister of Kim Jong Un and a senior official of the Workers' Party, known for her harsh statements against South Korea and the United States.",
+                "ro": "Sora mai mică a lui Kim Jong Un și înaltă oficială a Partidului Muncii, cunoscută pentru declarațiile dure împotriva Coreei de Sud și a Statelor Unite.",
+                "ko": "김정은의 여동생이자 노동당 고위 간부로, 한국과 미국을 향한 거친 담화로 잘 알려져 있다.",
+                "de": "Jüngere Schwester von Kim Jong Un und hohe Funktionärin der Partei der Arbeit, bekannt für ihre scharfen Erklärungen gegen Südkorea und die Vereinigten Staaten.",
+                "fr": "Sœur cadette de Kim Jong Un et haute responsable du Parti du travail, connue pour ses déclarations virulentes contre la Corée du Sud et les États-Unis.",
+                "es": "Hermana menor de Kim Jong Un y alta funcionaria del Partido del Trabajo, conocida por sus duras declaraciones contra Corea del Sur y Estados Unidos.",
+                "it": "Sorella minore di Kim Jong Un e alta funzionaria del Partito del Lavoro, nota per le sue dure dichiarazioni contro la Corea del Sud e gli Stati Uniti.",
+                "pt": "Irmã mais nova de Kim Jong Un e alta funcionária do Partido dos Trabalhadores, conhecida pelas declarações duras contra a Coreia do Sul e os Estados Unidos.",
+                "tr": "Kim Jong Un'un küçük kız kardeşi ve İşçi Partisi'nin üst düzey yöneticisi; Güney Kore ve ABD'ye yönelik sert açıklamalarıyla tanınıyor.",
+                "nb": "Kim Jong Uns yngre søster og en høytstående tjenestekvinne i Arbeiderpartiet, kjent for sine harde uttalelser mot Sør-Korea og USA.",
+                "ru": "Младшая сестра Ким Чен Ына и высокопоставленный функционер Трудовой партии, известная резкими заявлениями против Южной Кореи и США.",
+                "uk": "Молодша сестра Кім Чен Ина й високопосадовиця Трудової партії, відома різкими заявами проти Південної Кореї та США.",
+                "hu": "Kim Dzsong Un húga, a Munkapárt magas rangú tisztségviselője, aki a Dél-Korea és az Egyesült Államok elleni kemény nyilatkozatairól ismert."
+            },
+            "sources": [
+                "Wikipedia, “Kim Yo Jong”: https://en.wikipedia.org/wiki/Kim_Yo_Jong"
+            ]
+        },
+        {
+            "key": "ri-sol-ju",
+            "type": "person",
+            "korean": "리설주",
+            "names": {
+                "en": "Ri Sol Ju",
+                "ro": "Ri Sol Ju",
+                "ko": "리설주",
+                "de": "Ri Sol Ju",
+                "fr": "Ri Sol Ju",
+                "es": "Ri Sol Ju",
+                "it": "Ri Sol Ju",
+                "pt": "Ri Sol Ju",
+                "tr": "Ri Sol Ju",
+                "nb": "Ri Sol Ju",
+                "ru": "Ли Соль Чжу",
+                "uk": "Лі Соль Чжу",
+                "hu": "Ri Szol Dzsu"
+            },
+            "avoid": {
+                "*": ["Ri Sol-ju", "Ri Sol-Ju", "Lee Sol-ju"]
+            },
+            "descriptions": {
+                "en": "Wife of Kim Jong Un, first presented to the public in July 2012.",
+                "ro": "Soția lui Kim Jong Un, prezentată publicului pentru prima dată în iulie 2012.",
+                "ko": "김정은의 부인으로, 2012년 7월 처음으로 대중 앞에 공개됐다.",
+                "de": "Ehefrau von Kim Jong Un, im Juli 2012 erstmals der Öffentlichkeit vorgestellt.",
+                "fr": "Épouse de Kim Jong Un, présentée pour la première fois au public en juillet 2012.",
+                "es": "Esposa de Kim Jong Un, presentada en público por primera vez en julio de 2012.",
+                "it": "Moglie di Kim Jong Un, presentata per la prima volta al pubblico nel luglio 2012.",
+                "pt": "Esposa de Kim Jong Un, apresentada ao público pela primeira vez em julho de 2012.",
+                "tr": "Kim Jong Un'un eşi; ilk kez Temmuz 2012'de kamuoyuna tanıtıldı.",
+                "nb": "Kim Jong Uns kone, første gang presentert for offentligheten i juli 2012.",
+                "ru": "Жена Ким Чен Ына, впервые представленная публике в июле 2012 года.",
+                "uk": "Дружина Кім Чен Ина, уперше представлена публіці в липні 2012 року.",
+                "hu": "Kim Dzsong Un felesége, akit 2012 júliusában mutattak be először a nyilvánosságnak."
+            },
+            "sources": [
+                "Wikipedia, “Ri Sol-ju”: https://en.wikipedia.org/wiki/Ri_Sol-ju"
+            ]
+        },
+        {
+            "key": "jang-song-thaek",
+            "type": "person",
+            "korean": "장성택",
+            "names": {
+                "en": "Jang Song Thaek",
+                "ro": "Jang Song Thaek",
+                "ko": "장성택",
+                "de": "Jang Song Thaek",
+                "fr": "Jang Song Thaek",
+                "es": "Jang Song Thaek",
+                "it": "Jang Song Thaek",
+                "pt": "Jang Song Thaek",
+                "tr": "Jang Song Thaek",
+                "nb": "Jang Song Thaek",
+                "ru": "Чан Сон Тхэк",
+                "uk": "Чан Сон Тхек",
+                "hu": "Csang Szong Thek"
+            },
+            "avoid": {
+                "*": ["Jang Song-thaek", "Chang Song-thaek"]
+            },
+            "descriptions": {
+                "en": "Kim Jong Un's uncle by marriage and once one of the most powerful men in the country. He was executed in December 2013, accused of treason.",
+                "ro": "Unchiul prin alianță al lui Kim Jong Un și, cândva, unul dintre cei mai puternici oameni din țară. A fost executat în decembrie 2013, acuzat de trădare.",
+                "ko": "김정은의 고모부로, 한때 북한에서 가장 강력한 인물 가운데 하나였다. 2013년 12월 국가전복음모 혐의로 처형됐다.",
+                "de": "Angeheirateter Onkel von Kim Jong Un und einst einer der mächtigsten Männer des Landes. Er wurde im Dezember 2013 wegen angeblichen Verrats hingerichtet.",
+                "fr": "Oncle par alliance de Kim Jong Un et autrefois l'un des hommes les plus puissants du pays. Il a été exécuté en décembre 2013, accusé de trahison.",
+                "es": "Tío político de Kim Jong Un y en su día uno de los hombres más poderosos del país. Fue ejecutado en diciembre de 2013, acusado de traición.",
+                "it": "Zio acquisito di Kim Jong Un e un tempo uno degli uomini più potenti del Paese. È stato giustiziato nel dicembre 2013 con l'accusa di tradimento.",
+                "pt": "Tio por casamento de Kim Jong Un e, no passado, um dos homens mais poderosos do país. Foi executado em dezembro de 2013, acusado de traição.",
+                "tr": "Kim Jong Un'un eniştesi ve bir zamanlar ülkenin en güçlü adamlarından biri. Aralık 2013'te vatana ihanetle suçlanarak idam edildi.",
+                "nb": "Kim Jong Uns onkel gjennom ekteskap og en gang en av de mektigste mennene i landet. Han ble henrettet i desember 2013, anklaget for forræderi.",
+                "ru": "Дядя Ким Чен Ына по браку, когда-то один из самых влиятельных людей страны. Казнён в декабре 2013 года по обвинению в измене.",
+                "uk": "Дядько Кім Чен Ина за шлюбом, колись одна з наймогутніших людей країни. Страчений у грудні 2013 року за звинуваченням у зраді.",
+                "hu": "Kim Dzsong Un nagybátyja házasság révén, egykor az ország egyik leghatalmasabb embere. 2013 decemberében hazaárulás vádjával kivégezték."
+            },
+            "sources": [
+                "Wikipedia, “Jang Song-thaek”: https://en.wikipedia.org/wiki/Jang_Song-thaek"
+            ]
+        },
+        {
+            "key": "kim-jong-suk",
+            "type": "person",
+            "korean": "김정숙",
+            "names": {
+                "en": "Kim Jong Suk",
+                "ro": "Kim Jong Suk",
+                "ko": "김정숙",
+                "de": "Kim Jong Suk",
+                "fr": "Kim Jong Suk",
+                "es": "Kim Jong Suk",
+                "it": "Kim Jong Suk",
+                "pt": "Kim Jong Suk",
+                "tr": "Kim Jong Suk",
+                "nb": "Kim Jong Suk",
+                "ru": "Ким Чен Сук",
+                "uk": "Кім Чен Сук",
+                "hu": "Kim Dzsong Szuk"
+            },
+            "avoid": {
+                "*": ["Kim Jong-suk", "Kim Jong-Suk"],
+                "ru": ["Ким Чжон Сук"]
+            },
+            "descriptions": {
+                "en": "Kim Il Sung's first wife and Kim Jong Il's mother, a guerrilla fighter against Japanese rule. She died in 1949; the regime honors her as a heroine of the revolution.",
+                "ro": "Prima soție a lui Kim Il Sung și mama lui Kim Jong Il, luptătoare de gherilă împotriva ocupației japoneze. A murit în 1949; regimul o cinstește drept eroină a revoluției.",
+                "ko": "김일성의 첫 부인이자 김정일의 어머니로, 일제에 맞선 유격대원이었다. 1949년에 사망했으며, 북한 정권은 그를 혁명의 영웅으로 떠받든다.",
+                "de": "Kim Il Sungs erste Ehefrau und Kim Jong Ils Mutter, eine Guerillakämpferin gegen die japanische Herrschaft. Sie starb 1949; das Regime ehrt sie als Heldin der Revolution.",
+                "fr": "Première épouse de Kim Il Sung et mère de Kim Jong Il, combattante de la guérilla contre la domination japonaise. Morte en 1949, elle est honorée par le régime comme une héroïne de la révolution.",
+                "es": "Primera esposa de Kim Il Sung y madre de Kim Jong Il, guerrillera contra el dominio japonés. Murió en 1949; el régimen la honra como heroína de la revolución.",
+                "it": "Prima moglie di Kim Il Sung e madre di Kim Jong Il, combattente della guerriglia contro il dominio giapponese. Morta nel 1949, il regime la onora come eroina della rivoluzione.",
+                "pt": "Primeira esposa de Kim Il Sung e mãe de Kim Jong Il, guerrilheira contra o domínio japonês. Morreu em 1949; o regime a homenageia como heroína da revolução.",
+                "tr": "Kim İl Sung'un ilk eşi ve Kim Jong İl'in annesi; Japon yönetimine karşı savaşan bir gerilla. 1949'da öldü; rejim onu devrimin kahramanı olarak onurlandırıyor.",
+                "nb": "Kim Il Sungs første kone og Kim Jong Ils mor, geriljakjemper mot det japanske styret. Hun døde i 1949; regimet hedrer henne som revolusjonens heltinne.",
+                "ru": "Первая жена Ким Ир Сена и мать Ким Чен Ира, партизанка, сражавшаяся против японского господства. Умерла в 1949 году; режим чтит её как героиню революции.",
+                "uk": "Перша дружина Кім Ір Сена й мати Кім Чен Іра, партизанка, що воювала проти японського панування. Померла 1949 року; режим шанує її як героїню революції.",
+                "hu": "Kim Ir Szen első felesége és Kim Dzsong Il anyja, a japán uralom ellen harcoló gerilla. 1949-ben halt meg; a rezsim a forradalom hősnőjeként tiszteli."
+            },
+            "sources": [
+                "Wikipedia, “Kim Jong-suk”: https://en.wikipedia.org/wiki/Kim_Jong-suk"
+            ]
+        },
+        {
+            "key": "kim-yong-suk",
+            "type": "person",
+            "korean": "김영숙",
+            "names": {
+                "en": "Kim Yong Suk",
+                "ro": "Kim Yong Suk",
+                "ko": "김영숙",
+                "de": "Kim Yong Suk",
+                "fr": "Kim Yong Suk",
+                "es": "Kim Yong Suk",
+                "it": "Kim Yong Suk",
+                "pt": "Kim Yong Suk",
+                "tr": "Kim Yong Suk",
+                "nb": "Kim Yong Suk",
+                "ru": "Ким Ён Сук",
+                "uk": "Кім Йон Сук",
+                "hu": "Kim Jong Szuk"
+            },
+            "press": {
+                "en": "Kim Young Sook",
+                "ro": "Kim Young Sook",
+                "de": "Kim Young Sook",
+                "fr": "Kim Young Sook",
+                "es": "Kim Young Sook",
+                "it": "Kim Young Sook",
+                "pt": "Kim Young Sook",
+                "tr": "Kim Young Sook",
+                "nb": "Kim Young Sook"
+            },
+            "avoid": {
+                "*": ["Kim Young-sook", "Kim Yong-suk"]
+            },
+            "descriptions": {
+                "en": "Kim Jong Il's only official wife, whom he married in 1974 at his father's wish. She has almost never appeared in public.",
+                "ro": "Singura soție oficială a lui Kim Jong Il, cu care s-a căsătorit în 1974, la dorința tatălui său. N-a apărut aproape niciodată în public.",
+                "ko": "김정일의 유일한 공식 부인으로, 1974년 아버지의 뜻에 따라 결혼했다. 대중 앞에 거의 모습을 드러내지 않았다.",
+                "de": "Kim Jong Ils einzige offizielle Ehefrau, die er 1974 auf Wunsch seines Vaters heiratete. Sie ist fast nie öffentlich aufgetreten.",
+                "fr": "La seule épouse officielle de Kim Jong Il, qu'il a épousée en 1974 à la demande de son père. Elle n'est presque jamais apparue en public.",
+                "es": "La única esposa oficial de Kim Jong Il, con quien se casó en 1974 por deseo de su padre. Casi nunca ha aparecido en público.",
+                "it": "L'unica moglie ufficiale di Kim Jong Il, che lui sposò nel 1974 per volere del padre. Non è quasi mai apparsa in pubblico.",
+                "pt": "A única esposa oficial de Kim Jong Il, com quem ele se casou em 1974 por vontade do pai. Ela quase nunca apareceu em público.",
+                "tr": "Kim Jong İl'in tek resmî eşi; babasının isteğiyle 1974'te evlendiler. Kamuoyu önüne neredeyse hiç çıkmadı.",
+                "nb": "Kim Jong Ils eneste offisielle kone, som han giftet seg med i 1974 etter farens ønske. Hun har nesten aldri vist seg offentlig.",
+                "ru": "Единственная официальная жена Ким Чен Ира, на которой он женился в 1974 году по воле отца. Почти никогда не появлялась на публике.",
+                "uk": "Єдина офіційна дружина Кім Чен Іра, з якою він одружився 1974 року з волі батька. Майже ніколи не з'являлася на публіці.",
+                "hu": "Kim Dzsong Il egyetlen hivatalos felesége, akit 1974-ben apja kívánságára vett feleségül. Szinte soha nem jelent meg nyilvánosan."
+            },
+            "sources": [
+                "Wikipedia, “Kim Young-sook”: https://en.wikipedia.org/wiki/Kim_Young-sook"
+            ]
+        },
+        {
+            "key": "kim-jong-nam",
+            "type": "person",
+            "korean": "김정남",
+            "names": {
+                "en": "Kim Jong Nam",
+                "ro": "Kim Jong Nam",
+                "ko": "김정남",
+                "de": "Kim Jong Nam",
+                "fr": "Kim Jong Nam",
+                "es": "Kim Jong Nam",
+                "it": "Kim Jong Nam",
+                "pt": "Kim Jong Nam",
+                "tr": "Kim Jong Nam",
+                "nb": "Kim Jong Nam",
+                "ru": "Ким Чен Нам",
+                "uk": "Кім Чен Нам",
+                "hu": "Kim Dzsong Nam"
+            },
+            "avoid": {
+                "*": ["Kim Jong-nam", "Kim Jong-Nam"],
+                "ru": ["Ким Чжон Нам"],
+                "uk": ["Кім Чжон Нам"]
+            },
+            "descriptions": {
+                "en": "Kim Jong Il's eldest son and Kim Jong Un's half-brother. He was killed with the nerve agent VX at Kuala Lumpur airport in February 2017.",
+                "ro": "Fiul cel mare al lui Kim Jong Il și fratele vitreg al lui Kim Jong Un. A fost ucis cu agentul neurotoxic VX pe aeroportul din Kuala Lumpur, în februarie 2017.",
+                "ko": "김정일의 장남이자 김정은의 이복형이다. 2017년 2월 쿠알라룸푸르 공항에서 신경작용제 VX로 살해됐다.",
+                "de": "Der älteste Sohn Kim Jong Ils und Halbbruder Kim Jong Uns. Er wurde im Februar 2017 am Flughafen Kuala Lumpur mit dem Nervengift VX getötet.",
+                "fr": "Le fils aîné de Kim Jong Il et demi-frère de Kim Jong Un. Il a été tué avec l'agent neurotoxique VX à l'aéroport de Kuala Lumpur en février 2017.",
+                "es": "El hijo mayor de Kim Jong Il y medio hermano de Kim Jong Un. Fue asesinado con el agente nervioso VX en el aeropuerto de Kuala Lumpur en febrero de 2017.",
+                "it": "Il figlio maggiore di Kim Jong Il e fratellastro di Kim Jong Un. È stato ucciso con l'agente nervino VX all'aeroporto di Kuala Lumpur nel febbraio 2017.",
+                "pt": "O filho mais velho de Kim Jong Il e meio-irmão de Kim Jong Un. Foi morto com o agente nervoso VX no aeroporto de Kuala Lumpur em fevereiro de 2017.",
+                "tr": "Kim Jong İl'in büyük oğlu ve Kim Jong Un'un üvey ağabeyi. Şubat 2017'de Kuala Lumpur havalimanında VX sinir ajanıyla öldürüldü.",
+                "nb": "Kim Jong Ils eldste sønn og Kim Jong Uns halvbror. Han ble drept med nervegiften VX på flyplassen i Kuala Lumpur i februar 2017.",
+                "ru": "Старший сын Ким Чен Ира и единокровный брат Ким Чен Ына. Убит нервно-паралитическим веществом VX в аэропорту Куала-Лумпура в феврале 2017 года.",
+                "uk": "Старший син Кім Чен Іра й єдинокровний брат Кім Чен Ина. Убитий нервово-паралітичною речовиною VX в аеропорту Куала-Лумпура в лютому 2017 року.",
+                "hu": "Kim Dzsong Il legidősebb fia, Kim Dzsong Un féltestvére. 2017 februárjában VX idegméreggel ölték meg a Kuala Lumpur-i repülőtéren."
+            },
+            "sources": [
+                "Wikipedia, “Kim Jong-nam”: https://en.wikipedia.org/wiki/Kim_Jong-nam"
+            ]
+        },
+        {
+            "key": "song-hye-rim",
+            "type": "person",
+            "korean": "성혜림",
+            "names": {
+                "en": "Song Hye Rim",
+                "ro": "Song Hye Rim",
+                "ko": "성혜림",
+                "de": "Song Hye Rim",
+                "fr": "Song Hye Rim",
+                "es": "Song Hye Rim",
+                "it": "Song Hye Rim",
+                "pt": "Song Hye Rim",
+                "tr": "Song Hye Rim",
+                "nb": "Song Hye Rim",
+                "ru": "Сон Хе Рим",
+                "uk": "Сон Хе Рім",
+                "hu": "Szong Hje Rim"
+            },
+            "avoid": {
+                "*": ["Song Hye-rim", "Song Hye-Rim"]
+            },
+            "descriptions": {
+                "en": "A film actress, Kim Jong Il's partner and Kim Jong Nam's mother. She lived hidden from the public and died in Moscow in 2002.",
+                "ro": "Actriță de film, partenera lui Kim Jong Il și mama lui Kim Jong Nam. A trăit ascunsă de public și a murit la Moscova, în 2002.",
+                "ko": "영화배우로, 김정일의 동거녀이자 김정남의 어머니다. 대중의 눈을 피해 살았으며 2002년 모스크바에서 사망했다.",
+                "de": "Eine Filmschauspielerin, Kim Jong Ils Partnerin und Kim Jong Nams Mutter. Sie lebte vor der Öffentlichkeit verborgen und starb 2002 in Moskau.",
+                "fr": "Actrice de cinéma, compagne de Kim Jong Il et mère de Kim Jong Nam. Elle a vécu cachée du public et est morte à Moscou en 2002.",
+                "es": "Actriz de cine, compañera sentimental de Kim Jong Il y madre de Kim Jong Nam. Vivió oculta del público y murió en Moscú en 2002.",
+                "it": "Attrice di cinema, compagna di Kim Jong Il e madre di Kim Jong Nam. Ha vissuto nascosta al pubblico ed è morta a Mosca nel 2002.",
+                "pt": "Atriz de cinema, companheira de Kim Jong Il e mãe de Kim Jong Nam. Viveu escondida do público e morreu em Moscou em 2002.",
+                "tr": "Sinema oyuncusu; Kim Jong İl'in birlikte yaşadığı kadın ve Kim Jong Nam'ın annesi. Kamuoyundan gizli yaşadı ve 2002'de Moskova'da öldü.",
+                "nb": "En filmskuespiller, Kim Jong Ils partner og Kim Jong Nams mor. Hun levde skjult for offentligheten og døde i Moskva i 2002.",
+                "ru": "Киноактриса, спутница Ким Чен Ира и мать Ким Чен Нама. Жила скрытно от публики и умерла в Москве в 2002 году.",
+                "uk": "Кіноакторка, супутниця Кім Чен Іра й мати Кім Чен Нама. Жила приховано від публіки й померла в Москві 2002 року.",
+                "hu": "Filmszínésznő, Kim Dzsong Il élettársa és Kim Dzsong Nam anyja. A nyilvánosság elől rejtve élt, és 2002-ben Moszkvában halt meg."
+            },
+            "sources": [
+                "Wikipedia, “Song Hye-rim”: https://en.wikipedia.org/wiki/Song_Hye-rim"
+            ]
+        },
+        {
+            "key": "ko-yong-hui",
+            "type": "person",
+            "korean": "고용희",
+            "names": {
+                "en": "Ko Yong Hui",
+                "ro": "Ko Yong Hui",
+                "ko": "고용희",
+                "de": "Ko Yong Hui",
+                "fr": "Ko Yong Hui",
+                "es": "Ko Yong Hui",
+                "it": "Ko Yong Hui",
+                "pt": "Ko Yong Hui",
+                "tr": "Ko Yong Hui",
+                "nb": "Ko Yong Hui",
+                "ru": "Ко Ён Хи",
+                "uk": "Ко Йон Хі",
+                "hu": "Ko Jong Hi"
+            },
+            "avoid": {
+                "*": ["Ko Yong-hui", "Ko Yong-Hui", "Ko Young-hee"]
+            },
+            "descriptions": {
+                "en": "A dancer born in Osaka, Japan, Kim Jong Il's partner and the mother of Kim Jong Un and Kim Yo Jong. She died in 2004.",
+                "ro": "Dansatoare născută la Osaka, în Japonia, partenera lui Kim Jong Il și mama lui Kim Jong Un și a lui Kim Yo Jong. A murit în 2004.",
+                "ko": "일본 오사카에서 태어난 무용수로, 김정일의 동거녀이자 김정은과 김여정의 어머니다. 2004년에 사망했다.",
+                "de": "Eine in Osaka, Japan, geborene Tänzerin, Kim Jong Ils Partnerin und Mutter von Kim Jong Un und Kim Yo Jong. Sie starb 2004.",
+                "fr": "Danseuse née à Osaka, au Japon, compagne de Kim Jong Il et mère de Kim Jong Un et de Kim Yo Jong. Elle est morte en 2004.",
+                "es": "Bailarina nacida en Osaka, Japón, compañera sentimental de Kim Jong Il y madre de Kim Jong Un y de Kim Yo Jong. Murió en 2004.",
+                "it": "Ballerina nata a Osaka, in Giappone, compagna di Kim Jong Il e madre di Kim Jong Un e di Kim Yo Jong. È morta nel 2004.",
+                "pt": "Bailarina nascida em Osaka, no Japão, companheira de Kim Jong Il e mãe de Kim Jong Un e de Kim Yo Jong. Morreu em 2004.",
+                "tr": "Japonya'nın Osaka kentinde doğan dansçı; Kim Jong İl'in birlikte yaşadığı kadın, Kim Jong Un ile Kim Yo Jong'un annesi. 2004'te öldü.",
+                "nb": "En danser født i Osaka i Japan, Kim Jong Ils partner og mor til Kim Jong Un og Kim Yo Jong. Hun døde i 2004.",
+                "ru": "Танцовщица, родившаяся в японской Осаке, спутница Ким Чен Ира и мать Ким Чен Ына и Ким Ё Чжон. Умерла в 2004 году.",
+                "uk": "Танцівниця, яка народилася в японській Осаці, супутниця Кім Чен Іра й мати Кім Чен Ина та Кім Йо Чжон. Померла 2004 року.",
+                "hu": "Japánban, Oszakában született táncosnő, Kim Dzsong Il élettársa, Kim Dzsong Un és Kim Jo Dzsong anyja. 2004-ben halt meg."
+            },
+            "sources": [
+                "Wikipedia, “Ko Yong-hui”: https://en.wikipedia.org/wiki/Ko_Yong-hui"
+            ]
+        },
+        {
+            "key": "kim-jong-chol",
+            "type": "person",
+            "korean": "김정철",
+            "names": {
+                "en": "Kim Jong Chol",
+                "ro": "Kim Jong Chol",
+                "ko": "김정철",
+                "de": "Kim Jong Chol",
+                "fr": "Kim Jong Chol",
+                "es": "Kim Jong Chol",
+                "it": "Kim Jong Chol",
+                "pt": "Kim Jong Chol",
+                "tr": "Kim Jong Chol",
+                "nb": "Kim Jong Chol",
+                "ru": "Ким Чен Чхоль",
+                "uk": "Кім Чен Чхоль",
+                "hu": "Kim Dzsong Csol"
+            },
+            "press": {
+                "en": "Kim Jong Chul",
+                "ro": "Kim Jong Chul",
+                "de": "Kim Jong Chul",
+                "fr": "Kim Jong Chul",
+                "es": "Kim Jong Chul",
+                "it": "Kim Jong Chul",
+                "pt": "Kim Jong Chul",
+                "tr": "Kim Jong Chul",
+                "nb": "Kim Jong Chul"
+            },
+            "avoid": {
+                "*": ["Kim Jong-chol", "Kim Jong-chul"]
+            },
+            "descriptions": {
+                "en": "Son of Kim Jong Il and Ko Yong Hui and Kim Jong Un's older brother, born in 1981. According to Kenji Fujimoto, Kim Jong Il's former sushi chef, his father thought him unfit to rule.",
+                "ro": "Fiul lui Kim Jong Il și al lui Ko Yong Hui și fratele mai mare al lui Kim Jong Un, născut în 1981. Potrivit lui Kenji Fujimoto, fostul bucătar de sushi al lui Kim Jong Il, tatăl lui îl considera nepotrivit pentru conducere.",
+                "ko": "김정일과 고용희의 아들이자 김정은의 형으로, 1981년에 태어났다. 김정일의 전속 요리사였던 후지모토 겐지에 따르면, 김정일은 그가 통치에 맞지 않는다고 여겼다.",
+                "de": "Sohn von Kim Jong Il und Ko Yong Hui und älterer Bruder von Kim Jong Un, geboren 1981. Laut Kenji Fujimoto, dem früheren Sushikoch Kim Jong Ils, hielt sein Vater ihn für ungeeignet zum Herrschen.",
+                "fr": "Fils de Kim Jong Il et de Ko Yong Hui et frère aîné de Kim Jong Un, né en 1981. Selon Kenji Fujimoto, l'ancien cuisinier de sushis de Kim Jong Il, son père le jugeait inapte à gouverner.",
+                "es": "Hijo de Kim Jong Il y Ko Yong Hui y hermano mayor de Kim Jong Un, nacido en 1981. Según Kenji Fujimoto, antiguo cocinero de sushi de Kim Jong Il, su padre lo consideraba incapaz de gobernar.",
+                "it": "Figlio di Kim Jong Il e Ko Yong Hui e fratello maggiore di Kim Jong Un, nato nel 1981. Secondo Kenji Fujimoto, ex cuoco di sushi di Kim Jong Il, il padre lo riteneva inadatto a governare.",
+                "pt": "Filho de Kim Jong Il e Ko Yong Hui e irmão mais velho de Kim Jong Un, nascido em 1981. Segundo Kenji Fujimoto, ex-sushiman de Kim Jong Il, o pai o considerava incapaz de governar.",
+                "tr": "Kim Jong İl ile Ko Yong Hui'nin oğlu, Kim Jong Un'un ağabeyi; 1981'de doğdu. Kim Jong İl'in eski suşi aşçısı Kenji Fujimoto'ya göre babası onu yönetmeye uygun bulmuyordu.",
+                "nb": "Sønn av Kim Jong Il og Ko Yong Hui og Kim Jong Uns eldre bror, født i 1981. Ifølge Kenji Fujimoto, Kim Jong Ils tidligere sushikokk, mente faren at han ikke var egnet til å styre.",
+                "ru": "Сын Ким Чен Ира и Ко Ён Хи, старший брат Ким Чен Ына, родился в 1981 году. По словам Кэндзи Фудзимото, бывшего повара суши Ким Чен Ира, отец считал его непригодным для правления.",
+                "uk": "Син Кім Чен Іра та Ко Йон Хі, старший брат Кім Чен Ина, народився 1981 року. За словами Кендзі Фудзімото, колишнього кухаря суші Кім Чен Іра, батько вважав його непридатним до правління.",
+                "hu": "Kim Dzsong Il és Ko Jong Hi fia, Kim Dzsong Un bátyja, 1981-ben született. Fudzsimoto Kendzsi, Kim Dzsong Il egykori szusiszakácsa szerint apja alkalmatlannak tartotta a kormányzásra."
+            },
+            "sources": [
+                "Wikipedia, “Kim Jong-chul”: https://en.wikipedia.org/wiki/Kim_Jong-chul"
+            ]
+        },
+        {
+            "key": "workers-party-of-korea",
+            "type": "institution",
+            "korean": "조선로동당",
+            "names": {
+                "en": "Workers' Party of Korea",
+                "ro": "Partidul Muncii din Coreea",
+                "ko": "조선로동당",
+                "de": "Partei der Arbeit Koreas",
+                "fr": "Parti du travail de Corée",
+                "es": "Partido del Trabajo de Corea",
+                "it": "Partito del Lavoro di Corea",
+                "pt": "Partido dos Trabalhadores da Coreia",
+                "tr": "Kore İşçi Partisi",
+                "nb": "Koreas arbeiderparti",
+                "ru": "Трудовая партия Кореи",
+                "uk": "Трудова партія Кореї",
+                "hu": "Koreai Munkapárt"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The ruling party, led by the Kim family. In North Korea the party stands above the state and the army.",
+                "ro": "Partidul de guvernământ, condus de familia Kim. În Coreea de Nord, partidul stă deasupra statului și a armatei.",
+                "ko": "김씨 일가가 이끄는 집권당이다. 북한에서 당은 국가와 군대 위에 있다.",
+                "de": "Die herrschende Partei, geleitet von der Familie Kim. In Nordkorea steht die Partei über dem Staat und der Armee.",
+                "fr": "Le parti au pouvoir, dirigé par la famille Kim. En Corée du Nord, le parti est placé au-dessus de l'État et de l'armée.",
+                "es": "El partido gobernante, dirigido por la familia Kim. En Corea del Norte, el partido está por encima del Estado y del ejército.",
+                "it": "Il partito al potere, guidato dalla famiglia Kim. In Corea del Nord il partito sta al di sopra dello Stato e dell'esercito.",
+                "pt": "O partido governante, comandado pela família Kim. Na Coreia do Norte, o partido está acima do Estado e do exército.",
+                "tr": "Kim ailesinin yönettiği iktidar partisi. Kuzey Kore'de parti, devletin ve ordunun üstündedir.",
+                "nb": "Regjeringspartiet, ledet av Kim-familien. I Nord-Korea står partiet over staten og hæren.",
+                "ru": "Правящая партия, которую возглавляет семья Кимов. В Северной Корее партия стоит над государством и армией.",
+                "uk": "Правляча партія, яку очолює родина Кімів. У Північній Кореї партія стоїть над державою та армією.",
+                "hu": "A Kim család által vezetett kormányzó párt. Észak-Koreában a párt az állam és a hadsereg fölött áll."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “Korean Workers’ Party”: https://www.britannica.com/topic/Korean-Workers-Party"
+            ]
+        },
+        {
+            "key": "korean-peoples-army",
+            "type": "institution",
+            "korean": "조선인민군",
+            "names": {
+                "en": "Korean People's Army",
+                "ro": "Armata Populară Coreeană",
+                "ko": "조선인민군",
+                "de": "Koreanische Volksarmee",
+                "fr": "Armée populaire de Corée",
+                "es": "Ejército Popular de Corea",
+                "it": "Esercito popolare coreano",
+                "pt": "Exército Popular da Coreia",
+                "tr": "Kore Halk Ordusu",
+                "nb": "Koreas folkehær",
+                "ru": "Корейская народная армия",
+                "uk": "Корейська народна армія",
+                "hu": "Koreai Néphadsereg"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The armed forces of North Korea, among the largest in the world by number of soldiers. Men serve for about ten years.",
+                "ro": "Forțele armate ale Coreei de Nord, printre cele mai mari din lume ca număr de soldați. Bărbații fac armata în jur de zece ani.",
+                "ko": "북한의 군대로, 병력 수로 보면 세계 최대 규모에 속한다. 남성의 복무 기간은 약 10년이다.",
+                "de": "Die Streitkräfte Nordkoreas, gemessen an der Zahl der Soldaten eine der größten der Welt. Männer dienen etwa zehn Jahre.",
+                "fr": "Les forces armées de la Corée du Nord, parmi les plus nombreuses au monde en soldats. Les hommes servent une dizaine d'années.",
+                "es": "Las fuerzas armadas de Corea del Norte, entre las más grandes del mundo por número de soldados. Los hombres sirven unos diez años.",
+                "it": "Le forze armate della Corea del Nord, tra le più grandi al mondo per numero di soldati. Gli uomini prestano servizio per circa dieci anni.",
+                "pt": "As forças armadas da Coreia do Norte, entre as maiores do mundo em número de soldados. Os homens servem por cerca de dez anos.",
+                "tr": "Kuzey Kore'nin silahlı kuvvetleri; asker sayısı bakımından dünyanın en büyük ordularından biri. Erkekler yaklaşık on yıl askerlik yapıyor.",
+                "nb": "Nord-Koreas væpnede styrker, blant de største i verden målt i antall soldater. Menn tjenestegjør i rundt ti år.",
+                "ru": "Вооружённые силы Северной Кореи, одни из крупнейших в мире по численности. Мужчины служат около десяти лет.",
+                "uk": "Збройні сили Північної Кореї, одні з найбільших у світі за чисельністю. Чоловіки служать близько десяти років.",
+                "hu": "Észak-Korea fegyveres erői, a katonák számát tekintve a világ egyik legnagyobb hadserege. A férfiak nagyjából tíz évig szolgálnak."
+            },
+            "sources": [
+                "Wikipedia, “Korean People's Army”: https://en.wikipedia.org/wiki/Korean_People%27s_Army"
+            ]
+        },
+        {
+            "key": "kcna",
+            "type": "institution",
+            "korean": "조선중앙통신",
+            "names": {
+                "en": "Korean Central News Agency (KCNA)",
+                "ro": "Agenția Centrală de Presă Coreeană (KCNA)",
+                "ko": "조선중앙통신",
+                "de": "Koreanische Zentrale Nachrichtenagentur (KCNA)",
+                "fr": "Agence centrale de presse coréenne (KCNA)",
+                "es": "Agencia Central de Noticias de Corea (KCNA)",
+                "it": "Agenzia telegrafica centrale coreana (KCNA)",
+                "pt": "Agência Central de Notícias da Coreia (KCNA)",
+                "tr": "Kore Merkezi Haber Ajansı (KCNA)",
+                "nb": "Koreas sentrale nyhetsbyrå (KCNA)",
+                "ru": "Центральное телеграфное агентство Кореи (ЦТАК)",
+                "uk": "Центральне телеграфне агентство Кореї (ЦТАК)",
+                "hu": "Koreai Központi Hírügynökség (KCNA)"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The state news agency. Its statements are the regime's official voice; we do not link to its website.",
+                "ro": "Agenția de presă a statului. Comunicatele ei sunt vocea oficială a regimului; nu punem linkuri spre site-ul ei.",
+                "ko": "북한의 국영 통신사다. 그 발표는 정권의 공식 입장이며, 우리는 그 웹사이트로 링크하지 않는다.",
+                "de": "Die staatliche Nachrichtenagentur. Ihre Erklärungen sind die offizielle Stimme des Regimes; auf ihre Website verlinken wir nicht.",
+                "fr": "L'agence de presse d'État. Ses communiqués sont la voix officielle du régime ; nous ne mettons pas de lien vers son site.",
+                "es": "La agencia de noticias del Estado. Sus comunicados son la voz oficial del régimen; no enlazamos a su sitio web.",
+                "it": "L'agenzia di stampa di Stato. I suoi comunicati sono la voce ufficiale del regime; non mettiamo link al suo sito.",
+                "pt": "A agência de notícias do Estado. Seus comunicados são a voz oficial do regime; não colocamos links para o site dela.",
+                "tr": "Devletin haber ajansı. Açıklamaları rejimin resmî sesidir; sitesine bağlantı vermiyoruz.",
+                "nb": "Statens nyhetsbyrå. Uttalelsene er regimets offisielle stemme; vi lenker ikke til nettstedet.",
+                "ru": "Государственное информационное агентство. Его заявления — официальный голос режима; мы не ставим ссылок на его сайт.",
+                "uk": "Державне інформаційне агентство. Його заяви — офіційний голос режиму; ми не ставимо посилань на його сайт.",
+                "hu": "Az állami hírügynökség. Közleményei a rezsim hivatalos hangját jelentik; a weboldalára nem hivatkozunk."
+            },
+            "sources": [
+                "Wikipedia, “Korean Central News Agency”: https://en.wikipedia.org/wiki/Korean_Central_News_Agency"
+            ]
+        },
+        {
+            "key": "korean-central-television",
+            "type": "institution",
+            "korean": "조선중앙텔레비죤",
+            "names": {
+                "en": "Korean Central Television",
+                "ro": "Televiziunea Centrală Coreeană",
+                "ko": "조선중앙텔레비죤",
+                "de": "Koreanisches Zentralfernsehen",
+                "fr": "Télévision centrale coréenne",
+                "es": "Televisión Central Coreana",
+                "it": "Televisione centrale coreana",
+                "pt": "Televisão Central Coreana",
+                "tr": "Kore Merkezi Televizyonu",
+                "nb": "Koreas sentrale fjernsyn",
+                "ru": "Центральное телевидение Кореи",
+                "uk": "Центральне телебачення Кореї",
+                "hu": "Koreai Központi Televízió"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The main state television channel. In 2010 it broadcast live the World Cup match that North Korea lost 0-7 to Portugal.",
+                "ro": "Principalul canal de televiziune al statului. În 2010 a transmis în direct meciul de la Cupa Mondială pierdut de Coreea de Nord cu 0-7 în fața Portugaliei.",
+                "ko": "북한의 대표적인 국영 텔레비전 채널이다. 2010년에는 북한이 포르투갈에 0-7로 진 월드컵 경기를 생중계했다.",
+                "de": "Der wichtigste staatliche Fernsehsender. 2010 übertrug er live das WM-Spiel, das Nordkorea 0:7 gegen Portugal verlor.",
+                "fr": "La principale chaîne de télévision d'État. En 2010, elle a diffusé en direct le match de Coupe du monde perdu 0-7 par la Corée du Nord face au Portugal.",
+                "es": "El principal canal de televisión del Estado. En 2010 emitió en directo el partido del Mundial que Corea del Norte perdió 0-7 contra Portugal.",
+                "it": "Il principale canale televisivo di Stato. Nel 2010 ha trasmesso in diretta la partita dei Mondiali persa 0-7 dalla Corea del Nord contro il Portogallo.",
+                "pt": "O principal canal de televisão do Estado. Em 2010, transmitiu ao vivo o jogo da Copa que a Coreia do Norte perdeu por 0-7 para Portugal.",
+                "tr": "Devletin ana televizyon kanalı. 2010'da Kuzey Kore'nin Portekiz'e 0-7 kaybettiği Dünya Kupası maçını canlı yayınladı.",
+                "nb": "Statens viktigste TV-kanal. I 2010 sendte den direkte VM-kampen Nord-Korea tapte 0-7 for Portugal.",
+                "ru": "Главный государственный телеканал. В 2010 году он показал в прямом эфире матч чемпионата мира, который КНДР проиграла Португалии 0:7.",
+                "uk": "Головний державний телеканал. 2010 року він показав у прямому ефірі матч чемпіонату світу, який КНДР програла Португалії 0:7.",
+                "hu": "A fő állami televíziós csatorna. 2010-ben élőben közvetítette azt a világbajnoki meccset, amelyet Észak-Korea 0-7-re elveszített Portugália ellen."
+            },
+            "sources": [
+                "Wikipedia, “Korean Central Television”: https://en.wikipedia.org/wiki/Korean_Central_Television"
+            ]
+        },
+        {
+            "key": "supreme-peoples-assembly",
+            "type": "institution",
+            "korean": "최고인민회의",
+            "names": {
+                "en": "Supreme People's Assembly",
+                "ro": "Adunarea Populară Supremă",
+                "ko": "최고인민회의",
+                "de": "Oberste Volksversammlung",
+                "fr": "Assemblée populaire suprême",
+                "es": "Asamblea Popular Suprema",
+                "it": "Assemblea popolare suprema",
+                "pt": "Assembleia Popular Suprema",
+                "tr": "Yüksek Halk Meclisi",
+                "nb": "Den øverste folkeforsamling",
+                "ru": "Верховное народное собрание",
+                "uk": "Верховні народні збори",
+                "hu": "Legfelsőbb Népgyűlés"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The parliament on paper. Its members are elected with a single candidate per district, and it approves what the party has decided.",
+                "ro": "Parlamentul de pe hârtie. Membrii lui sunt aleși cu un singur candidat pe circumscripție, iar el aprobă ce a hotărât deja partidul.",
+                "ko": "형식상의 의회다. 대의원은 선거구마다 후보 한 명만 나서는 선거로 뽑히며, 당이 이미 결정한 것을 승인한다.",
+                "de": "Das Parlament auf dem Papier. Seine Mitglieder werden mit nur einem Kandidaten pro Wahlkreis gewählt, und es billigt, was die Partei beschlossen hat.",
+                "fr": "Le parlement sur le papier. Ses membres sont élus avec un seul candidat par circonscription, et il approuve ce que le parti a décidé.",
+                "es": "El parlamento sobre el papel. Sus miembros se eligen con un solo candidato por distrito, y aprueba lo que el partido ya ha decidido.",
+                "it": "Il parlamento sulla carta. I suoi membri sono eletti con un solo candidato per circoscrizione e approva ciò che il partito ha già deciso.",
+                "pt": "O parlamento no papel. Seus membros são eleitos com um único candidato por distrito, e ele aprova o que o partido já decidiu.",
+                "tr": "Kâğıt üzerindeki meclis. Üyeleri her seçim bölgesinde tek adayla seçiliyor ve partinin zaten verdiği kararları onaylıyor.",
+                "nb": "Parlamentet på papiret. Medlemmene velges med én kandidat per valgkrets, og forsamlingen godkjenner det partiet har bestemt.",
+                "ru": "Парламент на бумаге. Его депутатов избирают при одном кандидате на округ, и оно утверждает то, что уже решила партия.",
+                "uk": "Парламент на папері. Його депутатів обирають за одного кандидата на округ, і вони затверджують те, що вже вирішила партія.",
+                "hu": "Papíron a parlament. Tagjait választókerületenként egyetlen jelölttel választják, és azt hagyja jóvá, amit a párt már eldöntött."
+            },
+            "sources": [
+                "Wikipedia, “Supreme People's Assembly”: https://en.wikipedia.org/wiki/Supreme_People%27s_Assembly"
+            ]
+        },
+        {
+            "key": "rodong-sinmun",
+            "type": "publication",
+            "korean": "로동신문",
+            "names": {
+                "en": "Rodong Sinmun",
+                "ro": "Rodong Sinmun",
+                "ko": "로동신문",
+                "de": "Rodong Sinmun",
+                "fr": "Rodong Sinmun",
+                "es": "Rodong Sinmun",
+                "it": "Rodong Sinmun",
+                "pt": "Rodong Sinmun",
+                "tr": "Rodong Sinmun",
+                "nb": "Rodong Sinmun",
+                "ru": "«Нодон синмун»",
+                "uk": "«Нодон синмун»",
+                "hu": "Rodong Szinmun"
+            },
+            "avoid": {
+                "ko": ["노동신문"],
+                "ru": ["Нодон Синмун", "Родон синмун"],
+                "uk": ["Нодон Синмун", "Родон синмун"],
+                "hu": ["Rodong Sinmun"]
+            },
+            "descriptions": {
+                "en": "The newspaper of the Workers' Party and the country's main daily. Our Propaganda section shows its articles with context, never without it.",
+                "ro": "Ziarul Partidului Muncii și principalul cotidian al țării. Rubrica noastră „Propagandă” îi prezintă articolele cu context, niciodată fără.",
+                "ko": "노동당 기관지이자 북한의 대표 일간지다. NK Lens의 '선전' 섹션은 그 기사를 언제나 맥락과 함께 보여 준다.",
+                "de": "Die Zeitung der Partei der Arbeit und die wichtigste Tageszeitung des Landes. Unsere Rubrik „Propaganda“ zeigt ihre Artikel mit Kontext, nie ohne.",
+                "fr": "Le journal du Parti du travail et le principal quotidien du pays. Notre rubrique « Propagande » présente ses articles avec du contexte, jamais sans.",
+                "es": "El periódico del Partido del Trabajo y el principal diario del país. Nuestra sección «Propaganda» muestra sus artículos con contexto, nunca sin él.",
+                "it": "Il giornale del Partito del Lavoro e il principale quotidiano del Paese. La nostra sezione \"Propaganda\" ne mostra gli articoli con il contesto, mai senza.",
+                "pt": "O jornal do Partido dos Trabalhadores e o principal diário do país. Nossa seção \"Propaganda\" mostra os artigos dele com contexto, nunca sem.",
+                "tr": "İşçi Partisi'nin gazetesi ve ülkenin başlıca günlük gazetesi. \"Propaganda\" bölümümüz makalelerini her zaman bağlamıyla gösteriyor.",
+                "nb": "Arbeiderpartiets avis og landets viktigste dagsavis. Propaganda-seksjonen vår viser artiklene med kontekst, aldri uten.",
+                "ru": "Газета Трудовой партии и главная ежедневная газета страны. Наш раздел «Пропаганда» показывает её статьи только с контекстом.",
+                "uk": "Газета Трудової партії та головна щоденна газета країни. Наш розділ «Пропаганда» показує її статті лише з контекстом.",
+                "hu": "A Munkapárt lapja és az ország legfontosabb napilapja. „Propaganda” rovatunk a cikkeit mindig háttérrel együtt mutatja be."
+            },
+            "sources": [
+                "Wikipedia, “Rodong Sinmun”: https://en.wikipedia.org/wiki/Rodong_Sinmun"
+            ]
+        },
+        {
+            "key": "juche",
+            "type": "ideology",
+            "korean": "주체사상",
+            "names": {
+                "en": "Juche",
+                "ro": "Juche",
+                "ko": "주체사상",
+                "de": "Juche",
+                "fr": "Juche",
+                "es": "Juche",
+                "it": "Juche",
+                "pt": "Juche",
+                "tr": "Juche",
+                "nb": "Juche",
+                "ru": "чучхе",
+                "uk": "чучхе",
+                "hu": "Dzsucse"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The state ideology, usually translated as \"self-reliance\". The regime presents it as Kim Il Sung's own creation.",
+                "ro": "Ideologia de stat, tradusă de obicei prin „încredere în propriile forțe”. Regimul o prezintă drept creația lui Kim Il Sung.",
+                "ko": "북한의 국가 이념으로, 흔히 '자립'으로 번역된다. 북한 정권은 이를 김일성이 창시한 사상으로 내세운다.",
+                "de": "Die Staatsideologie, meist mit „Eigenständigkeit“ übersetzt. Das Regime stellt sie als Schöpfung Kim Il Sungs dar.",
+                "fr": "L'idéologie d'État, généralement traduite par « autosuffisance ». Le régime la présente comme une création de Kim Il Sung.",
+                "es": "La ideología del Estado, traducida normalmente como «autosuficiencia». El régimen la presenta como creación de Kim Il Sung.",
+                "it": "L'ideologia di Stato, tradotta di solito con \"autosufficienza\". Il regime la presenta come una creazione di Kim Il Sung.",
+                "pt": "A ideologia do Estado, traduzida em geral como \"autossuficiência\". O regime a apresenta como criação de Kim Il Sung.",
+                "tr": "Devlet ideolojisi; genellikle \"kendine yeterlilik\" diye çevriliyor. Rejim onu Kim İl Sung'un yarattığı bir düşünce olarak sunuyor.",
+                "nb": "Statsideologien, vanligvis oversatt med «selvberging». Regimet framstiller den som Kim Il Sungs eget verk.",
+                "ru": "Государственная идеология, обычно переводимая как «опора на собственные силы». Режим представляет её как создание Ким Ир Сена.",
+                "uk": "Державна ідеологія, яку зазвичай перекладають як «опора на власні сили». Режим подає її як творіння Кім Ір Сена.",
+                "hu": "Az állami ideológia, amelyet általában „önellátásnak” fordítanak. A rezsim Kim Ir Szen saját alkotásaként mutatja be."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “Juche”: https://www.britannica.com/topic/juche"
+            ]
+        },
+        {
+            "key": "songun",
+            "type": "ideology",
+            "korean": "선군정치",
+            "names": {
+                "en": "Songun",
+                "ro": "Songun",
+                "ko": "선군정치",
+                "de": "Songun",
+                "fr": "Songun",
+                "es": "Songun",
+                "it": "Songun",
+                "pt": "Songun",
+                "tr": "Songun",
+                "nb": "Songun",
+                "ru": "сонгун",
+                "uk": "сонгун",
+                "hu": "Szongun"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "\"Military first\": Kim Jong Il's policy, which put the army at the center of the state and of the economy.",
+                "ro": "„Armata pe primul loc”: politica lui Kim Jong Il, care a pus armata în centrul statului și al economiei.",
+                "ko": "'선군', 즉 군대를 앞세운다는 뜻이다. 군대를 국가와 경제의 중심에 둔 김정일의 정치 노선이다.",
+                "de": "„Militär zuerst“: die Politik Kim Jong Ils, die die Armee ins Zentrum von Staat und Wirtschaft stellte.",
+                "fr": "« L'armée d'abord » : la politique de Kim Jong Il, qui a placé l'armée au centre de l'État et de l'économie.",
+                "es": "«El ejército primero»: la política de Kim Jong Il, que puso al ejército en el centro del Estado y de la economía.",
+                "it": "\"Prima l'esercito\": la politica di Kim Jong Il, che ha messo l'esercito al centro dello Stato e dell'economia.",
+                "pt": "\"O exército em primeiro lugar\": a política de Kim Jong Il, que pôs o exército no centro do Estado e da economia.",
+                "tr": "\"Önce ordu\": orduyu devletin ve ekonominin merkezine koyan Kim Jong İl politikası.",
+                "nb": "«Militæret først»: Kim Jong Ils politikk, som satte hæren i sentrum for staten og økonomien.",
+                "ru": "«Армия прежде всего»: политика Ким Чен Ира, поставившая армию в центр государства и экономики.",
+                "uk": "«Армія понад усе»: політика Кім Чен Іра, що поставила армію в центр держави й економіки.",
+                "hu": "„Előbb a hadsereg”: Kim Dzsong Il politikája, amely a hadsereget az állam és a gazdaság középpontjába helyezte."
+            },
+            "sources": [
+                "Wikipedia, “Songun”: https://en.wikipedia.org/wiki/Songun"
+            ]
+        },
+        {
+            "key": "chollima",
+            "type": "ideology",
+            "korean": "천리마",
+            "names": {
+                "en": "Chollima",
+                "ro": "Chollima",
+                "ko": "천리마",
+                "de": "Chollima",
+                "fr": "Chollima",
+                "es": "Chollima",
+                "it": "Chollima",
+                "pt": "Chollima",
+                "tr": "Chollima",
+                "nb": "Chollima",
+                "ru": "Чхоллима",
+                "uk": "Чхолліма",
+                "hu": "Csollima"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "A mythical winged horse that covers a thousand li in a day. It gave its name to the production campaign of the late 1950s and is the nickname of the national football team.",
+                "ro": "Un cal înaripat mitic, care străbate o mie de li într-o zi. A dat numele campaniei de producție de la sfârșitul anilor '50 și e porecla echipei naționale de fotbal.",
+                "ko": "하루에 천 리를 달린다는 전설 속의 날개 달린 말이다. 1950년대 말 생산 증대 운동의 이름이 되었고, 북한 축구 대표팀의 별명이기도 하다.",
+                "de": "Ein geflügeltes Fabelpferd, das an einem Tag tausend Li zurücklegt. Es gab der Produktionskampagne der späten 1950er-Jahre den Namen und ist der Spitzname der Fußballnationalmannschaft.",
+                "fr": "Un cheval ailé mythique qui parcourt mille li en un jour. Il a donné son nom à la campagne de production de la fin des années 1950 et sert de surnom à l'équipe nationale de football.",
+                "es": "Un caballo alado mítico que recorre mil li en un día. Dio nombre a la campaña de producción de finales de los años cincuenta y es el apodo de la selección de fútbol.",
+                "it": "Un mitico cavallo alato che percorre mille li in un giorno. Ha dato il nome alla campagna produttiva della fine degli anni Cinquanta ed è il soprannome della nazionale di calcio.",
+                "pt": "Um cavalo alado mítico que percorre mil li num dia. Deu nome à campanha de produção do fim dos anos 1950 e é o apelido da seleção de futebol.",
+                "tr": "Bir günde bin li yol alan efsanevi kanatlı at. 1950'lerin sonundaki üretim kampanyasına adını verdi ve milli futbol takımının lakabı.",
+                "nb": "En mytisk bevinget hest som tilbakelegger tusen li på én dag. Den ga navn til produksjonskampanjen på slutten av 1950-tallet og er kallenavnet til fotballandslaget.",
+                "ru": "Мифический крылатый конь, пробегающий тысячу ли за день. Дал имя производственной кампании конца 1950-х годов и служит прозвищем футбольной сборной.",
+                "uk": "Міфічний крилатий кінь, що долає тисячу лі за день. Дав назву виробничій кампанії кінця 1950-х років і є прізвиськом футбольної збірної.",
+                "hu": "Mitikus szárnyas ló, amely egy nap alatt ezer lit tesz meg. Róla kapta a nevét az 1950-es évek végi termelési kampány, és ez a labdarúgó-válogatott beceneve is."
+            },
+            "sources": [
+                "Wikipedia, “Chollima Movement”: https://en.wikipedia.org/wiki/Chollima_Movement"
+            ]
+        },
+        {
+            "key": "kimilsungism-kimjongilism",
+            "type": "ideology",
+            "korean": "김일성-김정일주의",
+            "names": {
+                "en": "Kimilsungism–Kimjongilism",
+                "ro": "kimilsungism-kimjongilism",
+                "ko": "김일성-김정일주의",
+                "de": "Kimilsungismus-Kimjongilismus",
+                "fr": "kimilsungisme-kimjongilisme",
+                "es": "kimilsungismo-kimjongilismo",
+                "it": "kimilsungismo-kimjongilismo",
+                "pt": "kimilsungismo-kimjongilismo",
+                "tr": "Kimilsungizm-Kimjongilizm",
+                "nb": "kimilsungisme-kimjongilisme",
+                "ru": "кимирсенизм-кимчениризм",
+                "uk": "кімірсенізм-кімченіризм",
+                "hu": "kimirszenizmus-kimdzsongilizmus"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The official name of the ideology since 2012, which puts the first two leaders at its center.",
+                "ro": "Numele oficial al ideologiei din 2012, care îi pune în centru pe primii doi conducători.",
+                "ko": "2012년부터 쓰인 북한 이념의 공식 명칭으로, 첫 두 지도자를 그 중심에 둔다.",
+                "de": "Der offizielle Name der Ideologie seit 2012, der die ersten beiden Machthaber in ihren Mittelpunkt stellt.",
+                "fr": "Le nom officiel de l'idéologie depuis 2012, qui place les deux premiers dirigeants en son centre.",
+                "es": "El nombre oficial de la ideología desde 2012, que sitúa en su centro a los dos primeros dirigentes.",
+                "it": "Il nome ufficiale dell'ideologia dal 2012, che mette al centro i primi due leader.",
+                "pt": "O nome oficial da ideologia desde 2012, que põe no centro os dois primeiros líderes.",
+                "tr": "2012'den beri ideolojinin resmî adı; ilk iki lideri merkeze koyuyor.",
+                "nb": "Det offisielle navnet på ideologien siden 2012, som setter de to første lederne i sentrum.",
+                "ru": "Официальное название идеологии с 2012 года, ставящее в её центр первых двух вождей.",
+                "uk": "Офіційна назва ідеології з 2012 року, що ставить у її центр перших двох вождів.",
+                "hu": "Az ideológia hivatalos neve 2012 óta, amely az első két vezetőt helyezi a középpontjába."
+            },
+            "sources": [
+                "Wikipedia, “Kimilsungism–Kimjongilism”: https://en.wikipedia.org/wiki/Kimilsungism%E2%80%93Kimjongilism"
+            ]
+        },
+        {
+            "key": "byungjin",
+            "type": "ideology",
+            "korean": "병진노선",
+            "names": {
+                "en": "Byungjin",
+                "ro": "Byungjin",
+                "ko": "병진노선",
+                "de": "Byungjin",
+                "fr": "Byungjin",
+                "es": "Byungjin",
+                "it": "Byungjin",
+                "pt": "Byungjin",
+                "tr": "Byungjin",
+                "nb": "Byungjin",
+                "ru": "пёнджин",
+                "uk": "пьонджин",
+                "hu": "Pjongdzsin"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The \"parallel development\" line announced by Kim Jong Un in 2013: nuclear weapons and the economy at the same time.",
+                "ro": "Linia „dezvoltării paralele” anunțată de Kim Jong Un în 2013: arme nucleare și economie în același timp.",
+                "ko": "2013년 김정은이 내세운 '병진' 노선으로, 핵무력과 경제를 동시에 발전시킨다는 것이다.",
+                "de": "Die 2013 von Kim Jong Un verkündete Linie der „parallelen Entwicklung“: Atomwaffen und Wirtschaft zugleich.",
+                "fr": "La ligne du « développement parallèle » annoncée par Kim Jong Un en 2013 : l'arme nucléaire et l'économie en même temps.",
+                "es": "La línea del «desarrollo paralelo» anunciada por Kim Jong Un en 2013: armas nucleares y economía a la vez.",
+                "it": "La linea dello \"sviluppo parallelo\" annunciata da Kim Jong Un nel 2013: armi nucleari ed economia insieme.",
+                "pt": "A linha do \"desenvolvimento paralelo\" anunciada por Kim Jong Un em 2013: armas nucleares e economia ao mesmo tempo.",
+                "tr": "Kim Jong Un'un 2013'te ilan ettiği \"paralel kalkınma\" çizgisi: nükleer silahlar ve ekonomi aynı anda.",
+                "nb": "Linjen for «parallell utvikling» som Kim Jong Un kunngjorde i 2013: atomvåpen og økonomi samtidig.",
+                "ru": "Линия «параллельного развития», объявленная Ким Чен Ыном в 2013 году: ядерное оружие и экономика одновременно.",
+                "uk": "Лінія «паралельного розвитку», оголошена Кім Чен Ином 2013 року: ядерна зброя та економіка водночас.",
+                "hu": "A „párhuzamos fejlesztés” irányvonala, amelyet Kim Dzsong Un 2013-ban hirdetett meg: atomfegyver és gazdaság egyszerre."
+            },
+            "sources": [
+                "Wikipedia, “Byungjin”: https://en.wikipedia.org/wiki/Byungjin"
+            ]
+        },
+        {
+            "key": "pyongyang",
+            "type": "place",
+            "korean": "평양",
+            "names": {
+                "en": "Pyongyang",
+                "ro": "Phenian",
+                "ko": "평양",
+                "de": "Pjöngjang",
+                "fr": "Pyongyang",
+                "es": "Pionyang",
+                "it": "Pyongyang",
+                "pt": "Pyongyang",
+                "tr": "Pyongyang",
+                "nb": "Pyongyang",
+                "ru": "Пхеньян",
+                "uk": "Пхеньян",
+                "hu": "Phenjan"
+            },
+            "avoid": {
+                "ro": ["Pyongyang"],
+                "de": ["Pyongyang"],
+                "es": ["Pyongyang"],
+                "hu": ["Pyongyang"]
+            },
+            "allow_in": ["The Pyongyang Times", "Pyongyang Times"],
+            "descriptions": {
+                "en": "The capital of North Korea. Only citizens the regime considers loyal are allowed to live there.",
+                "ro": "Capitala Coreei de Nord. Acolo au voie să locuiască doar cetățenii pe care regimul îi consideră loiali.",
+                "ko": "북한의 수도다. 정권이 충성스럽다고 여기는 주민만 그곳에 살 수 있다.",
+                "de": "Die Hauptstadt Nordkoreas. Dort dürfen nur Bürger wohnen, die das Regime für loyal hält.",
+                "fr": "La capitale de la Corée du Nord. Seuls les citoyens que le régime juge loyaux ont le droit d'y habiter.",
+                "es": "La capital de Corea del Norte. Solo pueden vivir allí los ciudadanos que el régimen considera leales.",
+                "it": "La capitale della Corea del Nord. Possono abitarci solo i cittadini che il regime ritiene leali.",
+                "pt": "A capital da Coreia do Norte. Só podem morar lá os cidadãos que o regime considera leais.",
+                "tr": "Kuzey Kore'nin başkenti. Orada yalnızca rejimin sadık saydığı vatandaşlar yaşayabiliyor.",
+                "nb": "Nord-Koreas hovedstad. Bare borgere som regimet anser som lojale, får bo der.",
+                "ru": "Столица Северной Кореи. Жить там разрешено только гражданам, которых режим считает лояльными.",
+                "uk": "Столиця Північної Кореї. Жити там дозволено лише громадянам, яких режим вважає лояльними.",
+                "hu": "Észak-Korea fővárosa. Csak azok a polgárok lakhatnak ott, akiket a rezsim lojálisnak tart."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “P'yŏngyang”: https://www.britannica.com/place/Pyongyang"
+            ]
+        },
+        {
+            "key": "panmunjom",
+            "type": "place",
+            "korean": "판문점",
+            "names": {
+                "en": "Panmunjom",
+                "ro": "Panmunjom",
+                "ko": "판문점",
+                "de": "Panmunjom",
+                "fr": "Panmunjom",
+                "es": "Panmunjom",
+                "it": "Panmunjom",
+                "pt": "Panmunjom",
+                "tr": "Panmunjom",
+                "nb": "Panmunjom",
+                "ru": "Пханмунджом",
+                "uk": "Пханмунджом",
+                "hu": "Panmindzson"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The village on the demarcation line where the armistice that ended the fighting of the Korean War was signed in 1953.",
+                "ro": "Satul de pe linia de demarcație unde a fost semnat, în 1953, armistițiul care a oprit luptele din Războiul Coreean.",
+                "ko": "1953년 한국전쟁의 전투를 멈춘 정전협정이 조인된, 군사분계선 위의 마을이다.",
+                "de": "Das Dorf an der Demarkationslinie, in dem 1953 der Waffenstillstand unterzeichnet wurde, der die Kämpfe des Koreakriegs beendete.",
+                "fr": "Le village sur la ligne de démarcation où a été signé, en 1953, l'armistice qui a mis fin aux combats de la guerre de Corée.",
+                "es": "La aldea en la línea de demarcación donde se firmó en 1953 el armisticio que puso fin a los combates de la guerra de Corea.",
+                "it": "Il villaggio sulla linea di demarcazione dove nel 1953 fu firmato l'armistizio che pose fine ai combattimenti della guerra di Corea.",
+                "pt": "A aldeia na linha de demarcação onde foi assinado, em 1953, o armistício que encerrou os combates da Guerra da Coreia.",
+                "tr": "Kore Savaşı'ndaki çatışmaları durduran ateşkesin 1953'te imzalandığı, sınır hattı üzerindeki köy.",
+                "nb": "Landsbyen på demarkasjonslinjen der våpenhvilen som stanset kampene i Koreakrigen, ble undertegnet i 1953.",
+                "ru": "Деревня на демаркационной линии, где в 1953 году было подписано перемирие, остановившее бои Корейской войны.",
+                "uk": "Село на демаркаційній лінії, де 1953 року підписали перемир'я, що зупинило бої Корейської війни.",
+                "hu": "Falu a demarkációs vonalon, ahol 1953-ban aláírták a koreai háború harcait lezáró fegyverszünetet."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “P'anmunjŏm”: https://www.britannica.com/place/Panmunjom"
+            ]
+        },
+        {
+            "key": "dmz",
+            "type": "place",
+            "korean": "비무장지대",
+            "names": {
+                "en": "Korean Demilitarized Zone (DMZ)",
+                "ro": "Zona demilitarizată coreeană",
+                "ko": "비무장지대",
+                "de": "Koreanische Demilitarisierte Zone",
+                "fr": "Zone démilitarisée coréenne",
+                "es": "Zona desmilitarizada de Corea",
+                "it": "Zona demilitarizzata coreana",
+                "pt": "Zona Desmilitarizada da Coreia",
+                "tr": "Kore Askerden Arındırılmış Bölgesi",
+                "nb": "Den koreanske demilitariserte sonen",
+                "ru": "Корейская демилитаризованная зона",
+                "uk": "Корейська демілітаризована зона",
+                "hu": "Koreai demilitarizált övezet"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "A strip about 4 km wide and about 250 km long that has separated North and South Korea since 1953.",
+                "ro": "O fâșie lată de aproximativ 4 km și lungă de aproape 250 km, care desparte Coreea de Nord de Coreea de Sud din 1953.",
+                "ko": "폭 약 4킬로미터, 길이 약 250킬로미터의 띠 모양 지역으로, 1953년부터 남북을 갈라놓고 있다.",
+                "de": "Ein etwa 4 km breiter und rund 250 km langer Streifen, der Nord- und Südkorea seit 1953 trennt.",
+                "fr": "Une bande d'environ 4 km de large et de quelque 250 km de long, qui sépare la Corée du Nord et la Corée du Sud depuis 1953.",
+                "es": "Una franja de unos 4 km de ancho y unos 250 km de largo que separa Corea del Norte y Corea del Sur desde 1953.",
+                "it": "Una striscia larga circa 4 km e lunga circa 250 km che separa la Corea del Nord e la Corea del Sud dal 1953.",
+                "pt": "Uma faixa de cerca de 4 km de largura e cerca de 250 km de comprimento que separa a Coreia do Norte e a Coreia do Sul desde 1953.",
+                "tr": "1953'ten beri Kuzey ve Güney Kore'yi ayıran, yaklaşık 4 km genişliğinde ve 250 km uzunluğunda bir şerit.",
+                "nb": "En stripe på rundt 4 km i bredden og om lag 250 km i lengden som har skilt Nord- og Sør-Korea siden 1953.",
+                "ru": "Полоса шириной около 4 км и длиной около 250 км, которая разделяет Северную и Южную Корею с 1953 года.",
+                "uk": "Смуга завширшки близько 4 км і завдовжки близько 250 км, що розділяє Північну й Південну Корею з 1953 року.",
+                "hu": "Nagyjából 4 km széles és mintegy 250 km hosszú sáv, amely 1953 óta választja el Észak- és Dél-Koreát."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “Demilitarized Zone”: https://www.britannica.com/topic/demilitarized-zone-Korean-peninsula"
+            ]
+        },
+        {
+            "key": "joint-security-area",
+            "type": "place",
+            "korean": "공동경비구역",
+            "names": {
+                "en": "Joint Security Area",
+                "ro": "Zona de Securitate Comună",
+                "ko": "공동경비구역",
+                "de": "Gemeinsame Sicherheitszone",
+                "fr": "Zone de sécurité commune",
+                "es": "Área de Seguridad Conjunta",
+                "it": "Area di sicurezza congiunta",
+                "pt": "Área de Segurança Conjunta",
+                "tr": "Ortak Güvenlik Bölgesi",
+                "nb": "Den felles sikkerhetssonen",
+                "ru": "Совместная зона безопасности",
+                "uk": "Спільна зона безпеки",
+                "hu": "Közös Biztonsági Terület"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The part of Panmunjom where soldiers of the two sides stand only a few meters apart. In 2017 the soldier Oh Chong Song fled across it.",
+                "ro": "Partea din Panmunjom unde soldații celor două părți stau la doar câțiva metri unii de alții. În 2017, soldatul Oh Chong Song a fugit pe acolo.",
+                "ko": "양측 병사들이 불과 몇 미터를 사이에 두고 마주 서는 판문점의 구역이다. 2017년 병사 오청성이 이곳을 넘어 탈출했다.",
+                "de": "Der Teil von Panmunjom, in dem sich Soldaten beider Seiten nur wenige Meter gegenüberstehen. 2017 floh der Soldat Oh Chong Song hier hinüber.",
+                "fr": "La partie de Panmunjom où les soldats des deux camps se tiennent à quelques mètres les uns des autres. En 2017, le soldat Oh Chong Song s'y est enfui.",
+                "es": "La parte de Panmunjom donde los soldados de los dos bandos están a pocos metros unos de otros. En 2017, el soldado Oh Chong Song huyó por allí.",
+                "it": "La parte di Panmunjom dove i soldati delle due parti stanno a pochi metri gli uni dagli altri. Nel 2017 il soldato Oh Chong Song è fuggito da lì.",
+                "pt": "A parte de Panmunjom onde os soldados dos dois lados ficam a poucos metros uns dos outros. Em 2017, o soldado Oh Chong Song fugiu por ali.",
+                "tr": "Panmunjom'da iki tarafın askerlerinin birbirinden yalnızca birkaç metre uzakta durduğu bölüm. 2017'de asker Oh Chong Song buradan kaçtı.",
+                "nb": "Den delen av Panmunjom der soldater fra begge sider står bare noen meter fra hverandre. I 2017 flyktet soldaten Oh Chong Song over her.",
+                "ru": "Часть Пханмунджома, где солдаты двух сторон стоят всего в нескольких метрах друг от друга. В 2017 году через неё бежал солдат О Чхон Сон.",
+                "uk": "Частина Пханмунджома, де солдати двох сторін стоять лише за кілька метрів одне від одного. 2017 року через неї втік солдат О Чхон Сон.",
+                "hu": "Panmindzson azon része, ahol a két fél katonái csak néhány méterre állnak egymástól. 2017-ben itt szökött át Oh Chong Song katona."
+            },
+            "sources": [
+                "Wikipedia, “Joint Security Area”: https://en.wikipedia.org/wiki/Joint_Security_Area"
+            ]
+        },
+        {
+            "key": "mount-paektu",
+            "type": "place",
+            "korean": "백두산",
+            "names": {
+                "en": "Mount Paektu",
+                "ro": "Muntele Paektu",
+                "ko": "백두산",
+                "de": "Paektusan",
+                "fr": "mont Paektu",
+                "es": "monte Paektu",
+                "it": "monte Paektu",
+                "pt": "monte Paektu",
+                "tr": "Paektu Dağı",
+                "nb": "Paektu-fjellet",
+                "ru": "Пэктусан",
+                "uk": "Пектусан",
+                "hu": "Pektu-hegy"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The highest mountain on the Korean Peninsula, on the border with China. Official propaganda says Kim Jong Il was born there; most historians say he was born in the Soviet Union.",
+                "ro": "Cel mai înalt munte din Peninsula Coreeană, la granița cu China. Propaganda oficială spune că acolo s-a născut Kim Jong Il; majoritatea istoricilor spun că s-a născut în Uniunea Sovietică.",
+                "ko": "중국과의 국경에 있는 한반도 최고봉이다. 북한의 공식 선전은 김정일이 이곳에서 태어났다고 하지만, 대부분의 역사학자는 그가 소련에서 태어났다고 본다.",
+                "de": "Der höchste Berg der Koreanischen Halbinsel, an der Grenze zu China. Laut offizieller Propaganda wurde Kim Jong Il dort geboren; die meisten Historiker sagen, er kam in der Sowjetunion zur Welt.",
+                "fr": "La plus haute montagne de la péninsule coréenne, à la frontière avec la Chine. La propagande officielle affirme que Kim Jong Il y est né ; la plupart des historiens le font naître en Union soviétique.",
+                "es": "La montaña más alta de la península coreana, en la frontera con China. La propaganda oficial dice que allí nació Kim Jong Il; la mayoría de los historiadores afirma que nació en la Unión Soviética.",
+                "it": "La montagna più alta della penisola coreana, al confine con la Cina. La propaganda ufficiale dice che lì è nato Kim Jong Il; la maggior parte degli storici lo fa nascere in Unione Sovietica.",
+                "pt": "A montanha mais alta da península coreana, na fronteira com a China. A propaganda oficial diz que Kim Jong Il nasceu lá; a maioria dos historiadores afirma que ele nasceu na União Soviética.",
+                "tr": "Kore Yarımadası'nın Çin sınırındaki en yüksek dağı. Resmî propagandaya göre Kim Jong İl orada doğdu; tarihçilerin çoğu ise Sovyetler Birliği'nde doğduğunu söylüyor.",
+                "nb": "Det høyeste fjellet på Koreahalvøya, ved grensen til Kina. Den offisielle propagandaen sier at Kim Jong Il ble født der; de fleste historikere sier at han ble født i Sovjetunionen.",
+                "ru": "Самая высокая гора Корейского полуострова, на границе с Китаем. Официальная пропаганда утверждает, что там родился Ким Чен Ир; большинство историков считают, что он родился в СССР.",
+                "uk": "Найвища гора Корейського півострова, на кордоні з Китаєм. Офіційна пропаганда стверджує, що там народився Кім Чен Ір; більшість істориків вважає, що він народився в СРСР.",
+                "hu": "A Koreai-félsziget legmagasabb hegye, a kínai határon. A hivatalos propaganda szerint ott született Kim Dzsong Il; a legtöbb történész szerint a Szovjetunióban jött világra."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “Mount Paektu”: https://www.britannica.com/place/Mount-Paektu",
+                "Encyclopaedia Britannica, “Kim Jong-Il”: https://www.britannica.com/biography/Kim-Jong-Il"
+            ]
+        },
+        {
+            "key": "kaesong",
+            "type": "place",
+            "korean": "개성",
+            "names": {
+                "en": "Kaesong",
+                "ro": "Kaesong",
+                "ko": "개성",
+                "de": "Kaesong",
+                "fr": "Kaesong",
+                "es": "Kaesong",
+                "it": "Kaesong",
+                "pt": "Kaesong",
+                "tr": "Kaesong",
+                "nb": "Kaesong",
+                "ru": "Кэсон",
+                "uk": "Кесон",
+                "hu": "Keszong"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "A city near the border, once the capital of the Koryo kingdom. It belonged to the South before the Korean War and has been in the North since the armistice.",
+                "ro": "Un oraș aproape de graniță, cândva capitala regatului Koryo. Înainte de Războiul Coreean aparținea Sudului; de la armistițiu e în Nord.",
+                "ko": "국경 가까이에 있는 도시로, 한때 고려의 수도였다. 한국전쟁 전에는 남쪽에 속했고, 정전 이후로는 북한에 속해 있다.",
+                "de": "Eine Stadt nahe der Grenze, einst Hauptstadt des Königreichs Koryo. Vor dem Koreakrieg gehörte sie zum Süden, seit dem Waffenstillstand liegt sie im Norden.",
+                "fr": "Une ville proche de la frontière, ancienne capitale du royaume de Koryo. Elle appartenait au Sud avant la guerre de Corée et se trouve au Nord depuis l'armistice.",
+                "es": "Una ciudad cercana a la frontera, antigua capital del reino de Koryo. Pertenecía al Sur antes de la guerra de Corea y está en el Norte desde el armisticio.",
+                "it": "Una città vicina al confine, un tempo capitale del regno di Koryo. Apparteneva al Sud prima della guerra di Corea ed è al Nord dall'armistizio.",
+                "pt": "Uma cidade perto da fronteira, antiga capital do reino de Koryo. Pertencia ao Sul antes da Guerra da Coreia e está no Norte desde o armistício.",
+                "tr": "Sınıra yakın, bir zamanlar Koryo krallığının başkenti olan şehir. Kore Savaşı'ndan önce Güney'e aitti; ateşkesten beri Kuzey'de.",
+                "nb": "En by nær grensen, en gang hovedstad i kongeriket Koryo. Den hørte til Sør før Koreakrigen og har ligget i Nord siden våpenhvilen.",
+                "ru": "Город у границы, когда-то столица государства Корё. До Корейской войны он принадлежал Югу, а с перемирия находится на Севере.",
+                "uk": "Місто біля кордону, колись столиця держави Корьо. До Корейської війни воно належало Півдню, а від перемир'я перебуває на Півночі.",
+                "hu": "Határ közeli város, egykor a Korjo királyság fővárosa. A koreai háború előtt Délhez tartozott, a fegyverszünet óta Északon van."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “Kaesŏng”: https://www.britannica.com/place/Kaesong"
+            ]
+        },
+        {
+            "key": "songbun",
+            "type": "term",
+            "korean": "성분",
+            "names": {
+                "en": "songbun",
+                "ro": "songbun",
+                "ko": "성분",
+                "de": "Songbun",
+                "fr": "songbun",
+                "es": "songbun",
+                "it": "songbun",
+                "pt": "songbun",
+                "tr": "songbun",
+                "nb": "songbun",
+                "ru": "сонбун",
+                "uk": "сонбун",
+                "hu": "szongbun"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The system that ranks every citizen by the family's loyalty to the regime. It decides access to schools, jobs and the right to live in Pyongyang.",
+                "ro": "Sistemul care clasifică fiecare cetățean după loialitatea familiei față de regim. De el depind școala, locul de muncă și dreptul de a locui în Phenian.",
+                "ko": "모든 주민을 가족의 체제 충성도에 따라 분류하는 제도다. 학교, 직장, 평양 거주 자격이 이에 따라 정해진다.",
+                "de": "Das System, das jeden Bürger nach der Loyalität seiner Familie zum Regime einstuft. Es entscheidet über Schule, Arbeit und das Recht, in Pjöngjang zu wohnen.",
+                "fr": "Le système qui classe chaque citoyen selon la loyauté de sa famille envers le régime. Il décide de l'école, du travail et du droit d'habiter à Pyongyang.",
+                "es": "El sistema que clasifica a cada ciudadano según la lealtad de su familia al régimen. De él dependen la escuela, el trabajo y el derecho a vivir en Pionyang.",
+                "it": "Il sistema che classifica ogni cittadino in base alla lealtà della famiglia verso il regime. Ne dipendono la scuola, il lavoro e il diritto di abitare a Pyongyang.",
+                "pt": "O sistema que classifica cada cidadão pela lealdade da família ao regime. Dele dependem a escola, o trabalho e o direito de morar em Pyongyang.",
+                "tr": "Her vatandaşı ailesinin rejime sadakatine göre sınıflandıran sistem. Okul, iş ve Pyongyang'da yaşama hakkı buna bağlı.",
+                "nb": "Systemet som rangerer hver borger etter familiens lojalitet til regimet. Det avgjør skole, arbeid og retten til å bo i Pyongyang.",
+                "ru": "Система, которая делит всех граждан по лояльности их семьи режиму. От неё зависят учёба, работа и право жить в Пхеньяне.",
+                "uk": "Система, яка поділяє всіх громадян за лояльністю їхньої родини до режиму. Від неї залежать навчання, робота й право жити в Пхеньяні.",
+                "hu": "A rendszer, amely minden polgárt a családja rezsimhez való hűsége szerint sorol be. Ettől függ az iskola, a munka és a jog, hogy valaki Phenjanban lakjon."
+            },
+            "sources": [
+                "Wikipedia, “Songbun”: https://en.wikipedia.org/wiki/Songbun"
+            ]
+        },
+        {
+            "key": "kwanliso",
+            "type": "term",
+            "korean": "관리소",
+            "names": {
+                "en": "kwanliso",
+                "ro": "kwanliso",
+                "ko": "관리소",
+                "de": "Kwanliso",
+                "fr": "kwanliso",
+                "es": "kwanliso",
+                "it": "kwanliso",
+                "pt": "kwanliso",
+                "tr": "kwanliso",
+                "nb": "kwanliso",
+                "ru": "кванлисо",
+                "uk": "кванлісо",
+                "hu": "kvanliszo"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "Political prison camps, where people can be held without trial, sometimes together with their families.",
+                "ro": "Lagărele de deținuți politici, unde oamenii pot fi închiși fără proces, uneori împreună cu familiile lor.",
+                "ko": "정치범 수용소다. 재판 없이 수감될 수 있으며, 때로는 가족이 함께 갇힌다.",
+                "de": "Lager für politische Gefangene, in denen Menschen ohne Prozess festgehalten werden können, manchmal zusammen mit ihren Familien.",
+                "fr": "Les camps de prisonniers politiques, où l'on peut être détenu sans procès, parfois avec sa famille.",
+                "es": "Los campos de presos políticos, donde se puede encerrar a la gente sin juicio, a veces junto con su familia.",
+                "it": "I campi per prigionieri politici, dove si può essere detenuti senza processo, a volte insieme alla propria famiglia.",
+                "pt": "Os campos de presos políticos, onde as pessoas podem ficar presas sem julgamento, às vezes com a família.",
+                "tr": "İnsanların yargılanmadan, kimi zaman aileleriyle birlikte tutulabildiği siyasi tutuklu kampları.",
+                "nb": "Leirer for politiske fanger, der folk kan holdes uten rettssak, noen ganger sammen med familien.",
+                "ru": "Лагеря для политических заключённых, где людей могут держать без суда, иногда вместе с семьями.",
+                "uk": "Табори для політичних в'язнів, де людей можуть тримати без суду, іноді разом із родинами.",
+                "hu": "Politikai fogolytáborok, ahol embereket bírósági eljárás nélkül tarthatnak fogva, néha a családjukkal együtt."
+            },
+            "sources": [
+                "Wikipedia, “Kwalliso”: https://en.wikipedia.org/wiki/Kwalliso"
+            ]
+        },
+        {
+            "key": "jangmadang",
+            "type": "term",
+            "korean": "장마당",
+            "names": {
+                "en": "jangmadang",
+                "ro": "jangmadang",
+                "ko": "장마당",
+                "de": "Jangmadang",
+                "fr": "jangmadang",
+                "es": "jangmadang",
+                "it": "jangmadang",
+                "pt": "jangmadang",
+                "tr": "jangmadang",
+                "nb": "jangmadang",
+                "ru": "чанмадан",
+                "uk": "чанмадан",
+                "hu": "csangmadang"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "Markets that were at first illegal and grew during the famine of the 1990s. Many families now depend on them more than on the state.",
+                "ro": "Piețe la început ilegale, care s-au extins în timpul foametei din anii '90. Multe familii depind azi mai mult de ele decât de stat.",
+                "ko": "처음에는 불법이었으나 1990년대 대기근 때 커진 시장이다. 지금은 많은 가정이 국가보다 장마당에 더 의존한다.",
+                "de": "Märkte, zunächst illegal, die während der Hungersnot der 1990er-Jahre wuchsen. Viele Familien sind heute mehr auf sie angewiesen als auf den Staat.",
+                "fr": "Des marchés, illégaux au départ, qui se sont développés pendant la famine des années 1990. Beaucoup de familles en dépendent aujourd'hui plus que de l'État.",
+                "es": "Mercados, ilegales al principio, que crecieron durante la hambruna de los años noventa. Muchas familias dependen hoy más de ellos que del Estado.",
+                "it": "Mercati, all'inizio illegali, cresciuti durante la carestia degli anni Novanta. Oggi molte famiglie dipendono più da loro che dallo Stato.",
+                "pt": "Mercados, a princípio ilegais, que cresceram durante a fome dos anos 1990. Hoje muitas famílias dependem mais deles do que do Estado.",
+                "tr": "Başta yasa dışı olan ve 1990'lardaki kıtlık sırasında büyüyen pazarlar. Bugün birçok aile devletten çok bunlara bağımlı.",
+                "nb": "Markeder, først ulovlige, som vokste under hungersnøden på 1990-tallet. Mange familier er i dag mer avhengige av dem enn av staten.",
+                "ru": "Рынки, сначала нелегальные, разросшиеся во время голода 1990-х годов. Сегодня многие семьи зависят от них больше, чем от государства.",
+                "uk": "Ринки, спершу нелегальні, що розрослися під час голоду 1990-х років. Сьогодні багато родин залежать від них більше, ніж від держави.",
+                "hu": "Eleinte illegális piacok, amelyek az 1990-es évek éhínsége idején terjedtek el. Ma sok család inkább rájuk támaszkodik, mint az államra."
+            },
+            "sources": [
+                "Wikipedia, “Jangmadang”: https://en.wikipedia.org/wiki/Jangmadang"
+            ]
+        },
+        {
+            "key": "arduous-march",
+            "type": "term",
+            "korean": "고난의 행군",
+            "names": {
+                "en": "Arduous March",
+                "ro": "Marșul Greu",
+                "ko": "고난의 행군",
+                "de": "Beschwerlicher Marsch",
+                "fr": "Marche ardue",
+                "es": "Ardua Marcha",
+                "it": "Ardua marcia",
+                "pt": "Árdua Marcha",
+                "tr": "Zorlu Yürüyüş",
+                "nb": "Den tunge marsjen",
+                "ru": "Трудный поход",
+                "uk": "Важкий похід",
+                "hu": "Nehéz menetelés"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The regime's name for the famine of the 1990s, in which hundreds of thousands of people died, by estimates.",
+                "ro": "Numele dat de regim foametei din anii '90, în care, după estimări, au murit sute de mii de oameni.",
+                "ko": "1990년대 대기근을 가리키는 북한 정권의 표현이다. 추정치에 따르면 수십만 명이 목숨을 잃었다.",
+                "de": "Der Name des Regimes für die Hungersnot der 1990er-Jahre, in der Schätzungen zufolge Hunderttausende Menschen starben.",
+                "fr": "Le nom donné par le régime à la famine des années 1990, qui a fait des centaines de milliers de morts selon les estimations.",
+                "es": "El nombre que dio el régimen a la hambruna de los años noventa, en la que murieron cientos de miles de personas, según las estimaciones.",
+                "it": "Il nome dato dal regime alla carestia degli anni Novanta, in cui morirono, secondo le stime, centinaia di migliaia di persone.",
+                "pt": "O nome dado pelo regime à fome dos anos 1990, em que morreram centenas de milhares de pessoas, segundo estimativas.",
+                "tr": "Rejimin, tahminlere göre yüz binlerce insanın öldüğü 1990'lardaki kıtlığa verdiği ad.",
+                "nb": "Regimets navn på hungersnøden på 1990-tallet, der hundretusener av mennesker døde, ifølge anslag.",
+                "ru": "Так режим назвал голод 1990-х годов, во время которого, по оценкам, погибли сотни тысяч человек.",
+                "uk": "Так режим назвав голод 1990-х років, під час якого, за оцінками, загинули сотні тисяч людей.",
+                "hu": "Így nevezte a rezsim az 1990-es évek éhínségét, amelyben becslések szerint százezrek haltak meg."
+            },
+            "sources": [
+                "Wikipedia, “North Korean famine”: https://en.wikipedia.org/wiki/North_Korean_famine"
+            ]
+        },
+        {
+            "key": "day-of-the-sun",
+            "type": "term",
+            "korean": "태양절",
+            "names": {
+                "en": "Day of the Sun",
+                "ro": "Ziua Soarelui",
+                "ko": "태양절",
+                "de": "Tag der Sonne",
+                "fr": "Jour du Soleil",
+                "es": "Día del Sol",
+                "it": "Giorno del Sole",
+                "pt": "Dia do Sol",
+                "tr": "Güneş Günü",
+                "nb": "Solens dag",
+                "ru": "День Солнца",
+                "uk": "День Сонця",
+                "hu": "A Nap napja"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "April 15, the birthday of Kim Il Sung, for decades the country's most important holiday.",
+                "ro": "15 aprilie, ziua de naștere a lui Kim Il Sung, timp de decenii cea mai importantă sărbătoare a țării.",
+                "ko": "김일성의 생일인 4월 15일로, 수십 년 동안 북한에서 가장 중요한 명절이었다.",
+                "de": "Der 15. April, Kim Il Sungs Geburtstag, jahrzehntelang der wichtigste Feiertag des Landes.",
+                "fr": "Le 15 avril, anniversaire de Kim Il Sung, pendant des décennies la fête la plus importante du pays.",
+                "es": "El 15 de abril, cumpleaños de Kim Il Sung, durante décadas la fiesta más importante del país.",
+                "it": "Il 15 aprile, compleanno di Kim Il Sung, per decenni la festa più importante del Paese.",
+                "pt": "O 15 de abril, aniversário de Kim Il Sung, durante décadas o feriado mais importante do país.",
+                "tr": "Kim İl Sung'un doğum günü olan 15 Nisan; on yıllar boyunca ülkenin en önemli bayramı.",
+                "nb": "15. april, Kim Il Sungs fødselsdag, i flere tiår landets viktigste høytidsdag.",
+                "ru": "15 апреля, день рождения Ким Ир Сена, на протяжении десятилетий главный праздник страны.",
+                "uk": "15 квітня, день народження Кім Ір Сена, упродовж десятиліть головне свято країни.",
+                "hu": "Április 15., Kim Ir Szen születésnapja, évtizedeken át az ország legfontosabb ünnepe."
+            },
+            "sources": [
+                "Wikipedia, “Day of the Sun”: https://en.wikipedia.org/wiki/Day_of_the_Sun"
+            ]
+        },
+        {
+            "key": "mass-games",
+            "type": "term",
+            "korean": "집단체조",
+            "names": {
+                "en": "mass games",
+                "ro": "jocurile de masă",
+                "ko": "집단체조",
+                "de": "Massenspiele",
+                "fr": "jeux de masse",
+                "es": "juegos de masas",
+                "it": "giochi di massa",
+                "pt": "jogos de massa",
+                "tr": "kitle oyunları",
+                "nb": "massespill",
+                "ru": "массовые игры",
+                "uk": "масові ігри",
+                "hu": "tömegjátékok"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "Huge gymnastic and artistic shows with tens of thousands of performers, staged at the May Day Stadium in Pyongyang.",
+                "ro": "Spectacole uriașe de gimnastică și artă, cu zeci de mii de participanți, organizate pe Stadionul 1 Mai din Phenian.",
+                "ko": "수만 명이 참가하는 거대한 체조·예술 공연으로, 평양 5월1일경기장에서 열린다.",
+                "de": "Riesige Gymnastik- und Kunstdarbietungen mit Zehntausenden Mitwirkenden im Stadion Erster Mai in Pjöngjang.",
+                "fr": "D'immenses spectacles de gymnastique et d'art, avec des dizaines de milliers de participants, au stade du Premier-Mai à Pyongyang.",
+                "es": "Enormes espectáculos de gimnasia y arte, con decenas de miles de participantes, en el estadio Primero de Mayo de Pionyang.",
+                "it": "Enormi spettacoli di ginnastica e arte, con decine di migliaia di partecipanti, allo stadio Primo Maggio di Pyongyang.",
+                "pt": "Enormes espetáculos de ginástica e arte, com dezenas de milhares de participantes, no Estádio Primeiro de Maio, em Pyongyang.",
+                "tr": "Pyongyang'daki 1 Mayıs Stadyumu'nda on binlerce katılımcıyla sahnelenen dev jimnastik ve sanat gösterileri.",
+                "nb": "Enorme gymnastikk- og kunstforestillinger med titusenvis av deltakere på Første mai-stadion i Pyongyang.",
+                "ru": "Огромные гимнастические и художественные представления с десятками тысяч участников на стадионе «Первое мая» в Пхеньяне.",
+                "uk": "Величезні гімнастичні й мистецькі вистави з десятками тисяч учасників на стадіоні «Перше травня» в Пхеньяні.",
+                "hu": "Hatalmas torna- és művészeti előadások több tízezer szereplővel a phenjani Május 1. Stadionban."
+            },
+            "sources": [
+                "Wikipedia, “Mass games”: https://en.wikipedia.org/wiki/Mass_games"
+            ]
+        },
+        {
+            "key": "dprk",
+            "type": "term",
+            "korean": "조선민주주의인민공화국",
+            "names": {
+                "en": "Democratic People's Republic of Korea (DPRK)",
+                "ro": "Republica Populară Democrată Coreeană (RPDC)",
+                "ko": "조선민주주의인민공화국",
+                "de": "Demokratische Volksrepublik Korea (DVRK)",
+                "fr": "République populaire démocratique de Corée (RPDC)",
+                "es": "República Popular Democrática de Corea (RPDC)",
+                "it": "Repubblica Popolare Democratica di Corea (RPDC)",
+                "pt": "República Popular Democrática da Coreia (RPDC)",
+                "tr": "Kore Demokratik Halk Cumhuriyeti (KDHC)",
+                "nb": "Den demokratiske folkerepublikken Korea (DFRK)",
+                "ru": "Корейская Народно-Демократическая Республика (КНДР)",
+                "uk": "Корейська Народно-Демократична Республіка (КНДР)",
+                "hu": "Koreai Népi Demokratikus Köztársaság (KNDK)"
+            },
+            "avoid": {},
+            "descriptions": {
+                "en": "The official name of North Korea since 1948. In our articles we usually write simply North Korea.",
+                "ro": "Numele oficial al Coreei de Nord din 1948. În articolele noastre scriem de obicei simplu Coreea de Nord.",
+                "ko": "1948년부터 쓰인 북한의 공식 국호다. 우리 기사에서는 보통 간단히 북한이라고 쓴다.",
+                "de": "Der offizielle Name Nordkoreas seit 1948. In unseren Artikeln schreiben wir meist einfach Nordkorea.",
+                "fr": "Le nom officiel de la Corée du Nord depuis 1948. Dans nos articles, nous écrivons en général simplement Corée du Nord.",
+                "es": "El nombre oficial de Corea del Norte desde 1948. En nuestros artículos solemos escribir simplemente Corea del Norte.",
+                "it": "Il nome ufficiale della Corea del Nord dal 1948. Nei nostri articoli di solito scriviamo semplicemente Corea del Nord.",
+                "pt": "O nome oficial da Coreia do Norte desde 1948. Em nossos artigos, costumamos escrever simplesmente Coreia do Norte.",
+                "tr": "1948'den beri Kuzey Kore'nin resmî adı. Makalelerimizde genellikle sadece Kuzey Kore yazıyoruz.",
+                "nb": "Nord-Koreas offisielle navn siden 1948. I artiklene våre skriver vi som regel bare Nord-Korea.",
+                "ru": "Официальное название Северной Кореи с 1948 года. В наших статьях мы обычно пишем просто Северная Корея.",
+                "uk": "Офіційна назва Північної Кореї з 1948 року. У наших статтях ми зазвичай пишемо просто Північна Корея.",
+                "hu": "Észak-Korea hivatalos neve 1948 óta. Cikkeinkben általában egyszerűen Észak-Koreát írunk."
+            },
+            "sources": [
+                "Encyclopaedia Britannica, “North Korea”: https://www.britannica.com/place/North-Korea"
+            ]
+        }
+    ]
+}

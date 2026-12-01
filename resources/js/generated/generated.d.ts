@@ -6,6 +6,17 @@ slug: string,
 name: string,
 isPropaganda: boolean,
 };
+export type GlossaryTermData = {
+key: string,
+type: string,
+name: string,
+korean: string | null,
+press: string | null,
+birthName: string | null,
+avoid: string[],
+description: string,
+sources: string[],
+};
 export type PageData = {
 slug: string,
 title: string,

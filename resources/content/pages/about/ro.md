@@ -23,7 +23,7 @@ Văzute una lângă alta, aceste relatări ajută la compararea mesajelor, la ob
 
 ## Cine suntem
 
-NK Lens este un proiect independent și necomercial. **Nu este afiliat cu guvernul RPD Coreea** și nu susține regimul de la Phenian. Nu este afiliat nici cu vreun alt guvern, partid sau companie.
+NK Lens este un proiect independent și necomercial. **Nu este afiliat cu guvernul RPDC** și nu susține regimul de la Phenian. Nu este afiliat nici cu vreun alt guvern, partid sau companie.
 
 Nu vindem publicitate și nu vindem date despre cititorii noștri.
 

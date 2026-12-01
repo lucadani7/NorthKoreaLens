@@ -2,6 +2,8 @@
 
 namespace App\Editorial;
 
+use App\Glossary\Glossary;
+
 /**
  * Checks a team post (one entry of a database/data JSON file) against the editorial rules
  * in config/editorial.php, and that every language tells the same article: the same
@@ -23,10 +25,13 @@ class PostLinter
             ...$this->checkLanguages($post),
             ...$this->checkStructure($post),
             ...$this->checkPatterns($post),
+            ...$this->checkGlossary($post),
             ...$this->checkLanguageFields($post),
         ];
 
-        return array_values(array_filter($violations, fn (Violation $v) => ! in_array($v->rule, $allowed, true)));
+        // "glossary" exempts a post from every glossary term, "glossary:pyongyang" from one.
+        return array_values(array_filter($violations, fn (Violation $v) => ! in_array($v->rule, $allowed, true)
+            && ! (str_starts_with($v->rule, 'glossary:') && in_array('glossary', $allowed, true))));
     }
 
     /**
@@ -184,6 +189,102 @@ class PostLinter
                 foreach ($addresses as $field => $address) {
                     if (is_string($address) && preg_match($rule['pattern'], $address) === 1) {
                         $violations[] = new Violation('kp-link', $level, $message, null, $field, $address);
+                    }
+                }
+            }
+        }
+
+        return $violations;
+    }
+
+    /**
+     * Checks a glossary term: a known type, a name and a description in every language, sources,
+     * and the same pattern rules as posts (no Roman numerals, French spacing and so on).
+     *
+     * @param  array<string, mixed>  $term
+     * @return list<Violation>
+     */
+    public function lintTerm(array $term): array
+    {
+        $violations = [];
+
+        if (! in_array($term['type'] ?? null, Glossary::TYPES, true)) {
+            $violations[] = new Violation('glossary-term', Violation::ERROR, 'Unknown type: use one of '.implode(', ', Glossary::TYPES).'.', null, 'type');
+        }
+
+        if (array_filter((array) ($term['sources'] ?? []), 'is_string') === []) {
+            $violations[] = new Violation('glossary-term', Violation::ERROR, 'Every term needs at least one source.', null, 'sources');
+        }
+
+        // Each language as a small post: the name as the title, the description as the body.
+        $texts = [];
+
+        foreach ($this->locales() as $locale) {
+            foreach (['names', 'descriptions'] as $field) {
+                $value = is_array($term[$field] ?? null) ? ($term[$field][$locale] ?? null) : null;
+
+                if (! is_string($value) || trim($value) === '') {
+                    $violations[] = new Violation('glossary-term', Violation::ERROR, 'This language is missing.', $locale, $field);
+                }
+            }
+
+            $texts[$locale] = [
+                'title' => Glossary::text($term, 'names', $locale),
+                'body' => Glossary::text($term, 'descriptions', $locale),
+            ];
+        }
+
+        foreach ($this->checkPatterns($texts) as $violation) {
+            $violations[] = new Violation($violation->rule, $violation->level, $violation->message, $violation->locale,
+                $violation->field === 'title' ? 'names' : 'descriptions', $violation->match);
+        }
+
+        return $violations;
+    }
+
+    /**
+     * The forms the glossary avoids (Kim Il-sung, Ким Чжон Ын, Pyongyang in Romanian) are errors in posts.
+     *
+     * @param  array<string, mixed>  $post
+     * @return list<Violation>
+     */
+    private function checkGlossary(array $post): array
+    {
+        $violations = [];
+
+        foreach (Glossary::terms() as $term) {
+            foreach ($this->locales() as $locale) {
+                $texts = $post[$locale] ?? null;
+                $forms = Glossary::avoidedForms($term, $locale);
+
+                if (! is_array($texts) || $forms === []) {
+                    continue;
+                }
+
+                $pattern = '/(?<![\p{L}\p{N}])(?:'.implode('|', array_map(fn (string $form) => preg_quote($form, '/'), $forms)).')(?![\p{L}\p{N}])/u';
+                $name = Glossary::text($term, 'names', $locale);
+                $key = (string) ($term['key'] ?? '');
+                $allowedIn = array_values(array_filter((array) ($term['allow_in'] ?? []), fn ($phrase) => is_string($phrase) && $phrase !== ''));
+
+                foreach (['title', 'excerpt', 'body'] as $field) {
+                    if (! is_string($texts[$field] ?? null)) {
+                        continue;
+                    }
+
+                    $value = class_exists(\Normalizer::class) ? (\Normalizer::normalize($texts[$field]) ?: $texts[$field]) : $texts[$field];
+                    // Proper names that contain an avoided form ("The Pyongyang Times") are blanked out first.
+                    $searched = $value;
+
+                    foreach ($allowedIn as $phrase) {
+                        $searched = str_replace($phrase, str_repeat(' ', strlen($phrase)), $searched);
+                    }
+
+                    preg_match_all($pattern, $searched, $matches, PREG_OFFSET_CAPTURE);
+
+                    foreach ($matches[0] as [$match, $offset]) {
+                        $violations[] = new Violation("glossary:{$key}", Violation::ERROR,
+                            "Write \"{$name}\", not \"{$match}\" (glossary: {$key}).",
+                            $locale, $field, $this->context($value, $offset, strlen($match)));
                     }
                 }
             }

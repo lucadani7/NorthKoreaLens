@@ -13,10 +13,17 @@ type Props = {
     children?: ReactNode;
     /** Shown after the introduction, before the first heading (e.g. the team members). */
     afterIntro?: ReactNode;
+    /** The section to highlight in the sections column, e.g. "glossary". */
+    active?: string | null;
 };
 
 /** A page the team wrote in Markdown, rendered on the server. */
-export default function MarkdownArticle({ page, children, afterIntro }: Props) {
+export default function MarkdownArticle({
+    page,
+    children,
+    afterIntro,
+    active = null,
+}: Props) {
     const { t, locale } = useTranslation();
     const bodyRef = useRef<HTMLDivElement>(null);
     // With afterIntro, the page is split at its first heading so the block sits in between.
@@ -63,7 +70,7 @@ export default function MarkdownArticle({ page, children, afterIntro }: Props) {
                 )}
             </Head>
 
-            <SectionsLayout className="max-w-3xl">
+            <SectionsLayout active={active} className="max-w-3xl">
                 <article className="rounded-xl bg-white p-6 shadow-sm sm:p-10 dark:bg-slate-900">
                     {page.locale !== locale && (
                         <p
