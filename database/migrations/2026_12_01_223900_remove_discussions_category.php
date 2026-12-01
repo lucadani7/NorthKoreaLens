@@ -14,7 +14,7 @@ return new class extends Migration
         }
 
         if (DB::table('posts')->where('category_id', $category->id)->exists()) {
-            throw new \RuntimeException('Cannot remove the discussions category while posts are assigned to it. Reassign those posts first.');
+            throw new RuntimeException('Cannot remove the discussions category while posts are assigned to it. Reassign those posts first.');
         }
 
         DB::table('categories')->where('id', $category->id)->delete();
