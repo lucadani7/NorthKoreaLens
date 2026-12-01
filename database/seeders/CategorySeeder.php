@@ -11,13 +11,17 @@ class CategorySeeder extends Seeder
     private const SLUGS = [
         'news',
         'analysis',
+        'missiles-nuclear-program',
         'human-rights',
+        'education-research',
+        'inter-korean-literature-philosophy',
+        'inter-korean-gastronomy',
+        'technology-surveillance',
         'curiosities',
         'travel-vlogs',
         'documentaries',
         Category::KOREA_NOW,
         Category::PROPAGANDA,
-        'discussions',
     ];
 
     public function run(): void

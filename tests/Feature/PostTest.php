@@ -102,7 +102,49 @@ class PostTest extends TestCase
     {
         $this->seed([CategorySeeder::class, SourceSeeder::class]);
 
-        $this->assertSame(9, Category::count());
+        $this->assertSame(13, Category::count());
+        $this->assertTrue(Category::where('slug', 'technology-surveillance')->exists());
+        $this->assertTrue(Category::where('slug', 'education-research')->exists());
+        $this->assertTrue(Category::where('slug', 'inter-korean-literature-philosophy')->exists());
+        $this->assertTrue(Category::where('slug', 'inter-korean-gastronomy')->exists());
+        $this->assertTrue(Category::where('slug', 'missiles-nuclear-program')->exists());
+        $this->assertFalse(Category::where('slug', 'discussions')->exists());
+        $this->assertSame(
+            ['analysis', 'missiles-nuclear-program', 'human-rights'],
+            Category::whereIn('slug', ['analysis', 'missiles-nuclear-program', 'human-rights'])
+                ->orderBy('sort_order')
+                ->pluck('slug')
+                ->all(),
+        );
+        $this->assertSame(
+            [
+                'education-research',
+                'inter-korean-literature-philosophy',
+                'inter-korean-gastronomy',
+                'technology-surveillance',
+            ],
+            Category::whereIn('slug', [
+                'education-research',
+                'inter-korean-literature-philosophy',
+                'inter-korean-gastronomy',
+                'technology-surveillance',
+            ])
+                ->orderBy('sort_order')
+                ->pluck('slug')
+                ->all(),
+        );
+        $this->assertSame(
+            ['human-rights', 'education-research', 'technology-surveillance'],
+            Category::whereIn('slug', ['human-rights', 'education-research', 'technology-surveillance'])
+                ->orderBy('sort_order')
+                ->pluck('slug')
+                ->all(),
+        );
+        $this->assertSame(Category::PROPAGANDA, Category::orderByDesc('sort_order')->value('slug'));
+        $this->assertSame('Tehnologie și supraveghere', __('categories.technology-surveillance', [], 'ro'));
+        $this->assertSame('Educație și cercetare', __('categories.education-research', [], 'ro'));
+        $this->assertSame('Literatură și filosofie intercoreeană', __('categories.inter-korean-literature-philosophy', [], 'ro'));
+        $this->assertSame('Gastronomie intercoreeană', __('categories.inter-korean-gastronomy', [], 'ro'));
         $this->assertTrue(Source::where('slug', 'rodong-sinmun')->first()->type->isPropaganda());
         // 38 North is seeded inactive; ASIAPRESS, UHN Plus and National Geographic join the active sources.
         $this->assertSame(10, Source::fetchable()->count());

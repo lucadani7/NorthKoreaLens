@@ -18,6 +18,7 @@ export const MARKET_PRICES = 'market-prices';
 type Props = {
     categories: App.Data.CategoryData[];
     active: string | null;
+    compact?: boolean;
     /** Called after a section is picked, e.g. to close the menu it sits in. */
     onNavigate?: () => void;
     className?: string;
@@ -30,6 +31,7 @@ function NavLink({
     curiosity,
     reference,
     onNavigate,
+    compact,
     children,
 }: {
     href: ReturnType<typeof home>;
@@ -39,6 +41,7 @@ function NavLink({
     /** A reference page rather than a feed, e.g. the glossary or the calendar. */
     reference?: boolean;
     onNavigate?: () => void;
+    compact?: boolean;
     children: string;
 }) {
     return (
@@ -48,6 +51,7 @@ function NavLink({
             onClick={onNavigate}
             className={cn(
                 'flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] whitespace-nowrap',
+                compact && 'min-h-[30px] gap-2 px-2 text-sm',
                 active
                     ? 'bg-nk-blue/10 font-bold text-nk-blue-dark dark:bg-nk-blue/30 dark:text-white'
                     : 'font-medium text-slate-800 hover:bg-slate-200/70 dark:text-slate-200 dark:hover:bg-slate-800',
@@ -75,6 +79,7 @@ function NavLink({
 export default function CategoryNav({
     categories,
     active,
+    compact = false,
     onNavigate,
     className,
 }: Props) {
@@ -83,7 +88,11 @@ export default function CategoryNav({
     return (
         <nav
             aria-label={t('Sections')}
-            className={cn('flex flex-col gap-1', className)}
+            className={cn(
+                'flex flex-col gap-1',
+                compact && 'gap-0.5',
+                className,
+            )}
         >
             {categories.map((category) => (
                 <Fragment key={category.id}>
@@ -98,6 +107,7 @@ export default function CategoryNav({
                         propaganda={category.isPropaganda}
                         curiosity={isCuriosity(category.slug)}
                         onNavigate={onNavigate}
+                        compact={compact}
                     >
                         {category.name}
                     </NavLink>
@@ -108,6 +118,7 @@ export default function CategoryNav({
                                 active={active === GLOSSARY}
                                 reference
                                 onNavigate={onNavigate}
+                                compact={compact}
                             >
                                 {t('Glossary of terms')}
                             </NavLink>
@@ -116,6 +127,7 @@ export default function CategoryNav({
                                 active={active === CALENDAR}
                                 reference
                                 onNavigate={onNavigate}
+                                compact={compact}
                             >
                                 {t('Intercorean Calendar')}
                             </NavLink>
@@ -124,6 +136,7 @@ export default function CategoryNav({
                                 active={active === MARKET_PRICES}
                                 reference
                                 onNavigate={onNavigate}
+                                compact={compact}
                             >
                                 {t('Black market prices')}
                             </NavLink>

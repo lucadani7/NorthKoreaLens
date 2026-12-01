@@ -26,11 +26,11 @@ export default function SectionsLayout({
 
     return (
         <main className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row lg:items-start">
-            <aside className="hidden lg:sticky lg:top-6 lg:block lg:w-60 lg:shrink-0">
+            <aside className="hidden lg:sticky lg:top-[var(--sections-nav-top,13.75rem)] lg:block lg:max-h-[calc(100dvh-var(--sections-nav-top,13.75rem))] lg:w-72 lg:shrink-0 lg:overflow-y-auto xl:w-80 2xl:w-96">
                 <h2 className="mb-2 ml-3 text-xs font-semibold tracking-widest text-slate-600 uppercase dark:text-slate-400">
                     {t('Sections')}
                 </h2>
-                <CategoryNav categories={sections} active={active} />
+                <CategoryNav categories={sections} active={active} compact />
             </aside>
 
             <div

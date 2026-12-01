@@ -1,4 +1,4 @@
-# Calendarul Intercoreean
+# Calendarul intercoreean
 
 Aici găsești sărbătorile și evenimentele istorice ale Peninsulei Coreene: ale Coreei de Nord, ale Coreei de Sud și pe cele pe care cele două state le au în comun.
 
