@@ -7,6 +7,6 @@ Vous trouverez ici les fêtes et les événements historiques de la péninsule c
 - **Trois façons d'écrire une date.** Pour ce qui s'est passé jusqu'en 1896, quand la Corée a adopté le calendrier grégorien, nous indiquons aussi la date dans le calendrier luni-solaire. Entre 1912 et 2024, nous indiquons aussi l'année Juche, selon laquelle la Corée du Nord a compté les années jusqu'en 2024. Les autres dates sont seulement grégoriennes.
 - **Avec des sources.** Chaque jour a son explication et ses sources, et quand nous avons un article à son sujet, vous trouverez le lien.
 
-Pour les années passées, une fête apparaît à partir de l'année de l'événement qu'elle commémore, même si elle est devenue officielle plus tard. Les jours fériés indiqués sont ceux de la loi sud-coréenne.
+Pour les années passées, une fête apparaît à partir de l'année de l'événement qu'elle commémore, même si elle est devenue officielle plus tard. Les jours fériés indiqués sont ceux de la loi sud-coréenne. « Aujourd'hui » désigne le jour dans la péninsule coréenne, à l'heure de Séoul et de Pyongyang (UTC+9) : en Europe, le calendrier passe au lendemain dès l'après-midi ou le soir.
 
 Il manque un jour, ou vous avez trouvé une erreur ? Voyez [comment nous aider](/how-to-help).

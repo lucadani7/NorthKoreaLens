@@ -327,5 +327,8 @@
     "Timeline of events": "Tidslinje over hendelsene",
     "lunisolar calendar: day :day of month :month": "lunisolarkalenderen: dag :day i måned :month",
     "lunisolar calendar: day :day of leap month :month": "lunisolarkalenderen: dag :day i skuddmåned :month",
-    "Juche :year": "Juche :year"
+    "Juche :year": "Juche :year",
+    "Korean Peninsula time (UTC+9)": "tid på Koreahalvøya (UTC+9)",
+    "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Merk: På Koreahalvøya er det allerede :date. Kalenderen følger tiden i Seoul og Pyongyang (UTC+9), som kan være en annen enn tiden der du er.",
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Merk: På Koreahalvøya er det fortsatt :date. Kalenderen følger tiden i Seoul og Pyongyang (UTC+9), som kan være en annen enn tiden der du er."
 }

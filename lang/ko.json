@@ -327,5 +327,8 @@
     "Timeline of events": "사건 연표",
     "lunisolar calendar: day :day of month :month": "음력 :month월 :day일",
     "lunisolar calendar: day :day of leap month :month": "음력 윤:month월 :day일",
-    "Juche :year": "주체 :year년"
+    "Juche :year": "주체 :year년",
+    "Korean Peninsula time (UTC+9)": "한반도 시간(UTC+9)",
+    "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "참고: 한반도는 이미 :date입니다. 이 달력은 서울과 평양의 시간(UTC+9)을 따르며, 이는 사용자가 있는 곳의 시간과 다를 수 있습니다.",
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "참고: 한반도는 아직 :date입니다. 이 달력은 서울과 평양의 시간(UTC+9)을 따르며, 이는 사용자가 있는 곳의 시간과 다를 수 있습니다."
 }

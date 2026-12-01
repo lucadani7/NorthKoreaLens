@@ -7,6 +7,6 @@ Qui trovi le feste e gli eventi storici della penisola coreana: quelli della Cor
 - **Tre modi di scrivere una data.** Per ciò che accadde fino al 1896, quando la Corea adottò il calendario gregoriano, mostriamo anche la data del calendario lunisolare. Tra il 1912 e il 2024 mostriamo anche l'anno Juche, con cui la Corea del Nord contò gli anni fino al 2024. Le altre date sono solo gregoriane.
 - **Con le fonti.** Ogni giorno ha la sua spiegazione e le sue fonti, e dove abbiamo un articolo in merito trovi il link.
 
-Per gli anni passati, una festa compare dall'anno dell'evento che ricorda, anche se è diventata festa ufficiale più tardi. I giorni festivi indicati sono quelli della legge sudcoreana.
+Per gli anni passati, una festa compare dall'anno dell'evento che ricorda, anche se è diventata festa ufficiale più tardi. I giorni festivi indicati sono quelli della legge sudcoreana. "Oggi" è il giorno nella penisola coreana, secondo l'ora di Seul e Pyongyang (UTC+9): in Europa il calendario passa al giorno dopo già nel pomeriggio o in serata.
 
 Manca un giorno o hai trovato un errore? Vedi [come puoi aiutarci](/how-to-help).

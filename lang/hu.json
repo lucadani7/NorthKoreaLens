@@ -327,5 +327,8 @@
     "Timeline of events": "Az események időrendje",
     "lunisolar calendar: day :day of month :month": "luniszoláris naptár: a :month. hónap :day. napja",
     "lunisolar calendar: day :day of leap month :month": "luniszoláris naptár: a :month. szökőhónap :day. napja",
-    "Juche :year": "Dzsucse :year"
+    "Juche :year": "Dzsucse :year",
+    "Korean Peninsula time (UTC+9)": "a Koreai-félsziget ideje szerint (UTC+9)",
+    "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Figyelem: a Koreai-félszigeten már :date van. A naptár Szöul és Phenjan idejét követi (UTC+9), amely eltérhet a nálad érvényes időtől.",
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Figyelem: a Koreai-félszigeten még :date van. A naptár Szöul és Phenjan idejét követi (UTC+9), amely eltérhet a nálad érvényes időtől."
 }

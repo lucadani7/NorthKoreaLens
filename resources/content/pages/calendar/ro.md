@@ -7,6 +7,6 @@ Aici găsești sărbătorile și evenimentele istorice ale Peninsulei Coreene: a
 - **Trei feluri de a scrie data.** Pentru ce s-a întâmplat până în 1896, când Coreea a adoptat calendarul gregorian, arătăm și data din calendarul lunisolar. Între 1912 și 2024 arătăm și anul Juche, după care Coreea de Nord a numărat anii până în 2024. Celelalte date apar doar în calendarul gregorian.
 - **Cu surse.** Fiecare zi are explicația și sursele ei, iar unde avem un articol despre ea, găsești și legătura.
 
-Pentru anii trecuți, o sărbătoare apare din anul evenimentului pe care îl marchează, chiar dacă a devenit sărbătoare oficială mai târziu. Zilele libere arătate sunt cele din legea sud-coreeană.
+Pentru anii trecuți, o sărbătoare apare din anul evenimentului pe care îl marchează, chiar dacă a devenit sărbătoare oficială mai târziu. Zilele libere arătate sunt cele din legea sud-coreeană. „Azi” înseamnă ziua din Peninsula Coreeană, după ora de la Seul și Phenian (UTC+9): în Europa, calendarul trece la ziua următoare după-amiaza sau seara.
 
 Lipsește o zi sau ai găsit o greșeală? Vezi [cum ne poți ajuta](/how-to-help).

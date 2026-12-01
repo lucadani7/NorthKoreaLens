@@ -7,6 +7,6 @@ Itt találod a Koreai-félsziget ünnepeit és történelmi eseményeit: Észak-
 - **A dátum háromféle írása.** Az 1896-ig történtekhez, amikor Korea áttért a Gergely-naptárra, a luniszoláris naptár szerinti dátumot is megadjuk. 1912 és 2024 között a dzsucse-évet is megadjuk, amely szerint Észak-Korea 2024-ig számolta az éveket. A többi dátum csak a Gergely-naptár szerint szerepel.
 - **Forrásokkal.** Minden napnak megvan a magyarázata és a forrásai, és ha van róla cikkünk, a linket is megtalálod.
 
-A korábbi években egy ünnep attól az évtől látszik, amikor a megemlékezés tárgyául szolgáló esemény történt, akkor is, ha csak később lett hivatalos ünnep. A feltüntetett munkaszüneti napok a dél-koreai jog szerintiek.
+A korábbi években egy ünnep attól az évtől látszik, amikor a megemlékezés tárgyául szolgáló esemény történt, akkor is, ha csak később lett hivatalos ünnep. A feltüntetett munkaszüneti napok a dél-koreai jog szerintiek. A „ma” a Koreai-félsziget napját jelenti, Szöul és Phenjan ideje szerint (UTC+9): Európában a naptár már délután vagy este a következő napra vált.
 
 Hiányzik egy nap, vagy hibát találtál? Nézd meg, [hogyan segíthetsz](/how-to-help).

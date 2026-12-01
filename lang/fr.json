@@ -327,5 +327,8 @@
     "Timeline of events": "Chronologie des événements",
     "lunisolar calendar: day :day of month :month": "calendrier luni-solaire : :dayᵉ jour du :monthᵉ mois",
     "lunisolar calendar: day :day of leap month :month": "calendrier luni-solaire : :dayᵉ jour du :monthᵉ mois intercalaire",
-    "Juche :year": "Juche :year"
+    "Juche :year": "Juche :year",
+    "Korean Peninsula time (UTC+9)": "heure de la péninsule coréenne (UTC+9)",
+    "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Attention : dans la péninsule coréenne, nous sommes déjà le :date. Le calendrier suit l'heure de Séoul et de Pyongyang (UTC+9), qui pourrait être différente de l'heure chez vous.",
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Attention : dans la péninsule coréenne, nous sommes encore le :date. Le calendrier suit l'heure de Séoul et de Pyongyang (UTC+9), qui pourrait être différente de l'heure chez vous."
 }

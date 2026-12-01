@@ -327,5 +327,8 @@
     "Timeline of events": "Olayların kronolojisi",
     "lunisolar calendar: day :day of month :month": "ay-güneş takvimi: :month. ayın :day. günü",
     "lunisolar calendar: day :day of leap month :month": "ay-güneş takvimi: artık :month. ayın :day. günü",
-    "Juche :year": "Juche :year"
+    "Juche :year": "Juche :year",
+    "Korean Peninsula time (UTC+9)": "Kore Yarımadası saati (UTC+9)",
+    "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Dikkat: Kore Yarımadası'nda şu an tarih zaten :date. Takvim Seul ve Pyongyang saatini (UTC+9) izler; bu saat bulunduğun yerin saatinden farklı olabilir.",
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Dikkat: Kore Yarımadası'nda tarih hâlâ :date. Takvim Seul ve Pyongyang saatini (UTC+9) izler; bu saat bulunduğun yerin saatinden farklı olabilir."
 }

@@ -327,5 +327,8 @@
     "Timeline of events": "Cronologia evenimentelor",
     "lunisolar calendar: day :day of month :month": "calendarul lunisolar: ziua :day a lunii :month",
     "lunisolar calendar: day :day of leap month :month": "calendarul lunisolar: ziua :day a lunii intercalare :month",
-    "Juche :year": "Juche :year"
+    "Juche :year": "Juche :year",
+    "Korean Peninsula time (UTC+9)": "ora Peninsulei Coreene (UTC+9)",
+    "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Atenție: în Peninsula Coreeană e deja :date. Calendarul urmează ora de la Seul și Phenian (UTC+9), care ar putea fi diferită de ora de la tine.",
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Atenție: în Peninsula Coreeană e încă :date. Calendarul urmează ora de la Seul și Phenian (UTC+9), care ar putea fi diferită de ora de la tine."
 }

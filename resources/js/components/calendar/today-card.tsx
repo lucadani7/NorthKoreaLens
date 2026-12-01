@@ -1,9 +1,12 @@
 import { Link } from '@inertiajs/react';
 import { CalendarDays } from 'lucide-react';
+import { useSyncExternalStore } from 'react';
 import { SideBadge } from '@/components/calendar/calendar-item';
 import KeepHyphenated from '@/components/keep-hyphenated';
 import { useTranslation } from '@/hooks/use-translation';
-import { formatFullDate, inDays, yearsAgo } from '@/lib/calendar';
+import { formatDate, formatFullDate, inDays, yearsAgo } from '@/lib/calendar';
+import { cn } from '@/lib/utils';
+import { warningBox } from '@/lib/warning-colors';
 import { calendar } from '@/routes';
 
 type Props = {
@@ -11,6 +14,19 @@ type Props = {
     /** On the home page the card links to the whole calendar; on the calendar page it does not. */
     linkToCalendar?: boolean;
 };
+
+/** The date never changes while the card is open, so there is nothing to subscribe to. */
+function noChanges(): () => void {
+    return () => {};
+}
+
+/** Today in the visitor's own time zone, as YYYY-MM-DD. */
+function visitorDate(): string {
+    const now = new Date();
+    const pad = (value: number) => String(value).padStart(2, '0');
+
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
 
 function ItemLine({ item }: { item: App.Data.CalendarItemData }) {
     const { locale } = useTranslation();
@@ -40,6 +56,9 @@ function ItemLine({ item }: { item: App.Data.CalendarItemData }) {
 export default function TodayCard({ today, linkToCalendar = false }: Props) {
     const { t, locale } = useTranslation();
     const next = today.next;
+    // The visitor's own date: null on the server, so the page it sends and the one React
+    // hydrates are the same; the browser then fills it in.
+    const localDate = useSyncExternalStore(noChanges, visitorDate, () => null);
 
     return (
         <section
@@ -57,8 +76,38 @@ export default function TodayCard({ today, linkToCalendar = false }: Props) {
                 {t('Today in the Intercorean Calendar')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                {formatFullDate(today.today.date, locale, t)}
+                {formatFullDate(today.today.date, locale, t)} ·{' '}
+                {t('Korean Peninsula time (UTC+9)')}
             </p>
+            {localDate !== null && localDate !== today.today.date.date && (
+                <p
+                    role="note"
+                    className={cn(
+                        'mt-2 rounded-lg border-2 px-3 py-2 text-sm',
+                        warningBox,
+                    )}
+                >
+                    {localDate < today.today.date.date
+                        ? t(
+                              'Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.',
+                              {
+                                  date: formatDate(
+                                      today.today.date.date,
+                                      locale,
+                                  ),
+                              },
+                          )
+                        : t(
+                              'Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.',
+                              {
+                                  date: formatDate(
+                                      today.today.date.date,
+                                      locale,
+                                  ),
+                              },
+                          )}
+                </p>
+            )}
 
             {today.today.items.length > 0 ? (
                 <ul className="mt-3 flex flex-col gap-2">

@@ -327,5 +327,8 @@
     "Timeline of events": "Хронологія подій",
     "lunisolar calendar: day :day of month :month": "місячно-сонячний календар: :day-й день :month-го місяця",
     "lunisolar calendar: day :day of leap month :month": "місячно-сонячний календар: :day-й день високосного :month-го місяця",
-    "Juche :year": "Чучхе :year"
+    "Juche :year": "Чучхе :year",
+    "Korean Peninsula time (UTC+9)": "час на Корейському півострові (UTC+9)",
+    "Note: on the Korean Peninsula it is already :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Увага: на Корейському півострові вже :date. Календар іде за часом Сеула й Пхеньяна (UTC+9), який може відрізнятися від часу там, де ви перебуваєте.",
+    "Note: on the Korean Peninsula it is still :date. The calendar follows the time in Seoul and Pyongyang (UTC+9), which might differ from the time where you are.": "Увага: на Корейському півострові ще :date. Календар іде за часом Сеула й Пхеньяна (UTC+9), який може відрізнятися від часу там, де ви перебуваєте."
 }
