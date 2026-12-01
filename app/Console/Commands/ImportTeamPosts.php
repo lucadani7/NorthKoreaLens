@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Editorial\PostLinter;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Topic;
@@ -20,11 +21,13 @@ use JsonException;
  */
 class ImportTeamPosts extends Command
 {
-    protected $signature = 'posts:import {file : Path to the JSON file}';
+    protected $signature = 'posts:import
+        {file : Path to the JSON file}
+        {--skip-lint : Import even when the editorial checker finds errors}';
 
     protected $description = 'Import team posts (such as curiosities) in every language, as drafts';
 
-    public function handle(): int
+    public function handle(PostLinter $linter): int
     {
         $path = (string) $this->argument('file');
 
@@ -39,6 +42,21 @@ class ImportTeamPosts extends Command
             $data = json_decode((string) file_get_contents($path), true, flags: JSON_THROW_ON_ERROR);
         } catch (JsonException $e) {
             $this->error('The file is not valid JSON: '.$e->getMessage());
+
+            return self::FAILURE;
+        }
+
+        // The editorial rules (config/editorial.php) are checked first: one error and nothing is imported.
+        $failed = false;
+
+        foreach ($data['posts'] ?? [] as $entry) {
+            $violations = $linter->lint($entry);
+            LintTeamPosts::report($this, (string) ($entry['key'] ?? '?'), $violations);
+            $failed = $failed || PostLinter::hasErrors($violations);
+        }
+
+        if ($failed && ! $this->option('skip-lint')) {
+            $this->error('Nothing was imported: fix the errors above (php artisan posts:lint) or use --skip-lint.');
 
             return self::FAILURE;
         }

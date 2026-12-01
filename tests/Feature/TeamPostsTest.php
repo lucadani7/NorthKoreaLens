@@ -121,7 +121,7 @@ class TeamPostsTest extends TestCase
             'ro' => ['title' => 'Seulul, prima capitală', 'body' => 'Text în română.'],
         ]]]));
 
-        $this->artisan('posts:import', ['file' => $file])
+        $this->artisan('posts:import', ['file' => $file, '--skip-lint' => true])
             ->expectsOutputToContain('1 new drafts, 0 updated')
             ->assertSuccessful();
 
@@ -134,7 +134,7 @@ class TeamPostsTest extends TestCase
 
         // Importing again updates the text and keeps a published post published.
         $post->publish();
-        $this->artisan('posts:import', ['file' => $file])
+        $this->artisan('posts:import', ['file' => $file, '--skip-lint' => true])
             ->expectsOutputToContain('0 new drafts, 1 updated')
             ->assertSuccessful();
         $this->assertNotNull($post->fresh()?->published_at);
@@ -154,7 +154,7 @@ class TeamPostsTest extends TestCase
             'ro' => ['title' => 'Trezirea', 'body' => 'Text în română.'],
         ]]]));
 
-        $this->artisan('posts:import', ['file' => $file])->assertSuccessful();
+        $this->artisan('posts:import', ['file' => $file, '--skip-lint' => true])->assertSuccessful();
 
         $post = Post::where('guid', 'nklens:wake-up-call')->firstOrFail();
         $post->publish();
@@ -179,7 +179,7 @@ class TeamPostsTest extends TestCase
         ];
         file_put_contents($file, json_encode(['posts' => [$entry]]));
 
-        $this->artisan('posts:import', ['file' => $file])->assertSuccessful();
+        $this->artisan('posts:import', ['file' => $file, '--skip-lint' => true])->assertSuccessful();
 
         $post = Post::where('guid', 'nklens:juche-tower')->firstOrFail();
         $post->publish();
@@ -192,12 +192,12 @@ class TeamPostsTest extends TestCase
         // Without an "image" key the image stays; with "image": null it is removed.
         unset($entry['image']);
         file_put_contents($file, json_encode(['posts' => [$entry]]));
-        $this->artisan('posts:import', ['file' => $file])->assertSuccessful();
+        $this->artisan('posts:import', ['file' => $file, '--skip-lint' => true])->assertSuccessful();
         $this->assertSame('/images/curiosities/juche-tower.jpg', $post->fresh()?->image_url);
 
         $entry['image'] = null;
         file_put_contents($file, json_encode(['posts' => [$entry]]));
-        $this->artisan('posts:import', ['file' => $file])->assertSuccessful();
+        $this->artisan('posts:import', ['file' => $file, '--skip-lint' => true])->assertSuccessful();
         $this->assertNull($post->fresh()?->image_url);
         $this->assertNull($post->fresh()?->image_credit);
 

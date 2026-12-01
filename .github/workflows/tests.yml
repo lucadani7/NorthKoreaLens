@@ -95,5 +95,8 @@ jobs:
       - name: Static analysis (PHP)
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
+      - name: Editorial rules (team posts)
+        run: php artisan posts:lint
+
       - name: Tests
         run: php artisan test

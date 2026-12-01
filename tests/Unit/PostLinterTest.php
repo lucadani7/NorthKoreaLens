@@ -1,0 +1,184 @@
+<?php
+
+namespace Tests\Unit;
+
+use App\Editorial\PostLinter;
+use App\Editorial\Violation;
+use Tests\TestCase;
+
+class PostLinterTest extends TestCase
+{
+    /**
+     * A post that follows every rule, in every language.
+     *
+     * @return array<string, mixed>
+     */
+    private function samplePost(): array
+    {
+        $post = ['key' => 'sample', 'category' => 'curiosities'];
+
+        foreach (array_keys(config('locales.supported')) as $locale) {
+            $post[$locale] = [
+                'title' => 'Title',
+                'excerpt' => 'Excerpt.',
+                'body' => "## Section\n\nText about the peninsula.\n\n| A | B |\n|---|---|\n| 1 | 2 |",
+                'editorial_note' => "Sources:\n- One: https://example.org/one\n- Two: https://example.org/two",
+            ];
+        }
+
+        return $post;
+    }
+
+    /**
+     * @param  array<string, mixed>  $post
+     * @return list<string>
+     */
+    private function rules(array $post, string $level = Violation::ERROR): array
+    {
+        $violations = array_filter((new PostLinter)->lint($post), fn (Violation $v) => $v->level === $level);
+
+        return array_values(array_unique(array_map(fn (Violation $v) => $v->rule, $violations)));
+    }
+
+    public function test_a_post_that_follows_the_rules_passes(): void
+    {
+        $this->assertSame([], (new PostLinter)->lint($this->samplePost()));
+    }
+
+    public function test_every_language_must_be_there_and_complete(): void
+    {
+        $post = $this->samplePost();
+        unset($post['hu']);
+        $post['ko']['excerpt'] = ' ';
+
+        $violations = (new PostLinter)->lint($post);
+
+        $this->assertSame(['all-languages'], $this->rules($post));
+        $this->assertEqualsCanonicalizing(['hu', 'ko'], array_values(array_unique(array_map(fn (Violation $v) => $v->locale, $violations))));
+    }
+
+    public function test_every_language_has_the_same_sections_tables_and_sources(): void
+    {
+        $post = $this->samplePost();
+        $post['de']['body'] .= "\n\n## Extra\n\nMore text.";
+        $post['fr']['body'] .= "\n| 3 | 4 |";
+        $post['ro']['editorial_note'] .= "\n- Three: https://example.org/three";
+
+        $this->assertEqualsCanonicalizing(['same-sections', 'same-tables', 'same-sources'], $this->rules($post));
+    }
+
+    public function test_the_german_edition_avoids_the_forbidden_words(): void
+    {
+        $post = $this->samplePost();
+        $post['de']['body'] = str_replace('Text', 'Der Führer und der Anschluss', $post['de']['body']);
+
+        $this->assertSame(['de-forbidden'], $this->rules($post));
+    }
+
+    public function test_words_built_on_fuhrer_are_forbidden_but_ordinary_verbs_are_fine(): void
+    {
+        $post = $this->samplePost();
+        $post['de']['body'] = str_replace('Text', 'Er führte das Land, das Kino zeigte eine Vorführung', $post['de']['body']);
+
+        $this->assertSame([], (new PostLinter)->lint($post));
+
+        $post['de']['title'] = 'Der Anführer und sein Führerschein';
+        $this->assertSame(['de-forbidden'], $this->rules($post));
+    }
+
+    public function test_decomposed_umlauts_are_caught_too(): void
+    {
+        $post = $this->samplePost();
+        $post['de']['title'] = "Der Fu\u{0308}hrer";
+
+        $this->assertSame(['de-forbidden'], $this->rules($post));
+    }
+
+    public function test_numbers_are_written_in_arabic_numerals(): void
+    {
+        $post = $this->samplePost();
+        $post['ro']['body'] = str_replace('Text', 'În secolul al XIX-lea, gazul VX', $post['ro']['body']);
+
+        $violations = array_values(array_filter((new PostLinter)->lint($post), fn (Violation $v) => $v->rule === 'roman-numerals'));
+
+        $this->assertCount(1, $violations);
+        $this->assertStringContainsString('XIX-lea', (string) $violations[0]->match);
+    }
+
+    public function test_kim_names_have_no_hyphen(): void
+    {
+        $post = $this->samplePost();
+        $post['en']['body'] = str_replace('Text', 'Kim Il-sung and Kim Jong-un', $post['en']['body']);
+        $post['ru']['excerpt'] = 'Ким Чен-ын.';
+
+        $this->assertSame(['kim-hyphen'], $this->rules($post));
+    }
+
+    public function test_no_links_to_north_korean_sites_anywhere(): void
+    {
+        $post = $this->samplePost();
+        $post['it']['editorial_note'] = "Fonti:\n- Rodong: http://www.rodong.rep.kp/en/\n- Two: https://example.org/two";
+        $post['image'] = ['src' => 'https://kcna.kp/photo.jpg', 'credit' => 'KCNA'];
+
+        $fields = array_map(fn (Violation $v) => $v->field, (new PostLinter)->lint($post));
+
+        $this->assertSame(['kp-link'], $this->rules($post));
+        $this->assertEqualsCanonicalizing(['editorial_note', 'image'], $fields);
+    }
+
+    public function test_french_typography(): void
+    {
+        $post = $this->samplePost();
+        $post['fr']['body'] = str_replace('Text', 'Il a dit : « non » !', $post['fr']['body']);
+        $post['it']['title'] = 'L’Italia';
+
+        $this->assertEqualsCanonicalizing(['fr-spacing', 'straight-apostrophe'], $this->rules($post));
+
+        $post['fr']['body'] = str_replace(['Il a dit : « non » !'], ["Il a dit\u{00A0}: «\u{00A0}non\u{00A0}»\u{00A0}!"], $post['fr']['body']);
+        $post['it']['title'] = "L'Italia";
+
+        $this->assertSame([], $this->rules($post));
+    }
+
+    public function test_house_words_in_each_language(): void
+    {
+        $post = $this->samplePost();
+        $post['es']['title'] = 'Camarada general';
+        $post['ro']['title'] = 'Isus Hristos';
+        $post['en']['title'] = 'A soccer match';
+
+        $this->assertEqualsCanonicalizing(['camarada', 'ro-isus', 'en-football'], $this->rules($post));
+    }
+
+    public function test_bare_korea_is_only_a_notice(): void
+    {
+        $post = $this->samplePost();
+        $post['ro']['body'] = str_replace('Text', 'Coreea de Nord, Coreea de Sud și Peninsula Coreeană. Coreea în 1910', $post['ro']['body']);
+
+        $warnings = array_filter((new PostLinter)->lint($post), fn (Violation $v) => $v->rule === 'bare-korea');
+
+        $this->assertCount(1, $warnings);
+        $this->assertSame([], $this->rules($post));
+        $this->assertSame([], $this->rules($post, Violation::WARNING));
+    }
+
+    public function test_a_post_can_be_exempted_from_a_rule_on_purpose(): void
+    {
+        $post = $this->samplePost();
+        $post['en']['title'] = 'Why we write Kim Il Sung, not Kim Il-sung';
+        $post['lint_allow'] = ['kim-hyphen'];
+
+        $this->assertSame([], (new PostLinter)->lint($post));
+    }
+
+    public function test_an_epigraph_needs_a_supported_language(): void
+    {
+        $post = $this->samplePost();
+        $post['epigraph'] = 'Heróis do golo';
+
+        $this->assertSame(['epigraph-language'], $this->rules($post));
+
+        $post['epigraph_language'] = 'pt';
+        $this->assertSame([], $this->rules($post));
+    }
+}
