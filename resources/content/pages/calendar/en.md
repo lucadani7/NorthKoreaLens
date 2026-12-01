@@ -1,0 +1,12 @@
+# Intercorean Calendar
+
+Here are the holidays and historical events of the Korean Peninsula: North Korea's, South Korea's and those the two share.
+
+- **North, South and Intercorean.** Every day has a label. Intercorean means what belongs to the whole peninsula: the history before 1945, the holidays both states keep and the relations between them.
+- **Worked out for any year.** Holidays that follow the lunisolar calendar, such as Seollal and Chuseok, as well as Easter and the Muslim holidays, are computed for every year, and so are South Korea's substitute days off.
+- **Three ways of writing a date.** For what happened up to 1896, when Korea adopted the Gregorian calendar, we also show the date in the lunisolar calendar. Between 1912 and 2024 we also show the Juche year, by which North Korea counted the years until 2024. All other dates are Gregorian only.
+- **With sources.** Every day has its explanation and its sources, and where we have an article about it, you will find the link.
+
+For past years, a holiday appears from the year of the event it marks, even if it became an official holiday later. The days off shown are those of South Korean law.
+
+Is a day missing, or have you found a mistake? See [how you can help](/how-to-help).

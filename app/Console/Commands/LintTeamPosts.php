@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Calendar\IntercoreanCalendar;
 use App\Editorial\PostLinter;
 use App\Editorial\Violation;
 use App\Glossary\Glossary;
@@ -14,7 +15,7 @@ use Illuminate\Console\Command;
 class LintTeamPosts extends Command
 {
     protected $signature = 'posts:lint
-        {files?* : JSON files to check; every team post file when left out (the glossary is always checked)}
+        {files?* : JSON files to check; every team post file when left out (the glossary and the calendar are always checked)}
         {--strict : Fail on warnings too}
         {--notices : Also show notices, for rules to review by eye}';
 
@@ -23,8 +24,8 @@ class LintTeamPosts extends Command
     public function handle(PostLinter $linter): int
     {
         /** @var list<string> $files */
-        // The glossary has its own format and is checked below.
-        $files = $this->argument('files') ?: array_values(array_filter(glob(database_path('data/*/*.json')) ?: [], fn (string $file) => basename(dirname($file)) !== 'glossary'));
+        // The glossary and the calendar have their own formats and are checked below.
+        $files = $this->argument('files') ?: array_values(array_filter(glob(database_path('data/*/*.json')) ?: [], fn (string $file) => ! in_array(basename(dirname($file)), ['glossary', 'calendar'], true)));
         $errors = 0;
         $warnings = 0;
         $notices = 0;
@@ -57,10 +58,14 @@ class LintTeamPosts extends Command
             }
         }
 
-        // The glossary itself: every term complete, in every language.
-        foreach (Glossary::terms() as $term) {
-            $violations = $linter->lintTerm($term);
-            self::report($this, 'glossary '.(string) ($term['key'] ?? '?'), $violations, (bool) $this->option('notices'));
+        // The glossary and the Intercorean Calendar: every entry complete, in every language.
+        $checks = [
+            ...array_map(fn (array $term) => ['glossary '.(string) ($term['key'] ?? '?'), $linter->lintTerm($term)], Glossary::terms()),
+            ...array_map(fn (array $entry) => ['calendar '.(string) ($entry['key'] ?? '?'), $linter->lintCalendarEntry($entry)], IntercoreanCalendar::fromFile()->entries()),
+        ];
+
+        foreach ($checks as [$label, $violations]) {
+            self::report($this, $label, $violations, (bool) $this->option('notices'));
 
             foreach ($violations as $violation) {
                 match (true) {

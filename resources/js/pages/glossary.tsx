@@ -2,6 +2,7 @@ import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import KeepHyphenated from '@/components/keep-hyphenated';
 import MarkdownArticle from '@/components/markdown-article';
+import SourceLine from '@/components/source-line';
 import { useTranslation } from '@/hooks/use-translation';
 
 type Props = {
@@ -14,26 +15,6 @@ type Props = {
 /** Lowercase, without accents, so "phenian" finds "Phenian" and "kim jong" finds "Kim Jong Un". */
 function normalize(text: string): string {
     return text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
-}
-
-/** "Title: https://…" as the title, linked to the address. */
-function SourceLine({ source }: { source: string }) {
-    const match = source.match(/^(.*):\s+(https?:\/\/\S+)$/u);
-
-    if (!match) {
-        return <>{source}</>;
-    }
-
-    return (
-        <a
-            href={match[2]}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-nk-blue-dark dark:hover:text-white"
-        >
-            {match[1]}
-        </a>
-    );
 }
 
 export default function Glossary({ page, terms, types }: Props) {

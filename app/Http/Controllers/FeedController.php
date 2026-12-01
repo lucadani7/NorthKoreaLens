@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Calendar\CalendarPresenter;
+use App\Calendar\IntercoreanCalendar;
 use App\Data\CategoryData;
 use App\Data\PaginationData;
 use App\Data\PostData;
@@ -63,6 +65,10 @@ class FeedController extends Controller
             'activeTopic' => $topic?->slug,
             // Server time, so relative dates render the same on the server and in the browser.
             'now' => now()->toIso8601String(),
+            // "Today in the Intercorean Calendar", on the first page of the home page only.
+            'calendarToday' => $category->slug === Category::DEFAULT && $topic === null && $posts->currentPage() === 1
+                ? (new CalendarPresenter(IntercoreanCalendar::fromFile(), $locale))->today(now(IntercoreanCalendar::TIME_ZONE)->toDateString())
+                : null,
         ]);
     }
 }

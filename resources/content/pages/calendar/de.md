@@ -1,0 +1,12 @@
+# Innerkoreanischer Kalender
+
+Hier findest du die Feiertage und historischen Ereignisse der Koreanischen Halbinsel: die Nordkoreas, die Südkoreas und die, die beide Staaten teilen.
+
+- **Nord, Süd und Innerkoreanisch.** Jeder Tag hat ein Etikett. Innerkoreanisch bedeutet, was die ganze Halbinsel betrifft: die Geschichte vor 1945, die Feiertage, die beide Staaten begehen, und die Beziehungen zwischen ihnen.
+- **Für jedes Jahr berechnet.** Feiertage, die dem Lunisolarkalender folgen, wie Seollal und Chuseok, aber auch Ostern und die muslimischen Feiertage werden für jedes Jahr berechnet, ebenso die südkoreanischen Ersatzfeiertage.
+- **Drei Arten, ein Datum zu schreiben.** Für alles, was bis 1896 geschah, als Korea den gregorianischen Kalender einführte, zeigen wir auch das Datum im Lunisolarkalender. Zwischen 1912 und 2024 zeigen wir auch das Juche-Jahr, nach dem Nordkorea die Jahre bis 2024 zählte. Alle anderen Daten stehen nur im gregorianischen Kalender.
+- **Mit Quellen.** Jeder Tag hat seine Erklärung und seine Quellen, und wo wir einen Artikel darüber haben, findest du den Link.
+
+Für vergangene Jahre erscheint ein Feiertag ab dem Jahr des Ereignisses, an das er erinnert, auch wenn er erst später ein offizieller Feiertag wurde. Die angezeigten freien Tage sind die des südkoreanischen Rechts.
+
+Fehlt ein Tag, oder hast du einen Fehler gefunden? Sieh nach, [wie du helfen kannst](/how-to-help).

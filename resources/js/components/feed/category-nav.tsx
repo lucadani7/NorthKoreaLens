@@ -3,13 +3,15 @@ import { Fragment } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
 import { isCuriosity } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
-import { glossary, home } from '@/routes';
+import { calendar, glossary, home } from '@/routes';
 
 /** The section the home page shows (Category::DEFAULT). */
 export const DEFAULT_SECTION = 'news';
 
-/** The glossary is not a feed section, but it is listed among them, right after News. */
+/** The glossary and the calendar are not feed sections, but they are listed among them, right after News. */
 export const GLOSSARY = 'glossary';
+
+export const CALENDAR = 'calendar';
 
 type Props = {
     categories: App.Data.CategoryData[];
@@ -32,7 +34,7 @@ function NavLink({
     active: boolean;
     propaganda?: boolean;
     curiosity?: boolean;
-    /** A reference page rather than a feed, e.g. the glossary. */
+    /** A reference page rather than a feed, e.g. the glossary or the calendar. */
     reference?: boolean;
     onNavigate?: () => void;
     children: string;
@@ -98,14 +100,24 @@ export default function CategoryNav({
                         {category.name}
                     </NavLink>
                     {category.slug === DEFAULT_SECTION && (
-                        <NavLink
-                            href={glossary()}
-                            active={active === GLOSSARY}
-                            reference
-                            onNavigate={onNavigate}
-                        >
-                            {t('Glossary of terms')}
-                        </NavLink>
+                        <>
+                            <NavLink
+                                href={glossary()}
+                                active={active === GLOSSARY}
+                                reference
+                                onNavigate={onNavigate}
+                            >
+                                {t('Glossary of terms')}
+                            </NavLink>
+                            <NavLink
+                                href={calendar()}
+                                active={active === CALENDAR}
+                                reference
+                                onNavigate={onNavigate}
+                            >
+                                {t('Intercorean Calendar')}
+                            </NavLink>
+                        </>
                     )}
                 </Fragment>
             ))}

@@ -2,6 +2,7 @@
 
 namespace App\Editorial;
 
+use App\Calendar\IntercoreanCalendar;
 use App\Glossary\Glossary;
 
 /**
@@ -236,6 +237,69 @@ class PostLinter
         }
 
         foreach ($this->checkPatterns($texts) as $violation) {
+            $violations[] = new Violation($violation->rule, $violation->level, $violation->message, $violation->locale,
+                $violation->field === 'title' ? 'names' : 'descriptions', $violation->match);
+        }
+
+        return $violations;
+    }
+
+    /**
+     * Checks an entry of the Intercorean Calendar: a known kind, side and rule (or a date, for an
+     * event), a name and a description in every language, sources, and the same rules as posts:
+     * pattern rules, the glossary's avoided forms and the same numbers in every language.
+     *
+     * @param  array<string, mixed>  $entry
+     * @return list<Violation>
+     */
+    public function lintCalendarEntry(array $entry): array
+    {
+        $violations = [];
+        $error = fn (string $message, ?string $field) => new Violation('calendar-entry', Violation::ERROR, $message, null, $field);
+        $kind = $entry['kind'] ?? null;
+
+        if (! in_array($kind, IntercoreanCalendar::KINDS, true)) {
+            $violations[] = $error('Unknown kind: use one of '.implode(', ', IntercoreanCalendar::KINDS).'.', 'kind');
+        }
+
+        if (! in_array($entry['side'] ?? null, IntercoreanCalendar::SIDES, true)) {
+            $violations[] = $error('Unknown side: use one of '.implode(', ', IntercoreanCalendar::SIDES).'.', 'side');
+        }
+
+        if ($kind === 'event') {
+            $date = (string) ($entry['date'] ?? '');
+            $parts = explode('-', $date);
+
+            if (preg_match('/\A\d{4}-\d{2}-\d{2}\z/', $date) !== 1 || ! checkdate((int) $parts[1], (int) $parts[2], (int) $parts[0])) {
+                $violations[] = $error('An event needs a date as YYYY-MM-DD.', 'date');
+            }
+        } elseif (! in_array(is_array($entry['rule'] ?? null) ? ($entry['rule']['type'] ?? null) : null, IntercoreanCalendar::RULES, true)) {
+            $violations[] = $error('A holiday needs a rule: '.implode(', ', IntercoreanCalendar::RULES).'.', 'rule');
+        }
+
+        if (array_filter((array) ($entry['sources'] ?? []), 'is_string') === []) {
+            $violations[] = $error('Every entry needs at least one source.', 'sources');
+        }
+
+        // Each language as a small post: the name as the title, the description as the body.
+        $texts = [];
+
+        foreach ($this->locales() as $locale) {
+            foreach (['names', 'descriptions'] as $field) {
+                $value = is_array($entry[$field] ?? null) ? ($entry[$field][$locale] ?? null) : null;
+
+                if (! is_string($value) || trim($value) === '') {
+                    $violations[] = new Violation('calendar-entry', Violation::ERROR, 'This language is missing.', $locale, $field);
+                }
+            }
+
+            $texts[$locale] = [
+                'title' => (string) ($entry['names'][$locale] ?? ''),
+                'body' => (string) ($entry['descriptions'][$locale] ?? ''),
+            ];
+        }
+
+        foreach ([...$this->checkPatterns($texts), ...$this->checkGlossary($texts), ...$this->checkNumbers($texts)] as $violation) {
             $violations[] = new Violation($violation->rule, $violation->level, $violation->message, $violation->locale,
                 $violation->field === 'title' ? 'names' : 'descriptions', $violation->match);
         }

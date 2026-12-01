@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GlossaryController;
 use App\Http\Controllers\LocaleController;
@@ -22,6 +23,7 @@ Route::get('how-to-help', PageController::class)->defaults('page', 'how-to-help'
 Route::get('updates', PageController::class)->defaults('page', 'updates')->name('updates');
 Route::get('sources', SourcesController::class)->name('sources');
 Route::get('glossary', GlossaryController::class)->name('glossary');
+Route::get('calendar', CalendarController::class)->name('calendar');
 Route::get('team', TeamController::class)->name('team');
 
 Route::middleware(['auth', 'verified'])->group(function () {

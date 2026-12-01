@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import TodayCard from '@/components/calendar/today-card';
 import PostCard from '@/components/feed/post-card';
 import TopicFilter from '@/components/feed/topic-filter';
 import SectionsLayout from '@/components/sections-layout';
@@ -16,6 +17,8 @@ type Props = {
     activeTopic: string | null;
     /** Server time as ISO 8601. */
     now: string;
+    /** "Today in the Intercorean Calendar", on the first page of the home page only. */
+    calendarToday: App.Data.CalendarTodayData | null;
 };
 
 type SectionNote = {
@@ -60,6 +63,7 @@ export default function Feed({
     topics,
     activeTopic,
     now: serverNow,
+    calendarToday,
 }: Props) {
     // The server's clock keeps relative times identical in the SSR HTML and after hydration.
     const now = new Date(serverNow);
@@ -100,6 +104,10 @@ export default function Feed({
                                 <p key={paragraph}>{t(paragraph)}</p>
                             ))}
                         </div>
+                    )}
+
+                    {calendarToday && (
+                        <TodayCard today={calendarToday} linkToCalendar />
                     )}
 
                     {activeCategory && topics.length > 0 && (

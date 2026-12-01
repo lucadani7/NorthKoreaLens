@@ -1,5 +1,40 @@
 declare namespace App {
 namespace Data {
+export type CalendarDateData = {
+date: string,
+lunarMonth: number | null,
+lunarDay: number | null,
+lunarLeap: boolean,
+juche: number | null,
+};
+export type CalendarDayData = {
+date: App.Data.CalendarDateData,
+items: App.Data.CalendarItemData[],
+inDays: number | null,
+};
+export type CalendarItemData = {
+key: string,
+kind: string,
+side: string,
+community: string | null,
+name: string,
+description: string,
+date: App.Data.CalendarDateData,
+original: App.Data.CalendarDateData | null,
+years: number | null,
+daysOff: string[],
+substitutes: string[],
+sources: string[],
+posts: App.Data.CalendarPostData[],
+};
+export type CalendarPostData = {
+id: number,
+title: string,
+};
+export type CalendarTodayData = {
+today: App.Data.CalendarDayData,
+next: App.Data.CalendarDayData | null,
+};
 export type CategoryData = {
 id: number,
 slug: string,
