@@ -14,6 +14,7 @@ class TopicSeeder extends Seeder
         'language',
         'places',
         'daily-life',
+        'sport',
         'romania',
         'gdr',
         'cuba',

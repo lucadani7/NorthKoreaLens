@@ -339,7 +339,7 @@
         {
             "key": "world-cup-1966",
             "category": "curiosities",
-            "topics": ["history"],
+            "topics": ["history", "sport"],
             "en": {
                 "title": "In 1966 North Korea knocked Italy out of the World Cup",
                 "excerpt": "Then it led Portugal 3–0 in the quarter-final – and lost 5–3.",
@@ -588,7 +588,7 @@
         {
             "key": "masikryong-ski-lifts",
             "category": "curiosities",
-            "topics": ["places", "leaders"],
+            "topics": ["places", "leaders", "sport"],
             "en": {
                 "title": "Switzerland refused to sell ski lifts for Kim Jong Un's ski resort",
                 "excerpt": "Bern called the Masikryong resort “a prestigious propaganda project for the regime”.",
@@ -754,7 +754,7 @@
         {
             "key": "unified-hockey-2018",
             "category": "curiosities",
-            "topics": ["history", "language"],
+            "topics": ["history", "language", "sport"],
             "en": {
                 "title": "In 2018 the two Koreas played as one team – and needed a dictionary",
                 "excerpt": "Where the South says “pass”, the North says “yeollak”. The coach had a three-page glossary made.",
