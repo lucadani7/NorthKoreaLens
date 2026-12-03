@@ -2,7 +2,7 @@
     "posts": [
         {
             "key": "kim-il-sung-hyphen",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["language", "leaders"],
             "en": {
                 "title": "Kim Il Sung or Kim Il-sung? The two Koreas write names differently",
@@ -86,7 +86,7 @@
         },
         {
             "key": "kim-family-name",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["language", "leaders"],
             "en": {
                 "title": "Kim Yo Jong's first name is not Kim",
@@ -169,7 +169,7 @@
         },
         {
             "key": "korean-names-gender",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["language", "daily-life"],
             "en": {
                 "title": "Can you tell whether a Korean is a man or a woman from the name alone?",

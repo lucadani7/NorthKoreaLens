@@ -70,7 +70,7 @@ class PostPageTest extends TestCase
     {
         $post = Post::factory()
             ->ownContent()
-            ->for($this->category('curiosities'))
+            ->for($this->category('society-culture'))
             ->create(['body' => "First paragraph.\n\nSecond paragraph."]);
 
         $this->get(route('posts.show', $post))

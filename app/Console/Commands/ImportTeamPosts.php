@@ -11,10 +11,10 @@ use Illuminate\Support\Facades\DB;
 use JsonException;
 
 /**
- * Loads team posts (e.g. a batch of curiosities) from a JSON file, in every language at once.
+ * Loads team posts (e.g. a batch of society and culture posts) from a JSON file, in every language at once.
  * New posts are drafts; running it again updates their text but never publishes or unpublishes.
  *
- * {"posts": [{"key": "seoul-first-capital", "category": "curiosities", "topics": ["history"], "original_url": null,
+ * {"posts": [{"key": "seoul-first-capital", "category": "society-culture", "topics": ["history"], "original_url": null,
  *   "image": {"src": "/images/curiosities/seoul.jpg", "credit": "Photo: …, CC BY-SA 4.0, via Wikimedia Commons"},
  *   "en": {"title": "…", "excerpt": "…", "body": "…", "editorial_note": "Sources: …"},
  *   "ro": {"title": "…", …}, …}]}
@@ -25,7 +25,7 @@ class ImportTeamPosts extends Command
         {file : Path to the JSON file}
         {--skip-lint : Import even when the editorial checker finds errors}';
 
-    protected $description = 'Import team posts (such as curiosities) in every language, as drafts';
+    protected $description = 'Import team posts (such as society and culture posts) in every language, as drafts';
 
     public function handle(PostLinter $linter): int
     {
@@ -68,7 +68,10 @@ class ImportTeamPosts extends Command
         foreach ($data['posts'] ?? [] as $entry) {
             $key = $entry['key'] ?? null;
             $english = $entry['en'] ?? null;
-            $category = Category::where('slug', $entry['category'] ?? '')->first();
+            $categorySlug = is_string($entry['category'] ?? null)
+                ? Category::canonicalSectionSlug($entry['category'])
+                : '';
+            $category = Category::where('slug', $categorySlug)->first();
 
             if (! is_string($key) || ! is_array($english) || blank($english['title'] ?? null) || $category === null) {
                 $this->warn('Skipped an entry without a key, a known category or an English title.');

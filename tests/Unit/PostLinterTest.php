@@ -16,7 +16,7 @@ class PostLinterTest extends TestCase
      */
     private function samplePost(): array
     {
-        $post = ['key' => 'sample', 'category' => 'curiosities'];
+        $post = ['key' => 'sample', 'category' => 'society-culture'];
 
         foreach (array_keys(config('locales.supported')) as $locale) {
             $post[$locale] = [

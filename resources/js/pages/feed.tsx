@@ -17,7 +17,7 @@ type Props = {
     activeTopic: string | null;
     /** Server time as ISO 8601. */
     now: string;
-    /** "Today in the Intercorean Calendar", on the first page of the home page only. */
+    /** "Today in the Inter-Korean Calendar", on the first page of the home page only. */
     calendarToday: App.Data.CalendarTodayData | null;
 };
 

@@ -25,7 +25,7 @@ class TeamPostsTest extends TestCase
     private function curiosity(string $title = 'Seoul was the first capital'): Post
     {
         return Post::factory()->ownContent()
-            ->for(Category::where('slug', 'curiosities')->firstOrFail())
+            ->for(Category::where('slug', 'society-culture')->firstOrFail())
             ->create(['title' => $title, 'body' => 'English text.', 'language' => 'en']);
     }
 
@@ -66,7 +66,7 @@ class TeamPostsTest extends TestCase
         $post->translations()->create(['locale' => 'ko', 'title' => '서울은 첫 수도였다']);
 
         $this->withCookie('locale', 'ko')
-            ->get(route('home', ['category' => 'curiosities']))
+            ->get(route('home', ['category' => 'society-culture']))
             ->assertInertia(fn (Assert $page) => $page->where('posts.0.title', '서울은 첫 수도였다'));
     }
 
@@ -77,7 +77,7 @@ class TeamPostsTest extends TestCase
         $places = $this->curiosity('The Ryugyong Hotel');
         $places->topics()->attach($this->topic('places'));
 
-        $this->get(route('home', ['category' => 'curiosities', 'topic' => 'history']))
+        $this->get(route('home', ['category' => 'society-culture', 'topic' => 'history']))
             ->assertInertia(fn (Assert $page) => $page
                 ->has('posts', 1)
                 ->where('posts.0.id', $history->id)
@@ -91,7 +91,7 @@ class TeamPostsTest extends TestCase
 
     public function test_an_unknown_topic_returns_404(): void
     {
-        $this->get(route('home', ['category' => 'curiosities', 'topic' => 'nope']))->assertNotFound();
+        $this->get(route('home', ['category' => 'society-culture', 'topic' => 'nope']))->assertNotFound();
     }
 
     public function test_the_post_page_suggests_more_on_the_same_topic(): void
@@ -109,12 +109,12 @@ class TeamPostsTest extends TestCase
             );
     }
 
-    public function test_curiosities_can_be_imported_in_every_language_as_drafts(): void
+    public function test_society_and_culture_posts_can_be_imported_in_every_language_as_drafts(): void
     {
         $file = tempnam(sys_get_temp_dir(), 'posts');
         file_put_contents($file, json_encode(['posts' => [[
             'key' => 'seoul-first-capital',
-            'category' => 'curiosities',
+            'category' => 'society-culture',
             'topics' => ['history'],
             'original_url' => 'https://www.youtube.com/watch?v=E0bSV3Ck-QQ',
             'en' => ['title' => 'Seoul was the first capital', 'body' => 'English text.', 'editorial_note' => 'Sources: …'],
@@ -148,7 +148,7 @@ class TeamPostsTest extends TestCase
         $file = tempnam(sys_get_temp_dir(), 'posts');
         file_put_contents($file, json_encode(['posts' => [[
             'key' => 'wake-up-call',
-            'category' => 'curiosities',
+            'category' => 'society-culture',
             'epigraph' => "Frère Kim, frère Kim,\nDormez-vous ?",
             'en' => ['title' => 'Wake-up call', 'body' => 'English text.'],
             'ro' => ['title' => 'Trezirea', 'body' => 'Text în română.'],
@@ -173,7 +173,7 @@ class TeamPostsTest extends TestCase
         $file = tempnam(sys_get_temp_dir(), 'posts');
         $entry = [
             'key' => 'juche-tower',
-            'category' => 'curiosities',
+            'category' => 'society-culture',
             'image' => ['src' => '/images/curiosities/juche-tower.jpg', 'credit' => 'Photo: A. Person, CC BY-SA 4.0, via Wikimedia Commons'],
             'en' => ['title' => 'The Juche Tower', 'body' => 'English text.'],
         ];

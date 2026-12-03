@@ -38,6 +38,7 @@ class RodongParser
                 continue;
             }
 
+            // The listing gives only a date; midnight in Pyongyang is a placeholder, not an exact publication time.
             $items[$guid] = new FeedItem(
                 guid: $guid,
                 title: $title,

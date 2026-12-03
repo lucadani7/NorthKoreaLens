@@ -85,7 +85,7 @@ class CalendarTest extends TestCase
     public function test_entries_link_to_our_published_articles(): void
     {
         $post = Post::factory()->ownContent()
-            ->for(Category::where('slug', 'curiosities')->firstOrFail())
+            ->for(Category::where('slug', 'society-culture')->firstOrFail())
             ->create([
                 'guid' => 'nklens:uss-pueblo',
                 'title' => 'A US Navy ship is still in service',
@@ -110,7 +110,7 @@ class CalendarTest extends TestCase
                 ->where('calendarToday.next.date.date', '2026-12-07')
             );
 
-        $this->get(route('home', ['category' => 'curiosities']))
+        $this->get(route('home', ['category' => 'society-culture']))
             ->assertInertia(fn (Assert $page) => $page->where('calendarToday', null));
     }
 }

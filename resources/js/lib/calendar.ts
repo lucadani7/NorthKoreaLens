@@ -18,6 +18,16 @@ export function formatDate(date: string, locale: string): string {
     }).format(utc(date));
 }
 
+/** The current time on the Korean Peninsula, independent of the visitor's time zone. */
+export function formatKoreanTime(date: Date, locale: string): string {
+    return new Intl.DateTimeFormat(locale, {
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+        timeZone: 'Asia/Seoul',
+    }).format(date);
+}
+
 /** "9 octombrie", without the year. */
 export function formatDayMonth(date: string, locale: string): string {
     return new Intl.DateTimeFormat(locale, {

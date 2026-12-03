@@ -7,6 +7,7 @@ use App\Models\Post;
 use App\Models\Topic;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -18,6 +19,22 @@ use Filament\Schemas\Schema;
 
 class PostForm
 {
+    /**
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    public static function normalizeImageUpload(array $data): array
+    {
+        $uploadedImage = $data['image_upload'] ?? null;
+        unset($data['image_upload']);
+
+        if (is_string($uploadedImage) && $uploadedImage !== '') {
+            $data['image_url'] = '/storage/'.ltrim($uploadedImage, '/');
+        }
+
+        return $data;
+    }
+
     public static function configure(Schema $schema): Schema
     {
         return $schema->components([
@@ -161,10 +178,17 @@ class PostForm
                         ->label('Original article')
                         ->url()
                         ->maxLength(2048),
-                    // Not ->url(): team posts use our own copies, e.g. /images/curiosities/juche-tower.jpg.
+                    FileUpload::make('image_upload')
+                        ->label('Upload image')
+                        ->image()
+                        ->disk('public')
+                        ->directory('post-images')
+                        ->visibility('public')
+                        ->maxSize(5120)
+                        ->helperText('An uploaded image replaces the image URL or public path below when saved.'),
                     TextInput::make('image_url')
-                        ->label('Image')
-                        ->helperText('A full URL, or a path under public/ such as /images/curiosities/….jpg.')
+                        ->label('Image URL or public path')
+                        ->helperText('Use a full URL or a path under public/, such as /images/curiosities/….jpg.')
                         ->maxLength(2048),
                     TextInput::make('image_credit')
                         ->label('Image credit')

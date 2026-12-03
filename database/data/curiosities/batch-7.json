@@ -2,7 +2,7 @@
     "posts": [
         {
             "key": "hermit-kingdom",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "language"],
             "en": {
                 "title": "Korea was called a “hermit” long before North Korea existed",
@@ -85,7 +85,7 @@
         },
         {
             "key": "taedonggang-brewery",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["daily-life", "leaders"],
             "en": {
                 "title": "North Korea's best-known beer comes from an English brewery shipped to Pyongyang",
@@ -168,7 +168,7 @@
         },
         {
             "key": "juche-tower",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["places", "leaders"],
             "image": {
                 "src": "/images/curiosities/juche-tower.jpg",
@@ -255,7 +255,7 @@
         },
         {
             "key": "arch-of-triumph",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["places", "history"],
             "en": {
                 "title": "Pyongyang built its Arch of Triumph about 10 meters taller than the one in Paris",
@@ -338,7 +338,7 @@
         },
         {
             "key": "world-cup-1966",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "sport"],
             "en": {
                 "title": "In 1966 North Korea knocked Italy out of the World Cup",
@@ -421,7 +421,7 @@
         },
         {
             "key": "unicorn-lair",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history"],
             "en": {
                 "title": "In 2012 North Korean state media announced the “reconfirmed” lair of a unicorn",
@@ -504,7 +504,7 @@
         },
         {
             "key": "kim-jong-il-train",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders"],
             "en": {
                 "title": "Kim Jong Il went to Moscow by train: about 24 days there and back",
@@ -587,7 +587,7 @@
         },
         {
             "key": "masikryong-ski-lifts",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["places", "leaders", "sport"],
             "en": {
                 "title": "Switzerland refused to sell ski lifts for Kim Jong Un's ski resort",
@@ -670,7 +670,7 @@
         },
         {
             "key": "choco-pie-kaesong",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["daily-life"],
             "en": {
                 "title": "In Kaesong, the Choco Pie became a currency",
@@ -753,7 +753,7 @@
         },
         {
             "key": "unified-hockey-2018",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "language", "sport"],
             "en": {
                 "title": "In 2018 the two Koreas played as one team – and needed a dictionary",

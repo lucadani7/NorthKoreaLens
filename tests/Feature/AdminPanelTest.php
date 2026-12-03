@@ -3,13 +3,18 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\Categories\CategoryResource;
+use App\Filament\Resources\Posts\Pages\CreatePost;
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Sources\SourceResource;
+use App\Models\Category;
 use App\Models\Post;
 use App\Models\Source;
 use App\Models\User;
 use Database\Seeders\CategorySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class AdminPanelTest extends TestCase
@@ -61,6 +66,28 @@ class AdminPanelTest extends TestCase
         $this->actingAs(User::factory()->admin()->create())
             ->get(PostResource::getUrl('edit', ['record' => $post]))
             ->assertOk();
+    }
+
+    public function test_admins_can_upload_an_image_for_a_post(): void
+    {
+        $disk = Storage::fake('public');
+        $this->actingAs(User::factory()->admin()->create());
+
+        Livewire::test(CreatePost::class)
+            ->fillForm([
+                'title' => 'A post with an uploaded image',
+                'category_id' => Category::where('slug', 'news')->value('id'),
+                'language' => 'en',
+                'image_upload' => UploadedFile::fake()->image('article.jpg'),
+                'translations' => [],
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $post = Post::where('title', 'A post with an uploaded image')->firstOrFail();
+
+        $this->assertStringStartsWith('/storage/post-images/', $post->image_url);
+        $disk->assertExists(str_replace('/storage/', '', $post->image_url));
     }
 
     public function test_the_make_admin_command_grants_and_revokes_access(): void

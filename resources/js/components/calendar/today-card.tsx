@@ -1,10 +1,16 @@
 import { Link } from '@inertiajs/react';
 import { CalendarDays } from 'lucide-react';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { SideBadge } from '@/components/calendar/calendar-item';
 import KeepHyphenated from '@/components/keep-hyphenated';
 import { useTranslation } from '@/hooks/use-translation';
-import { formatDate, formatFullDate, inDays, yearsAgo } from '@/lib/calendar';
+import {
+    formatDate,
+    formatFullDate,
+    formatKoreanTime,
+    inDays,
+    yearsAgo,
+} from '@/lib/calendar';
 import { cn } from '@/lib/utils';
 import { warningBox } from '@/lib/warning-colors';
 import { calendar } from '@/routes';
@@ -50,15 +56,26 @@ function ItemLine({ item }: { item: App.Data.CalendarItemData }) {
 }
 
 /**
- * "Today in the Intercorean Calendar": what falls on today's date on the Korean Peninsula, or,
+ * "Today in the Inter-Korean Calendar": what falls on today's date on the Korean Peninsula, or,
  * on a day with nothing, an apology and the next day that has something.
  */
 export default function TodayCard({ today, linkToCalendar = false }: Props) {
     const { t, locale } = useTranslation();
     const next = today.next;
+    const [koreanTime, setKoreanTime] = useState<string | null>(null);
     // The visitor's own date: null on the server, so the page it sends and the one React
     // hydrates are the same; the browser then fills it in.
     const localDate = useSyncExternalStore(noChanges, visitorDate, () => null);
+
+    useEffect(() => {
+        const updateKoreanTime = () =>
+            setKoreanTime(formatKoreanTime(new Date(), locale));
+
+        updateKoreanTime();
+        const interval = window.setInterval(updateKoreanTime, 60_000);
+
+        return () => window.clearInterval(interval);
+    }, [locale]);
 
     return (
         <section
@@ -73,11 +90,17 @@ export default function TodayCard({ today, linkToCalendar = false }: Props) {
                     aria-hidden="true"
                     className="size-5 text-violet-700 dark:text-violet-300"
                 />
-                {t('Today in the Intercorean Calendar')}
+                {t('Today in the Inter-Korean Calendar')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                {formatFullDate(today.today.date, locale, t)} ·{' '}
-                {t('Korean Peninsula time (UTC+9)')}
+                {formatFullDate(today.today.date, locale, t)}
+                {koreanTime && (
+                    <>
+                        {' · '}
+                        <time>{koreanTime}</time>
+                    </>
+                )}{' '}
+                · {t('Korean Peninsula time (UTC+9)')}
             </p>
             {localDate !== null && localDate !== today.today.date.date && (
                 <p

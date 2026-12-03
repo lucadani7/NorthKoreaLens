@@ -40,7 +40,7 @@ export default function Calendar({
         { value: null, label: t('All') },
         { value: 'north', label: t('North') },
         { value: 'south', label: t('South') },
-        { value: 'intercorean', label: t('Intercorean') },
+        { value: 'intercorean', label: t('Inter-Korean') },
     ];
 
     const months = useMemo(() => {

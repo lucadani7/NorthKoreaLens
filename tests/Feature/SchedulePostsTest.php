@@ -26,7 +26,7 @@ class SchedulePostsTest extends TestCase
     private function draft(string $title, ?Source $source = null): Post
     {
         return Post::factory()->create([
-            'category_id' => Category::where('slug', 'curiosities')->value('id'),
+            'category_id' => Category::where('slug', 'society-culture')->value('id'),
             'source_id' => $source?->id,
             'guid' => 'nklens:'.$title,
             'title' => $title,
@@ -48,7 +48,7 @@ class SchedulePostsTest extends TestCase
             $this->draft("Curiosity {$i}");
         }
 
-        $this->artisan('posts:schedule', ['category' => 'curiosities', '--per-day' => 2])->assertSuccessful();
+        $this->artisan('posts:schedule', ['category' => 'society-culture', '--per-day' => 2])->assertSuccessful();
 
         $this->assertSame(['2026-11-24 10:00', '2026-11-24 10:01', '2026-11-25 10:00'], $this->localDates());
         $this->assertSame(0, Post::feed()->count());
@@ -62,11 +62,11 @@ class SchedulePostsTest extends TestCase
         foreach (range(1, 3) as $i) {
             $this->draft("Curiosity {$i}");
         }
-        $this->artisan('posts:schedule', ['category' => 'curiosities', '--per-day' => 2])->assertSuccessful();
+        $this->artisan('posts:schedule', ['category' => 'society-culture', '--per-day' => 2])->assertSuccessful();
 
         $this->draft('Curiosity 4');
         $this->draft('Curiosity 5');
-        $this->artisan('posts:schedule', ['category' => 'curiosities', '--per-day' => 2])->assertSuccessful();
+        $this->artisan('posts:schedule', ['category' => 'society-culture', '--per-day' => 2])->assertSuccessful();
 
         $this->assertSame(
             ['2026-11-24 10:00', '2026-11-24 10:01', '2026-11-25 10:00', '2026-11-25 10:01', '2026-11-26 10:00'],
@@ -79,12 +79,12 @@ class SchedulePostsTest extends TestCase
         $this->draft('From a feed', Source::factory()->create());
         $team = $this->draft('Ours');
 
-        $this->artisan('posts:schedule', ['category' => 'curiosities', '--dry-run' => true])
+        $this->artisan('posts:schedule', ['category' => 'society-culture', '--dry-run' => true])
             ->expectsOutputToContain('2026-11-24 10:00  Ours')
             ->assertSuccessful();
         $this->assertNull($team->fresh()?->published_at);
 
-        $this->artisan('posts:schedule', ['category' => 'curiosities'])->assertSuccessful();
+        $this->artisan('posts:schedule', ['category' => 'society-culture'])->assertSuccessful();
         $this->assertSame(['2026-11-24 10:00'], $this->localDates());
     }
 }

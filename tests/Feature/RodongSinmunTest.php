@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Data\PostData;
 use App\Feeds\RodongParser;
 use App\Jobs\FetchSourceFeed;
 use App\Models\Category;
@@ -72,6 +73,8 @@ class RodongSinmunTest extends TestCase
         $this->assertSame('Respected Comrade Kim Jong Un Inspects School Fixtures Factory and Educational Apparatus Factory under Construction', $items[0]->title);
         $this->assertSame('http://www.rodong.rep.kp/en/index.php?MTJAMjAyNi0xMS0yMS0wMTNAMUAxQEAwQDFA==', $items[0]->link);
         $this->assertSame('2026-11-21', $items[0]->publishedAt?->format('Y-m-d'));
+        $this->assertSame('Asia/Pyongyang', $items[0]->publishedAt?->getTimezone()->getName());
+        $this->assertSame('00:00', $items[0]->publishedAt?->format('H:i'));
 
         $this->assertSame('On Road of Endless Devotion to People', $items[1]->title);
         $this->assertSame('New Houses Built at Taedonggang Combined Fruit Farm', $items[2]->title);
@@ -92,6 +95,7 @@ class RodongSinmunTest extends TestCase
             $this->assertSame(Category::PROPAGANDA, $post->category->slug);
             $this->assertTrue($post->isPropaganda());
             $this->assertNull($post->published_at);
+            $this->assertFalse(PostData::fromModel($post)->hasExactPublicationTime);
         }
     }
 

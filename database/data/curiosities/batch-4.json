@@ -2,7 +2,7 @@
     "posts": [
         {
             "key": "panmunjom-axe-incident",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "places"],
             "en": {
                 "title": "A tree in the DMZ nearly started a new Korean war",
@@ -85,7 +85,7 @@
         },
         {
             "key": "dmz-tunnels",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "places"],
             "en": {
                 "title": "The secret tunnels under the DMZ, painted black to look like a coal mine",
@@ -168,7 +168,7 @@
         },
         {
             "key": "kim-jong-il-golf",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "sport"],
             "en": {
                 "title": "Myth or fact: did Kim Jong Il score 11 holes-in-one?",
@@ -251,7 +251,7 @@
         },
         {
             "key": "choson-hanguk",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["language"],
             "en": {
                 "title": "North and South don't even use the same word for “Korea”",
@@ -334,7 +334,7 @@
         },
         {
             "key": "international-friendship-exhibition",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["places", "leaders"],
             "en": {
                 "title": "The mountain museum full of gifts to the Kims, including Michael Jordan's basketball",
@@ -417,7 +417,7 @@
         },
         {
             "key": "leader-flowers",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["daily-life", "leaders"],
             "en": {
                 "title": "The leaders' flowers were bred in Indonesia and Japan",
@@ -500,7 +500,7 @@
         },
         {
             "key": "approved-haircuts",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["daily-life"],
             "en": {
                 "title": "Myth or fact: do North Koreans have to choose from a list of approved haircuts?",
@@ -583,7 +583,7 @@
         },
         {
             "key": "traffic-ladies",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["daily-life", "places"],
             "en": {
                 "title": "Pyongyang's “traffic ladies”, a symbol of the capital that is fading",

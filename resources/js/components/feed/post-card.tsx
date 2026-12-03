@@ -11,7 +11,7 @@ import StrongLanguageNotice from '@/components/feed/strong-language-notice';
 import YouTubeEmbed from '@/components/youtube-embed';
 import PropagandaBanner from '@/components/feed/propaganda-banner';
 import { useTranslation } from '@/hooks/use-translation';
-import { categoryBadge, isCuriosity } from '@/lib/category-colors';
+import { categoryBadge, isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
 import { editorialPolicy } from '@/routes';
 import { show } from '@/routes/posts';
@@ -54,7 +54,8 @@ export default function PostCard({
             className={cn(
                 'overflow-hidden rounded-xl bg-white shadow-sm dark:bg-slate-900',
                 post.isPropaganda && 'border-2 border-nk-red-dark',
-                isCuriosity(post.category.slug) && 'border-t-4 border-nk-green',
+                isSocietyCulture(post.category.slug) &&
+                    'border-t-4 border-nk-green',
             )}
         >
             {post.isPropaganda && <PropagandaBanner />}
@@ -75,7 +76,7 @@ export default function PostCard({
                             'flex size-11 shrink-0 items-center justify-center rounded-lg',
                             post.isPropaganda
                                 ? 'bg-red-50 dark:bg-red-950'
-                                : isCuriosity(post.category.slug)
+                                : isSocietyCulture(post.category.slug)
                                   ? 'bg-nk-green/10 dark:bg-nk-green/30'
                                   : 'bg-nk-blue/10 dark:bg-nk-blue/30',
                         )}
@@ -89,7 +90,7 @@ export default function PostCard({
                             'flex size-11 shrink-0 items-center justify-center rounded-lg text-sm font-bold',
                             post.isPropaganda
                                 ? 'bg-red-50 text-nk-red-dark dark:bg-red-950 dark:text-red-200'
-                                : isCuriosity(post.category.slug)
+                                : isSocietyCulture(post.category.slug)
                                   ? 'bg-nk-green/10 text-nk-green-dark dark:bg-nk-green/30 dark:text-white'
                                   : 'bg-nk-blue/10 text-nk-blue dark:bg-nk-blue/30 dark:text-white',
                         )}
@@ -111,6 +112,7 @@ export default function PostCard({
                             publishedAt={post.publishedAt}
                             locale={locale}
                             now={now}
+                            hasExactTime={post.hasExactPublicationTime}
                             className="text-[13px] text-slate-600 dark:text-slate-400"
                         />
                     )}

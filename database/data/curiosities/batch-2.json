@@ -2,7 +2,7 @@
     "posts": [
         {
             "key": "pyongyang-time",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "daily-life"],
             "en": {
                 "title": "For almost three years, North Korea had its own time zone",
@@ -85,7 +85,7 @@
         },
         {
             "key": "ryugyong-hotel",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["places"],
             "image": {
                 "src": "/images/curiosities/ryugyong-hotel.jpg",
@@ -172,7 +172,7 @@
         },
         {
             "key": "kijong-dong",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["places"],
             "en": {
                 "title": "The village in the DMZ, and the “flagpole war”",
@@ -255,7 +255,7 @@
         },
         {
             "key": "kim-jong-il-birthplace",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "history"],
             "en": {
                 "title": "Kim Jong Il was born “Yura”, most likely in the Soviet Union",
@@ -338,7 +338,7 @@
         },
         {
             "key": "two-korean-standards",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["language"],
             "en": {
                 "title": "One language, two standards: North and South Korean",
@@ -421,7 +421,7 @@
         },
         {
             "key": "kwangmyong",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["daily-life"],
             "en": {
                 "title": "North Koreans have their own internet, cut off from the world",
@@ -504,7 +504,7 @@
         },
         {
             "key": "arirang-mass-games",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["daily-life", "history"],
             "en": {
                 "title": "The world record for the largest gymnastic display belongs to North Korea",
@@ -587,7 +587,7 @@
         },
         {
             "key": "ceausescu-1971",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["romania", "leaders", "history"],
             "original_url": "https://www.youtube.com/watch?v=E0bSV3Ck-QQ",
             "en": {

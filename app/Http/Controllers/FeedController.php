@@ -22,8 +22,17 @@ class FeedController extends Controller
 
     public function __invoke(Request $request): Response|RedirectResponse
     {
+        $requestedCategory = $request->query('category');
+
+        if (in_array($requestedCategory, Category::MERGED_SECTION_SLUGS, true)) {
+            return redirect()->route('home', [
+                ...$request->except('category'),
+                'category' => Category::SOCIETY_CULTURE,
+            ], 301);
+        }
+
         // The home page is the News section, so /?category=news has one address: /.
-        if ($request->query('category') === Category::DEFAULT) {
+        if ($requestedCategory === Category::DEFAULT) {
             return redirect()->route('home', $request->except('category'), 301);
         }
 
@@ -36,7 +45,7 @@ class FeedController extends Controller
             abort(404);
         }
 
-        // A topic filters inside the section (e.g. Curiosities → History).
+        // A topic filters inside the section (e.g. Society and culture → History).
         $topicSlug = $request->string('topic')->toString() ?: null;
         $topic = $topicSlug ? Topic::where('slug', $topicSlug)->first() : null;
 

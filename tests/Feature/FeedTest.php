@@ -34,7 +34,7 @@ class FeedTest extends TestCase
         $this->get(route('posts.show', $post))
             ->assertInertia(fn (Assert $page) => $page
                 ->component('post')
-                ->has('sections', 13)
+                ->has('sections', 10)
                 ->where('sections.0.slug', 'news')
             );
     }
@@ -53,7 +53,7 @@ class FeedTest extends TestCase
                 ->where('posts.0.isPropaganda', false)
                 ->where('posts.0.category.slug', 'news')
                 ->where('posts.0.source.name', $post->source->name)
-                ->has('categories', 13)
+                ->has('categories', 10)
                 ->where('activeCategory', 'news')
             );
     }
@@ -61,7 +61,7 @@ class FeedTest extends TestCase
     public function test_the_home_page_is_the_news_section(): void
     {
         $news = Post::factory()->for($this->category('news'))->create();
-        Post::factory()->for($this->category('curiosities'))->create();
+        Post::factory()->for($this->category('society-culture'))->create();
 
         $this->get(route('home'))
             ->assertInertia(fn (Assert $page) => $page
@@ -133,6 +133,14 @@ class FeedTest extends TestCase
     public function test_an_unknown_category_returns_404(): void
     {
         $this->get(route('home', ['category' => 'does-not-exist']))->assertNotFound();
+    }
+
+    public function test_merged_sections_redirect_to_society_and_culture(): void
+    {
+        foreach (Category::MERGED_SECTION_SLUGS as $slug) {
+            $this->get(route('home', ['category' => $slug]))
+                ->assertRedirect(route('home', ['category' => Category::SOCIETY_CULTURE]));
+        }
     }
 
     public function test_category_names_follow_the_visitor_language(): void

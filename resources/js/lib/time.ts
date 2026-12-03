@@ -39,6 +39,76 @@ function formatUnit(
     }).format(value);
 }
 
+/** Exact timestamps use the visitor's time zone; date-only sources use Pyongyang's date. */
+export function formatPublishedAt(
+    iso: string,
+    locale: string,
+    hasExactTime = true,
+): string {
+    return new Intl.DateTimeFormat(locale, {
+        dateStyle: 'medium',
+        ...(hasExactTime ? { timeStyle: 'short' } : {}),
+        ...(!hasExactTime ? { timeZone: 'Asia/Pyongyang' } : {}),
+    }).format(new Date(iso));
+}
+
+function datePartsAtTimeZone(
+    date: Date,
+    timeZone: string,
+): { year: number; month: number; day: number } {
+    const parts = new Intl.DateTimeFormat('en', {
+        timeZone,
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+    }).formatToParts(date);
+    const value = (type: Intl.DateTimeFormatPartTypes) =>
+        Number(parts.find((part) => part.type === type)?.value);
+
+    return { year: value('year'), month: value('month'), day: value('day') };
+}
+
+function dateAtTimeZone(date: Date, timeZone: string): number {
+    const { year, month, day } = datePartsAtTimeZone(date, timeZone);
+
+    return Date.UTC(year, month - 1, day);
+}
+
+function dateOnlyAtTimeZone(date: Date, timeZone: string): string {
+    const { year, month, day } = datePartsAtTimeZone(date, timeZone);
+
+    return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+/** Machine-readable value for the displayed timestamp or date-only source value. */
+export function publishedAtDateTimeValue(
+    iso: string,
+    hasExactTime = true,
+): string {
+    return hasExactTime
+        ? iso
+        : dateOnlyAtTimeZone(new Date(iso), 'Asia/Pyongyang');
+}
+
+/** A day-level relative label in a chosen time zone, for sources that publish dates only. */
+export function dateAgoInTimeZone(
+    iso: string,
+    locale: string,
+    now: Date,
+    timeZone: string,
+): string {
+    const days = Math.round(
+        (dateAtTimeZone(new Date(iso), timeZone) -
+            dateAtTimeZone(now, timeZone)) /
+            (60 * 60 * 24 * 1000),
+    );
+
+    return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(
+        days,
+        'day',
+    );
+}
+
 /**
  * "2 hours ago", "yesterday", in the given locale.
  * `now` is a parameter so the server and the browser can render the same text.

@@ -2,7 +2,7 @@
     "posts": [
         {
             "key": "pyongyang-metro",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["places", "daily-life", "gdr"],
             "image": {
                 "src": "/images/curiosities/pyongyang-metro.jpg",
@@ -89,7 +89,7 @@
         },
         {
             "key": "korean-orphans-romania",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["romania", "history"],
             "en": {
                 "title": "The North Korean orphans who grew up in Romania",
@@ -172,7 +172,7 @@
         },
         {
             "key": "kidnapped-filmmakers",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "history"],
             "en": {
                 "title": "Kim Jong Il kidnapped a South Korean film star and her director",
@@ -255,7 +255,7 @@
         },
         {
             "key": "ceausescu-civic-centre",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["romania", "places"],
             "en": {
                 "title": "Did Pyongyang inspire Ceaușescu's Bucharest?",
@@ -338,7 +338,7 @@
         },
         {
             "key": "uss-pueblo",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "places"],
             "image": {
                 "src": "/images/curiosities/uss-pueblo.jpg",
@@ -425,7 +425,7 @@
         },
         {
             "key": "kim-jong-un-switzerland",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders"],
             "en": {
                 "title": "Kim Jong Un went to school in Switzerland, as “Pak Un”",

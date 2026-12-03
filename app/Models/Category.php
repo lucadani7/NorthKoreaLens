@@ -22,6 +22,16 @@ class Category extends Model
 
     public const PROPAGANDA = 'propaganda';
 
+    public const SOCIETY_CULTURE = 'society-culture';
+
+    /** Old sections now served by the society-and-culture section. */
+    public const MERGED_SECTION_SLUGS = [
+        'education-research',
+        'inter-korean-literature-philosophy',
+        'inter-korean-gastronomy',
+        'curiosities',
+    ];
+
     /** The section the home page shows: there is no "All" view. */
     public const DEFAULT = 'news';
 
@@ -43,6 +53,13 @@ class Category extends Model
     public function name(): string
     {
         return __("categories.{$this->slug}");
+    }
+
+    public static function canonicalSectionSlug(string $slug): string
+    {
+        return in_array($slug, self::MERGED_SECTION_SLUGS, true)
+            ? self::SOCIETY_CULTURE
+            : $slug;
     }
 
     public function isPropaganda(): bool

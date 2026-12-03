@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { Fragment } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
-import { isCuriosity } from '@/lib/category-colors';
+import { isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
 import { calendar, glossary, home, marketPrices } from '@/routes';
 
@@ -28,7 +28,7 @@ function NavLink({
     href,
     active,
     propaganda,
-    curiosity,
+    societyCulture,
     reference,
     onNavigate,
     compact,
@@ -37,7 +37,7 @@ function NavLink({
     href: ReturnType<typeof home>;
     active: boolean;
     propaganda?: boolean;
-    curiosity?: boolean;
+    societyCulture?: boolean;
     /** A reference page rather than a feed, e.g. the glossary or the calendar. */
     reference?: boolean;
     onNavigate?: () => void;
@@ -63,7 +63,7 @@ function NavLink({
                     'size-2.5 shrink-0 rounded-full',
                     propaganda
                         ? 'bg-nk-red-dark'
-                        : curiosity
+                        : societyCulture
                           ? 'bg-nk-green'
                           : reference
                             ? 'bg-slate-500'
@@ -105,7 +105,7 @@ export default function CategoryNav({
                         }
                         active={active === category.slug}
                         propaganda={category.isPropaganda}
-                        curiosity={isCuriosity(category.slug)}
+                        societyCulture={isSocietyCulture(category.slug)}
                         onNavigate={onNavigate}
                         compact={compact}
                     >
@@ -129,7 +129,7 @@ export default function CategoryNav({
                                 onNavigate={onNavigate}
                                 compact={compact}
                             >
-                                {t('Intercorean Calendar')}
+                                {t('Inter-Korean Calendar')}
                             </NavLink>
                             <NavLink
                                 href={marketPrices()}

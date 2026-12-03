@@ -27,6 +27,8 @@ class PostData extends Data
         public ?string $imageCredit,
         /** ISO 8601 date, e.g. 2026-11-22T14:30:00+00:00 */
         public ?string $publishedAt,
+        /** False when the source provides only a date and storage uses midnight as its default time. */
+        public bool $hasExactPublicationTime,
         public bool $isPropaganda,
         /** The team's context ("What the article doesn't say"). */
         public ?string $editorialNote,
@@ -70,6 +72,7 @@ class PostData extends Data
             imageUrl: $region->allows($post->image_url) ? $post->image_url : null,
             imageCredit: $region->allows($post->image_url) ? $post->image_credit : null,
             publishedAt: $post->published_at?->toIso8601String(),
+            hasExactPublicationTime: $post->source?->feed_format !== 'rodong',
             isPropaganda: $post->isPropaganda(),
             editorialNote: $editorialNote,
             propagandaTechniques: $post->shownPropagandaTechniques(),

@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { useTranslation } from '@/hooks/use-translation';
-import { isCuriosity } from '@/lib/category-colors';
+import { isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
 import { DEFAULT_SECTION } from '@/components/feed/category-nav';
 import { home } from '@/routes';
@@ -22,7 +22,7 @@ export default function TopicFilter({ category, topics, active }: Props) {
         cn(
             chip,
             selected
-                ? isCuriosity(category)
+                ? isSocietyCulture(category)
                     ? 'border-nk-green-dark bg-nk-green-dark font-semibold text-white'
                     : 'border-nk-blue bg-nk-blue font-semibold text-white'
                 : 'border-slate-300 bg-white font-medium text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800',

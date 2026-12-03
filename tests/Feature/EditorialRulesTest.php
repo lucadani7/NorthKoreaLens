@@ -21,7 +21,7 @@ class EditorialRulesTest extends TestCase
         $file = tempnam(sys_get_temp_dir(), 'posts');
         file_put_contents($file, json_encode(['posts' => [[
             'key' => 'hyphen',
-            'category' => 'curiosities',
+            'category' => 'society-culture',
             'en' => ['title' => 'Kim Il-sung', 'excerpt' => 'E.', 'body' => 'B.', 'editorial_note' => 'Sources:'],
         ]]]));
 

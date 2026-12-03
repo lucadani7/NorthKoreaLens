@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Posts\Pages;
 
 use App\Filament\Resources\Posts\PostResource;
+use App\Filament\Resources\Posts\Schemas\PostForm;
 use App\Models\Post;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -13,6 +14,11 @@ use Filament\Resources\Pages\EditRecord;
 class EditPost extends EditRecord
 {
     protected static string $resource = PostResource::class;
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        return PostForm::normalizeImageUpload($data);
+    }
 
     /**
      * A proposal still waiting for review comes with the techniques it detected already ticked.

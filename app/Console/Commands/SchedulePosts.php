@@ -10,7 +10,7 @@ use Illuminate\Console\Command;
 class SchedulePosts extends Command
 {
     protected $signature = 'posts:schedule
-                            {category : Section slug, e.g. curiosities}
+                            {category : Section slug, e.g. society-culture}
                             {--per-day=10 : Posts a day}
                             {--at=10:00 : Time of the first post each day; the others follow a minute apart}
                             {--timezone=Europe/Bucharest : Time zone of --at}
@@ -20,7 +20,8 @@ class SchedulePosts extends Command
 
     public function handle(): int
     {
-        $category = Category::where('slug', $this->argument('category'))->first();
+        $categorySlug = Category::canonicalSectionSlug((string) $this->argument('category'));
+        $category = Category::where('slug', $categorySlug)->first();
         $perDay = (int) $this->option('per-day');
         $timezone = (string) $this->option('timezone');
 

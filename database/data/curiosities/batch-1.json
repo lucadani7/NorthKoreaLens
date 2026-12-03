@@ -2,7 +2,7 @@
     "posts": [
         {
             "key": "seoul-first-capital",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history"],
             "en": {
                 "title": "Seoul was North Korea's first official capital",
@@ -85,7 +85,7 @@
         },
         {
             "key": "kim-song-ju",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "language"],
             "en": {
                 "title": "Kim Il Sung was born Kim Song Ju",
@@ -168,7 +168,7 @@
         },
         {
             "key": "kim-ir-sen-phenian",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["language", "romania"],
             "en": {
                 "title": "Why Romanians say “Kim Ir Sen” and “Phenian”",
@@ -252,7 +252,7 @@
         },
         {
             "key": "juche-calendar",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "daily-life"],
             "en": {
                 "title": "North Korea counted years from Kim Il Sung's birth, until 2024",
@@ -335,7 +335,7 @@
         },
         {
             "key": "kim-il-sung-languages",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "language"],
             "en": {
                 "title": "Before 1945, Kim Il Sung had spent most of his life outside Korea",

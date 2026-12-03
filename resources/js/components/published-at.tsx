@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
-import { timeAgo } from '@/lib/time';
+import {
+    dateAgoInTimeZone,
+    formatPublishedAt,
+    publishedAtDateTimeValue,
+    timeAgo,
+} from '@/lib/time';
 
 type Props = {
     publishedAt: string;
     locale: string;
     now: Date;
+    hasExactTime?: boolean;
     className?: string;
 };
 
@@ -13,29 +19,31 @@ export default function PublishedAt({
     publishedAt,
     locale,
     now,
+    hasExactTime = true,
     className,
 }: Props) {
-    const [localDateTime, setLocalDateTime] = useState<string | null>(null);
+    const [dateTimeLabel, setDateTimeLabel] = useState<string | null>(null);
     const { t } = useTranslation();
 
     useEffect(() => {
-        setLocalDateTime(
-            new Intl.DateTimeFormat(locale, {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-            }).format(new Date(publishedAt)),
-        );
-    }, [locale, publishedAt]);
+        setDateTimeLabel(formatPublishedAt(publishedAt, locale, hasExactTime));
+    }, [hasExactTime, locale, publishedAt]);
+    const relativeLabel = hasExactTime
+        ? timeAgo(publishedAt, locale, now, t)
+        : dateAgoInTimeZone(publishedAt, locale, now, 'Asia/Pyongyang');
 
     return (
-        <time dateTime={publishedAt} className={className}>
-            {localDateTime && (
+        <time
+            dateTime={publishedAtDateTimeValue(publishedAt, hasExactTime)}
+            className={className}
+        >
+            {dateTimeLabel && (
                 <>
-                    <span>{localDateTime}</span>
+                    <span>{dateTimeLabel}</span>
                     <span aria-hidden="true"> · </span>
                 </>
             )}
-            {timeAgo(publishedAt, locale, now, t)}
+            {relativeLabel}
         </time>
     );
 }

@@ -101,7 +101,7 @@ class GlossaryTest extends TestCase
     public function test_a_post_gets_the_glossary_terms_it_names_in_order(): void
     {
         $post = Post::factory()->ownContent()
-            ->for(Category::where('slug', 'curiosities')->firstOrFail())
+            ->for(Category::where('slug', 'society-culture')->firstOrFail())
             ->create([
                 'title' => 'A walk in Pyongyang',
                 'body' => "The ideology is called Juche.\n\nIn Pyongyang, juche is everywhere.",

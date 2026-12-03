@@ -20,7 +20,7 @@ type Props = {
     headingLevel?: 'h3' | 'h4';
 };
 
-/** The colors of the North, South and Intercorean labels. */
+/** The colors of the North, South and inter-Korean labels. */
 export const SIDE_BADGE: Record<string, string> = {
     north: 'bg-nk-red-dark text-white',
     south: 'bg-nk-blue text-white',
@@ -33,7 +33,7 @@ export function SideBadge({ side }: { side: string }) {
     const labels: Record<string, string> = {
         north: t('North'),
         south: t('South'),
-        intercorean: t('Intercorean'),
+        intercorean: t('Inter-Korean'),
     };
 
     return (
@@ -48,7 +48,7 @@ export function SideBadge({ side }: { side: string }) {
     );
 }
 
-/** One holiday, religious day or event of the Intercorean Calendar. */
+/** One holiday, religious day or event of the Inter-Korean Calendar. */
 export default function CalendarItem({
     item,
     dateStyle = 'day',

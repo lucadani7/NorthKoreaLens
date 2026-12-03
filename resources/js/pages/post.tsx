@@ -16,7 +16,7 @@ import YouTubeEmbed from '@/components/youtube-embed';
 import PropagandaBanner from '@/components/feed/propaganda-banner';
 import SectionsLayout from '@/components/sections-layout';
 import { useTranslation } from '@/hooks/use-translation';
-import { categoryBadge, isCuriosity } from '@/lib/category-colors';
+import { categoryBadge, isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
 import { warningBox } from '@/lib/warning-colors';
 import { editorialPolicy, home } from '@/routes';
@@ -72,7 +72,7 @@ export default function Post({
                     className={cn(
                         'overflow-hidden rounded-xl bg-white shadow-sm dark:bg-slate-900',
                         post.isPropaganda && 'border-2 border-nk-red-dark',
-                        isCuriosity(post.category.slug) &&
+                        isSocietyCulture(post.category.slug) &&
                             'border-t-4 border-nk-green',
                     )}
                 >
@@ -105,6 +105,7 @@ export default function Post({
                                     publishedAt={post.publishedAt}
                                     locale={locale}
                                     now={new Date(now)}
+                                    hasExactTime={post.hasExactPublicationTime}
                                 />
                             )}
                             {!post.isPropaganda && (

@@ -2,7 +2,7 @@
     "posts": [
         {
             "key": "korean-war-never-ended",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history"],
             "en": {
                 "title": "The Korean War never officially ended",
@@ -85,7 +85,7 @@
         },
         {
             "key": "dennis-rodman",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "sport"],
             "original_url": "https://www.youtube.com/watch?v=KDvZR_I8ehw",
             "en": {
@@ -169,7 +169,7 @@
         },
         {
             "key": "jang-song-thaek",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "history"],
             "original_url": "https://www.youtube.com/watch?v=EZFbKgXCKmc",
             "en": {
@@ -253,7 +253,7 @@
         },
         {
             "key": "song-hye-rim",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders"],
             "en": {
                 "title": "The film star Kim Jong Il took from her husband",
@@ -336,7 +336,7 @@
         },
         {
             "key": "kim-jong-nam-assassination",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "history"],
             "original_url": "https://www.youtube.com/watch?v=9Xca_uEBHd8",
             "en": {
@@ -420,7 +420,7 @@
         },
         {
             "key": "moon-in-pyongyang",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "leaders"],
             "original_url": "https://www.youtube.com/watch?v=O0JOVZsxQXE",
             "en": {
@@ -504,7 +504,7 @@
         },
         {
             "key": "defectors-to-the-north",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history"],
             "original_url": "https://www.youtube.com/watch?v=o5zyIA8d9fY",
             "en": {

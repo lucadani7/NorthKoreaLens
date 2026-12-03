@@ -2,7 +2,7 @@
     "posts": [
         {
             "key": "gdr-rebuilt-hamhung",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "places", "gdr"],
             "en": {
                 "title": "East Germany rebuilt North Korea's second city",
@@ -41,9 +41,9 @@
                 "editorial_note": "Fuentes:\n- Wikipedia, “German Working Group Hamhung” (with references to Rüdiger Frank, “Die DDR und Nordkorea”, 1996): https://en.wikipedia.org/wiki/German_Working_Group_Hamhung\n- Dong-Sam Sin, dissertation on the GDR's reconstruction of Hamhung and Hungnam, HafenCity University Hamburg (2017): https://www.repos.hcu-hamburg.de/bitstream/hcu/449/1/Dissertation_Sin_27.02.17_ultimate.pdf"
             },
             "it": {
-                "title": "La DDR ricostruì la seconda città della Corea del Nord",
+                "title": "La RDT ricostruì la seconda città della Corea del Nord",
                 "excerpt": "Dal 1955 al 1962 architetti e ingegneri della Germania Est progettarono e ricostruirono Hamhung, rasa al suolo nella guerra di Corea.",
-                "body": "Hamhung, la seconda città della Corea del Nord, fu quasi completamente distrutta dai bombardamenti durante la guerra di Corea. Il 17 febbraio 1955 il governo della DDR decise di aiutare a ricostruirla.\n\nIl Gruppo di lavoro tedesco di Hamhung (DAG), una squadra di circa 175 urbanisti, architetti, ingegneri e artigiani, arrivò lo stesso anno. All'inizio fu guidato da Konrad Püschel, architetto formatosi al Bauhaus. I tedeschi progettarono nuovi quartieri e costruirono abitazioni e zone industriali, ospedali, scuole, alberghi, una sala da concerto e perfino una piscina all'aperto, formando nel frattempo operai nordcoreani.\n\nIl progetto doveva durare dieci anni ma finì dopo otto. Quando la Corea del Nord e la DDR si trovarono su fronti opposti nella rottura tra Mosca e Pechino, gli ultimi consiglieri tedeschi rientrarono nel 1962. Perfino gli studenti nordcoreani nella DDR furono richiamati, e alcuni lasciarono compagne e figli tedeschi.",
+                "body": "Hamhung, la seconda città della Corea del Nord, fu quasi completamente distrutta dai bombardamenti durante la guerra di Corea. Il 17 febbraio 1955 il governo della RDT decise di aiutare a ricostruirla.\n\nIl Gruppo di lavoro tedesco di Hamhung (DAG), una squadra di circa 175 urbanisti, architetti, ingegneri e artigiani, arrivò lo stesso anno. All'inizio fu guidato da Konrad Püschel, architetto formatosi al Bauhaus. I tedeschi progettarono nuovi quartieri e costruirono abitazioni e zone industriali, ospedali, scuole, alberghi, una sala da concerto e perfino una piscina all'aperto, formando nel frattempo operai nordcoreani.\n\nIl progetto doveva durare dieci anni ma finì dopo otto. Quando la Corea del Nord e la RDT si trovarono su fronti opposti nella rottura tra Mosca e Pechino, gli ultimi consiglieri tedeschi rientrarono nel 1962. Perfino gli studenti nordcoreani nella RDT furono richiamati, e alcuni lasciarono compagne e figli tedeschi.",
                 "editorial_note": "Fonti:\n- Wikipedia, “German Working Group Hamhung” (with references to Rüdiger Frank, “Die DDR und Nordkorea”, 1996): https://en.wikipedia.org/wiki/German_Working_Group_Hamhung\n- Dong-Sam Sin, dissertation on the GDR's reconstruction of Hamhung and Hungnam, HafenCity University Hamburg (2017): https://www.repos.hcu-hamburg.de/bitstream/hcu/449/1/Dissertation_Sin_27.02.17_ultimate.pdf"
             },
             "pt": {
@@ -85,7 +85,7 @@
         },
         {
             "key": "unpaid-volvos",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history", "daily-life"],
             "image": {
                 "src": "/images/curiosities/unpaid-volvos.jpg",
@@ -172,7 +172,7 @@
         },
         {
             "key": "hungary-1989",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["history"],
             "en": {
                 "title": "Hungary, the first ally to “betray” Pyongyang",
@@ -255,7 +255,7 @@
         },
         {
             "key": "honecker-and-kim",
-            "category": "curiosities",
+            "category": "society-culture",
             "topics": ["leaders", "history", "gdr"],
             "en": {
                 "title": "Honecker and Kim Il Sung: three visits and a treaty",
@@ -295,8 +295,8 @@
             },
             "it": {
                 "title": "Honecker e Kim Il Sung: tre visite e un trattato",
-                "excerpt": "Il leader della DDR e il leader nordcoreano si incontrarono nel 1977, nel 1984 e nel 1986. Più tardi Pyongyang offrì perfino asilo a Honecker.",
-                "body": "Erich Honecker e Kim Il Sung si incontrarono tre volte da capi di Stato. Nel dicembre 1977 Honecker fece una visita ufficiale a Pyongyang, la prima di un leader della Germania Est dopo il viaggio dello stesso Kim nella DDR nel 1956. I due parlarono davanti a 20.000 persone a una manifestazione dell'amicizia, e Honecker propose un trattato di amicizia che Kim accettò.\n\nIl trattato fu firmato a Berlino Est il 1° giugno 1984, durante la visita di Kim Il Sung nella DDR dal 29 maggio al 4 giugno, tappa di un lungo viaggio attraverso l'Unione Sovietica e l'Europa orientale. Nell'ottobre 1986 Honecker tornò a Pyongyang. Kim gli disse che dal 1977 erano invecchiati entrambi, e Honecker rispose che la loro idea era ancora viva. Le trascrizioni dei loro colloqui sono conservate negli archivi tedeschi.\n\nL'amicizia sopravvisse alla DDR. Nel 1991, dopo la riunificazione tedesca, la Corea del Nord offrì asilo a Honecker. Lui scelse invece di rifugiarsi nell'ambasciata del Cile a Mosca, da dove fu rimandato in Germania nel 1992 per essere processato.",
+                "excerpt": "Il leader della RDT e il leader nordcoreano si incontrarono nel 1977, nel 1984 e nel 1986. Più tardi Pyongyang offrì perfino asilo a Honecker.",
+                "body": "Erich Honecker e Kim Il Sung si incontrarono tre volte da capi di Stato. Nel dicembre 1977 Honecker fece una visita ufficiale a Pyongyang, la prima di un leader della Germania Est dopo il viaggio dello stesso Kim nella RDT nel 1956. I due parlarono davanti a 20.000 persone a una manifestazione dell'amicizia, e Honecker propose un trattato di amicizia che Kim accettò.\n\nIl trattato fu firmato a Berlino Est il 1° giugno 1984, durante la visita di Kim Il Sung nella RDT dal 29 maggio al 4 giugno, tappa di un lungo viaggio attraverso l'Unione Sovietica e l'Europa orientale. Nell'ottobre 1986 Honecker tornò a Pyongyang. Kim gli disse che dal 1977 erano invecchiati entrambi, e Honecker rispose che la loro idea era ancora viva. Le trascrizioni dei loro colloqui sono conservate negli archivi tedeschi.\n\nL'amicizia sopravvisse alla RDT. Nel 1991, dopo la riunificazione tedesca, la Corea del Nord offrì asilo a Honecker. Lui scelse invece di rifugiarsi nell'ambasciata del Cile a Mosca, da dove fu rimandato in Germania nel 1992 per essere processato.",
                 "editorial_note": "Fonti:\n- Wilson Center Digital Archive, “Report on the Official Friendship Visit to the DPRK by the Party and State Delegation of the GDR, led by Comrade Erich Honecker” (13 December 1977): https://digitalarchive.wilsoncenter.org/document/88747\n- Wilson Center Digital Archive, “Memorandum of Conversation between Erich Honecker and Kim Il Sung” (1 June 1984): https://digitalarchive.wilsoncenter.org/document/113199\n- Wilson Center Digital Archive, “Transcript of Official Negotiations between Comrade Erich Honecker and Comrade Kim Il Sung” (19 October 1986): https://digitalarchive.wilsoncenter.org/document/110143\n- Wikipedia, “Germany–North Korea relations” (on the 1991 asylum offer): https://en.wikipedia.org/wiki/Germany%E2%80%93North_Korea_relations"
             },
             "pt": {
