@@ -1,4 +1,4 @@
-import { createInertiaApp } from '@inertiajs/react';
+import { createInertiaApp, router } from '@inertiajs/react';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
@@ -8,6 +8,14 @@ import PublicLayout from '@/layouts/public-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+
+router.on('navigate', (event) => {
+    const locale = event.detail.page.props.locale;
+
+    if (typeof document !== 'undefined' && typeof locale === 'string') {
+        document.documentElement.lang = locale;
+    }
+});
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

@@ -46,8 +46,7 @@ export default function Post({
 }: Props) {
     const { t, locale } = useTranslation();
     const author = post.source?.name ?? 'NK Lens';
-    // Plain text only: paragraphs are separated by blank lines, nothing is rendered as HTML.
-    // A paragraph that starts with "## " is shown as a section heading, one whose lines start with "|" as a table.
+    // Team posts use plain text with section headings, pipe tables and **strong** spans; raw HTML is never rendered.
     const paragraphs = (body ?? '')
         .split(/\n{2,}/)
         .filter((paragraph) => paragraph.trim() !== '');

@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { Check, Copy, ExternalLink, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
+import { cn } from '@/lib/utils';
 
 type Props = {
     post: App.Data.PostData;
@@ -131,11 +132,14 @@ export default function AskAi({ post }: Props) {
                     'Using Gemini, Copilot, DeepSeek or another assistant? Copy the question and paste it into its chat:',
                 )}
             </p>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <button
                     type="button"
                     onClick={() => void copy()}
-                    className={link}
+                    className={cn(
+                        link,
+                        'w-full max-w-full justify-center sm:w-auto',
+                    )}
                 >
                     {copied ? (
                         <Check aria-hidden="true" className="size-4" />
@@ -149,7 +153,10 @@ export default function AskAi({ post }: Props) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => void copy()}
-                    className={link}
+                    className={cn(
+                        link,
+                        'w-full max-w-full justify-center sm:w-auto',
+                    )}
                 >
                     {t('Copy and open Gemini')}
                     <ExternalLink aria-hidden="true" className="size-3.5" />
@@ -157,7 +164,10 @@ export default function AskAi({ post }: Props) {
             </div>
             <p
                 aria-live="polite"
-                className="mt-2 min-h-5 text-sm font-semibold text-violet-800 dark:text-violet-200"
+                className={cn(
+                    'text-sm font-semibold text-violet-800 dark:text-violet-200',
+                    copied && 'mt-2',
+                )}
             >
                 {copied &&
                     t(
@@ -165,11 +175,11 @@ export default function AskAi({ post }: Props) {
                     )}
             </p>
 
-            <details className="mt-1 text-sm">
+            <details className="mt-2 text-sm">
                 <summary className="cursor-pointer text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
                     {t('See the question')}
                 </summary>
-                <pre className="mt-2 rounded-lg bg-white p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-slate-700 dark:bg-slate-900 dark:text-slate-300">
+                <pre className="mt-2 max-w-full rounded-lg bg-white p-3 font-sans text-xs leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap text-slate-700 dark:bg-slate-900 dark:text-slate-300">
                     {question}
                 </pre>
             </details>

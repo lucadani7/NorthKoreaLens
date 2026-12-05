@@ -7,14 +7,9 @@ import { useTranslation } from '@/hooks/use-translation';
 
 /** Layout for the public pages that guests can see: the feed and, later, the map and documentaries. */
 export default function PublicLayout({ children }: { children: ReactNode }) {
-    const { t, locale } = useTranslation();
+    const { t } = useTranslation();
     const layoutRef = useRef<HTMLDivElement>(null);
     const stickyHeaderRef = useRef<HTMLDivElement>(null);
-
-    // The server sets <html lang> on the first load; keep it right after switching language.
-    useEffect(() => {
-        document.documentElement.lang = locale;
-    }, [locale]);
 
     useEffect(() => {
         const layout = layoutRef.current;

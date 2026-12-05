@@ -142,7 +142,7 @@ export default function TodayCard({ today, linkToCalendar = false }: Props) {
                 <div className="mt-3 flex flex-col gap-2">
                     <p>
                         {t(
-                            'Sorry, but nothing important is happening on the Korean Peninsula today. Try again tomorrow.',
+                            'No calendar events are listed for today. Come back tomorrow or consult the full timeline.',
                         )}
                     </p>
                     {next && (

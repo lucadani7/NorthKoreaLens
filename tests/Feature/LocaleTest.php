@@ -53,6 +53,14 @@ class LocaleTest extends TestCase
             );
     }
 
+    public function test_the_document_language_matches_the_saved_interface_language(): void
+    {
+        $this->withCookie('locale', 'ro')
+            ->get(route('home'))
+            ->assertSee('<html lang="ro"', false)
+            ->assertInertia(fn (Assert $page) => $page->where('locale', 'ro'));
+    }
+
     public function test_new_visitors_are_asked_to_choose_with_their_browser_language_suggested(): void
     {
         $this->withHeader('Accept-Language', 'de-DE,de;q=0.9,en;q=0.8')

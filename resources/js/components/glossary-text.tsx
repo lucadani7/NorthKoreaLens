@@ -1,7 +1,10 @@
 import { Link } from '@inertiajs/react';
 import { Fragment } from 'react';
 import type { ReactNode } from 'react';
-import KeepHyphenated from '@/components/keep-hyphenated';
+import {
+    parseInlineText,
+    renderInlineTextRange,
+} from '@/components/inline-markdown';
 import { glossary } from '@/routes';
 
 type Term = App.Data.GlossaryTermData;
@@ -28,17 +31,19 @@ export function findTerm(text: string, term: Term): number {
 export function firstMentions(paragraphs: string[], terms: Term[]): Term[][] {
     const linked = new Set<string>();
 
-    return paragraphs.map((paragraph) =>
-        terms.filter((term) => {
-            if (linked.has(term.key) || findTerm(paragraph, term) === -1) {
+    return paragraphs.map((paragraph) => {
+        const plainText = parseInlineText(paragraph).plainText;
+
+        return terms.filter((term) => {
+            if (linked.has(term.key) || findTerm(plainText, term) === -1) {
                 return false;
             }
 
             linked.add(term.key);
 
             return true;
-        }),
-    );
+        });
+    });
 }
 
 /**
@@ -52,13 +57,14 @@ export default function GlossaryText({
     text: string;
     terms: Term[];
 }) {
+    const parsed = parseInlineText(text);
     const marks = terms
-        .map((term) => ({ term, index: findTerm(text, term) }))
+        .map((term) => ({ term, index: findTerm(parsed.plainText, term) }))
         .filter(({ index }) => index !== -1)
         .sort((a, b) => a.index - b.index);
 
     if (marks.length === 0) {
-        return <KeepHyphenated text={text} />;
+        return <>{renderInlineTextRange(parsed, 0, parsed.plainText.length)}</>;
     }
 
     const parts: ReactNode[] = [];
@@ -73,8 +79,8 @@ export default function GlossaryText({
         const end = index + term.name.length;
 
         parts.push(
-            <Fragment key={`text-${index}`}>
-                <KeepHyphenated text={text.slice(position, index)} />
+            <Fragment key={`text-${position}`}>
+                {renderInlineTextRange(parsed, position, index)}
             </Fragment>,
             <Link
                 key={term.key}
@@ -82,7 +88,7 @@ export default function GlossaryText({
                 title={term.description}
                 className="underline decoration-slate-400 decoration-dotted underline-offset-4 hover:decoration-solid dark:decoration-slate-500"
             >
-                <KeepHyphenated text={text.slice(index, end)} />
+                {renderInlineTextRange(parsed, index, end)}
             </Link>,
         );
         position = end;
@@ -90,7 +96,7 @@ export default function GlossaryText({
 
     parts.push(
         <Fragment key="text-end">
-            <KeepHyphenated text={text.slice(position)} />
+            {renderInlineTextRange(parsed, position, parsed.plainText.length)}
         </Fragment>,
     );
 

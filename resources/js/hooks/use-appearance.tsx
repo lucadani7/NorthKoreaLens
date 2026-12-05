@@ -50,6 +50,9 @@ const applyTheme = (appearance: Appearance): void => {
 
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    if (document.body) {
+        document.body.dataset.theme = isDark ? 'dark' : 'light';
+    }
 };
 
 const subscribe = (callback: () => void) => {

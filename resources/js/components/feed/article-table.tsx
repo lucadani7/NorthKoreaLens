@@ -1,4 +1,4 @@
-import KeepHyphenated from '@/components/keep-hyphenated';
+import InlineMarkdown from '@/components/inline-markdown';
 
 /** A paragraph whose lines all start with "|" is a table, written as in Markdown. */
 export function isTable(paragraph: string): boolean {
@@ -50,7 +50,7 @@ export default function ArticleTable({ text }: { text: string }) {
                                 scope="col"
                                 className={`${CELL} font-semibold text-slate-900 dark:text-slate-100`}
                             >
-                                <KeepHyphenated text={heading} />
+                                <InlineMarkdown text={heading} />
                             </th>
                         ))}
                     </tr>
@@ -68,11 +68,11 @@ export default function ArticleTable({ text }: { text: string }) {
                                         scope="row"
                                         className={`${CELL} font-semibold text-slate-900 dark:text-slate-100`}
                                     >
-                                        <KeepHyphenated text={cell} />
+                                        <InlineMarkdown text={cell} />
                                     </th>
                                 ) : (
                                     <td key={cellIndex} className={CELL}>
-                                        <KeepHyphenated text={cell} />
+                                        <InlineMarkdown text={cell} />
                                     </td>
                                 ),
                             )}
