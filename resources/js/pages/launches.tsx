@@ -249,9 +249,14 @@ export default function Launches({ page, counter, launches }: Props) {
                             </ul>
                             {launch.note !== null && (
                                 <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
-                                    {t('Note (in English): :note', {
-                                        note: launch.note,
-                                    })}
+                                    {locale === 'en' ||
+                                    t(launch.note) !== launch.note
+                                        ? t('Note: :note', {
+                                              note: t(launch.note),
+                                          })
+                                        : t('Note (in English): :note', {
+                                              note: launch.note,
+                                          })}
                                 </p>
                             )}
                             <p className="mt-2 text-sm">
