@@ -238,6 +238,20 @@
             ]
         },
         {
+            "key": "2026-06-25",
+            "launched_on": "2026-06-25",
+            "type": "rocket",
+            "status": "claimed",
+            "notes": "North Korean state media showed tests of an upgraded 240 mm 24-tube rocket launcher, \"special mission\" warheads for tactical ballistic missiles and longer-range 155 mm howitzer shells. Seoul and Washington tracked the projectiles, but the South Korean military did not announce it that day and the defense ministry spoke of it days later. Not counted as a confirmed ballistic launch.",
+            "sources": [
+                {
+                    "name": "The Korea Times (Yonhap)",
+                    "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260629/s-korea-closely-coordinates-with-us-after-belated-disclosure-of-nk-missile-launch",
+                    "role": "media"
+                }
+            ]
+        },
+        {
             "key": "2026-08-06",
             "launched_on": "2026-08-06",
             "launched_at": "2026-08-06T08:02:00Z",
@@ -440,24 +454,42 @@
         {
             "key": "2026-10-29",
             "launched_on": "2026-10-29",
-            "type": "ballistic",
-            "status": "reported",
+            "type": "srbm",
+            "status": "confirmed",
             "landing_area": "east-sea",
-            "notes": "Japan's Defense Ministry said it might be a ballistic missile and that it fell outside its exclusive economic zone; the JCS confirmed a launch. Type not yet confirmed.",
+            "notes": "About ten short-range ballistic missiles (Seoul's count; some reports say around a dozen), fired from the Wonsan area a day after new sanctions on Pyongyang. Seoul and Tokyo reported it; North Korea said nothing at first.",
             "sources": [
                 {
                     "name": "The Korea Herald",
                     "url": "https://mbiz.heraldcorp.com/article/10919108",
                     "role": "media"
+                },
+                {
+                    "name": "Al Jazeera",
+                    "url": "https://www.aljazeera.com/news/2026/10/29/north-korea-fires-missiles-as-row-over-landmine-blast-intensifies",
+                    "role": "media"
+                },
+                {
+                    "name": "Bloomberg",
+                    "url": "https://www.bloomberg.com/news/articles/2026-10-29/north-korea-launches-suspected-ballistic-missile-japan-says",
+                    "role": "media"
+                },
+                {
+                    "name": "France 24",
+                    "url": "https://www.france24.com/en/asia-pacific/20261029-north-korea-launches-around-a-dozen-ballistic-missiles-amid-rising-tensions-with-south-korea",
+                    "role": "media"
                 }
-            ]
+            ],
+            "launched_at": "2026-10-29T03:30:00Z",
+            "launch_site": "Wonsan",
+            "missile_count": 10
         },
         {
             "key": "2026-10-31",
             "launched_on": "2026-10-31",
             "type": "ballistic",
             "status": "confirmed",
-            "notes": "North Korean state media said it fired a tactical ballistic missile with a cluster warhead. The JCS did not announce it at the time and explained afterwards that it had tracked it.",
+            "notes": "One tactical ballistic missile with a cluster-bomb warhead, fired from the Jeongju area toward the East Sea. North Korean state media reported it the next day. The JCS did not announce it at the time; two days later it said it had seen signs beforehand and tracked the whole flight.",
             "sources": [
                 {
                     "name": "The Korea Herald",
@@ -468,8 +500,16 @@
                     "name": "SBS News",
                     "url": "https://news.sbs.co.kr/english/endPagePrintPopup.do?news_id=N1008830195",
                     "role": "media"
+                },
+                {
+                    "name": "Stars and Stripes",
+                    "url": "https://www.stripes.com/theaters/asia_pacific/2026-11-02/north-korea-cluster-bomb-warhead-23335418.html",
+                    "role": "media"
                 }
-            ]
+            ],
+            "launch_site": "Jeongju",
+            "landing_area": "east-sea",
+            "missile_count": 1
         },
         {
             "key": "2026-11-04",
