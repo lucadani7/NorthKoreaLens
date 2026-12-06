@@ -4,7 +4,9 @@ import PostCard from '@/components/feed/post-card';
 import LaunchCounter from '@/components/launches/launch-counter';
 import TopicFilter from '@/components/feed/topic-filter';
 import SectionsLayout from '@/components/sections-layout';
+import { useSectionGroupNames } from '@/hooks/use-section-group-names';
 import { useTranslation } from '@/hooks/use-translation';
+import { groupKeyOf } from '@/lib/section-groups';
 import { cn } from '@/lib/utils';
 import { warningBox } from '@/lib/warning-colors';
 
@@ -13,6 +15,7 @@ type Props = {
     pagination: App.Data.PaginationData;
     categories: App.Data.CategoryData[];
     activeCategory: string | null;
+    activeSource?: string | null;
     /** Topics with published posts in this section; empty outside a section. */
     topics: App.Data.TopicData[];
     activeTopic: string | null;
@@ -78,6 +81,9 @@ export default function Feed({
     const { t } = useTranslation();
     const { launchCounter } = usePage().props;
     // The Missiles and nuclear program section holds the launch log, as a tag next to its topics.
+    const groupNames = useSectionGroupNames();
+    const activeGroup = groupKeyOf(activeCategory);
+    const activeGroupName = activeGroup ? groupNames[activeGroup] : null;
     const hasLaunchLog = activeCategory === 'missiles-nuclear-program';
     const current = categories.find(
         (category) => category.slug === activeCategory,
@@ -93,9 +99,16 @@ export default function Feed({
 
             <SectionsLayout active={activeCategory}>
                 {/* On phones the sections are in the header menu; the current one is named here. */}
-                <h1 className="font-display text-2xl font-bold lg:hidden">
-                    {current?.name}
-                </h1>
+                <div className="lg:hidden">
+                    {activeGroupName && (
+                        <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
+                            {activeGroupName} <span aria-hidden="true">›</span>
+                        </p>
+                    )}
+                    <h1 className="font-display text-2xl font-bold">
+                        {current?.name}
+                    </h1>
+                </div>
 
                 <section
                     aria-label={t('Feed')}

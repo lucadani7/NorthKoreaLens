@@ -7,7 +7,7 @@ import {
     updates,
 } from '@/routes';
 
-/** Pages about NK Lens, in the header (and the phone menu) on every public page. */
+/** Pages about NK Lens: the "About NK Lens" tab of the ribbon of sections, and the footer of every public page. */
 export const SITE_LINKS = [
     { title: 'Who we are', href: about() },
     { title: 'Team', href: team() },

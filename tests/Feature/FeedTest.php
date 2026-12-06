@@ -122,6 +122,24 @@ class FeedTest extends TestCase
             );
     }
 
+    public function test_one_state_media_outlet_is_a_subsection_of_propaganda(): void
+    {
+        $rodong = Source::factory()->stateMedia()->create(['slug' => 'rodong-sinmun']);
+        $other = Source::factory()->stateMedia()->create(['slug' => 'another-outlet']);
+        $fromRodong = Post::factory()->for($this->category('news'))->for($rodong)->create();
+        Post::factory()->for($this->category('news'))->for($other)->create();
+
+        $this->get(route('home', ['category' => 'propaganda', 'source' => 'rodong-sinmun']))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('posts', 1)
+                ->where('posts.0.id', $fromRodong->id)
+                ->where('activeSource', 'rodong-sinmun')
+            );
+
+        $this->get(route('home', ['category' => 'propaganda', 'source' => 'nobody']))->assertNotFound();
+        $this->get(route('home', ['category' => 'analysis', 'source' => 'rodong-sinmun']))->assertNotFound();
+    }
+
     public function test_unpublished_posts_are_hidden(): void
     {
         Post::factory()->unpublished()->for($this->category('news'))->create();

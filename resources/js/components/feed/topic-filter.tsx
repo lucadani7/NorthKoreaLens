@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { useTranslation } from '@/hooks/use-translation';
 import { isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
-import { DEFAULT_SECTION } from '@/components/feed/category-nav';
+import { DEFAULT_SECTION } from '@/lib/section-groups';
 import { home, launches } from '@/routes';
 
 type Props = {

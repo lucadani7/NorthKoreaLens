@@ -17,13 +17,14 @@ import {
 } from '@/components/ui/sheet';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useTranslation } from '@/hooks/use-translation';
+import { ribbonButton } from '@/lib/ribbon-styles';
 import { cn } from '@/lib/utils';
 import { update as updateLocale } from '@/routes/locale';
 
 type Props = {
     className?: string;
-    /** "header" for the blue site header, "plain" for light or dark page backgrounds. */
-    variant?: 'header' | 'plain';
+    /** "header" for the blue site header, "plain" for light or dark page backgrounds, "ribbon" for a large button in the ribbon of sections. */
+    variant?: 'header' | 'plain' | 'ribbon';
     /** Below 640 px, show the language code (EN, RO…) instead of its name. */
     compact?: boolean;
 };
@@ -57,33 +58,44 @@ export default function LanguagePicker({
         }
     };
 
-    const trigger = (
-        <button
-            type="button"
-            className={cn(
-                'flex h-11 cursor-pointer items-center gap-2 rounded-full pr-3 pl-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none',
-                variant === 'header'
-                    ? 'bg-white/15 text-white hover:bg-white/25 focus-visible:ring-white'
-                    : 'border border-border text-foreground hover:bg-muted focus-visible:ring-ring',
-                className,
-            )}
-        >
-            <Globe aria-hidden="true" className="size-4" />
-            <span className="sr-only">{t('Language')}:</span>
-            <span
-                lang={current?.code}
-                className={cn(compact && 'hidden sm:inline')}
+    const trigger =
+        variant === 'ribbon' ? (
+            <button type="button" className={ribbonButton(false)}>
+                <Globe
+                    aria-hidden="true"
+                    strokeWidth={1.5}
+                    className="size-8 shrink-0 text-nk-blue dark:text-sky-300"
+                />
+                <span className="sr-only">{t('Language')}:</span>
+                <span lang={current?.code}>{current?.name}</span>
+            </button>
+        ) : (
+            <button
+                type="button"
+                className={cn(
+                    'flex h-11 cursor-pointer items-center gap-2 rounded-full pr-3 pl-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                    variant === 'header'
+                        ? 'bg-white/15 text-white hover:bg-white/25 focus-visible:ring-white'
+                        : 'border border-border text-foreground hover:bg-muted focus-visible:ring-ring',
+                    className,
+                )}
             >
-                {current?.name}
-            </span>
-            {compact && (
-                <span aria-hidden="true" className="uppercase sm:hidden">
-                    {current?.code}
+                <Globe aria-hidden="true" className="size-4" />
+                <span className="sr-only">{t('Language')}:</span>
+                <span
+                    lang={current?.code}
+                    className={cn(compact && 'hidden sm:inline')}
+                >
+                    {current?.name}
                 </span>
-            )}
-            <ChevronDown aria-hidden="true" className="size-4 opacity-70" />
-        </button>
-    );
+                {compact && (
+                    <span aria-hidden="true" className="uppercase sm:hidden">
+                        {current?.code}
+                    </span>
+                )}
+                <ChevronDown aria-hidden="true" className="size-4 opacity-70" />
+            </button>
+        );
 
     if (isMobile) {
         return (

@@ -8,8 +8,10 @@ use App\Data\CategoryData;
 use App\Data\PaginationData;
 use App\Data\PostData;
 use App\Data\TopicData;
+use App\Enums\SourceType;
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\Source;
 use App\Models\Topic;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,12 +53,21 @@ class FeedController extends Controller
 
         abort_if($topicSlug !== null && $topic === null, 404);
 
+        // Inside Propaganda, one outlet (e.g. Rodong Sinmun) is a subsection of its own.
+        $sourceSlug = $request->string('source')->toString() ?: null;
+
+        abort_if($sourceSlug !== null && (
+            ! $category->isPropaganda()
+            || ! Source::where('slug', $sourceSlug)->where('type', SourceType::StateMedia)->exists()
+        ), 404);
+
         $locale = app()->getLocale();
 
         $posts = Post::feed()
             ->with(['source', 'category', 'topics', 'translations' => fn ($query) => $query->where('locale', $locale)])
             ->when($topic, fn ($query) => $query->whereHas('topics', fn ($q) => $q->whereKey($topic?->id)))
             ->when($category->isPropaganda(), fn ($query) => $query->propaganda())
+            ->when($sourceSlug, fn ($query, string $slug) => $query->whereHas('source', fn ($q) => $q->where('slug', $slug)))
             ->when(! $category->isPropaganda(), fn ($query) => $query->whereBelongsTo($category))
             ->paginate(self::PER_PAGE)
             ->withQueryString();
@@ -72,6 +83,7 @@ class FeedController extends Controller
                 ->orderBy('sort_order')
                 ->get()),
             'activeTopic' => $topic?->slug,
+            'activeSource' => $sourceSlug,
             // Server time, so relative dates render the same on the server and in the browser.
             'now' => now()->toIso8601String(),
             // "Today in the Intercorean Calendar", on the first page of the home page only.
