@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useRef } from 'react';
 import DisclaimerBanner from '@/components/disclaimer-banner';
 import LanguageWelcome from '@/components/language-welcome';
+import NkAlertWatcher from '@/components/nk-alert-watcher';
 import SiteHeader from '@/components/site-header';
 import { useTranslation } from '@/hooks/use-translation';
 
@@ -41,6 +42,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             <div ref={stickyHeaderRef} className="sticky top-0 z-40">
                 <SiteHeader />
                 <DisclaimerBanner />
+                <NkAlertWatcher />
             </div>
             <LanguageWelcome />
 

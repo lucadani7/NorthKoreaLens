@@ -3,19 +3,26 @@ import { useTranslation } from '@/hooks/use-translation';
 import { isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
 import { DEFAULT_SECTION } from '@/components/feed/category-nav';
-import { home } from '@/routes';
+import { home, launches } from '@/routes';
 
 type Props = {
     category: string;
     topics: App.Data.TopicData[];
     active: string | null;
+    /** The launch log is a tag of the Missiles and nuclear program section: shown, or shown and selected. */
+    launchLog?: 'link' | 'selected';
 };
 
 const chip =
     'flex min-h-10 items-center rounded-full border px-4 text-sm whitespace-nowrap transition-colors';
 
 /** The themes of a section (e.g. Curiosities: History, Leaders…) as chips that filter the feed. */
-export default function TopicFilter({ category, topics, active }: Props) {
+export default function TopicFilter({
+    category,
+    topics,
+    active,
+    launchLog,
+}: Props) {
     const { t } = useTranslation();
 
     const style = (selected: boolean) =>
@@ -36,9 +43,13 @@ export default function TopicFilter({ category, topics, active }: Props) {
                         ? home()
                         : home({ query: { category } })
                 }
-                aria-current={active === null ? 'page' : undefined}
+                aria-current={
+                    active === null && launchLog !== 'selected'
+                        ? 'page'
+                        : undefined
+                }
                 preserveScroll
-                className={style(active === null)}
+                className={style(active === null && launchLog !== 'selected')}
             >
                 {t('All')}
             </Link>
@@ -58,6 +69,15 @@ export default function TopicFilter({ category, topics, active }: Props) {
                     {topic.name}
                 </Link>
             ))}
+            {launchLog && (
+                <Link
+                    href={launches()}
+                    aria-current={launchLog === 'selected' ? 'page' : undefined}
+                    className={style(launchLog === 'selected')}
+                >
+                    {t('Missile launch log')}
+                </Link>
+            )}
         </nav>
     );
 }

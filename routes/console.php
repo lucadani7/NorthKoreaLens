@@ -16,3 +16,6 @@ Schedule::command('posts:unspin')->dailyAt('04:17')->withoutOverlapping();
 
 // Propose black market prices from new Daily NK market reports; a person accepts them in the admin panel.
 Schedule::command('market-prices:scan')->dailyAt('05:23')->withoutOverlapping();
+
+// Read the news feeds (Yonhap, NHK) and the USGS earthquake feed for missile launches, every minute.
+Schedule::command('nk-alert:scan')->everyMinute()->withoutOverlapping();

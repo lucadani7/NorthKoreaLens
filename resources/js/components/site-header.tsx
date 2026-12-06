@@ -25,7 +25,7 @@ import { useAppearance } from '@/hooks/use-appearance';
 import { useTranslation } from '@/hooks/use-translation';
 import { SITE_LINKS } from '@/lib/site-links';
 import { cn } from '@/lib/utils';
-import { dashboard, home, login, register, search } from '@/routes';
+import { dashboard, home, launches, login, register, search } from '@/routes';
 
 /** Thin stripe that recalls the flag without copying it. */
 function FlagStripe() {
@@ -36,6 +36,29 @@ function FlagStripe() {
             <div className="h-1 bg-white" />
             <div className="h-0.5 bg-nk-blue" />
         </div>
+    );
+}
+
+/** "36 days since the last confirmed ballistic missile", linking to the launch log. */
+function LaunchBadge({ onNavigate }: { onNavigate?: () => void }) {
+    const { launchCounter } = usePage().props;
+    const { t } = useTranslation();
+
+    if (launchCounter.days === null) {
+        return null;
+    }
+
+    return (
+        <Link
+            href={launches()}
+            onClick={onNavigate}
+            className="flex min-h-9 items-center gap-2 rounded-full border border-white/40 px-3 text-sm text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white max-lg:min-h-11 max-lg:border-border max-lg:text-foreground max-lg:hover:bg-muted"
+        >
+            <span className="font-display text-base font-bold tabular-nums">
+                {launchCounter.days}
+            </span>
+            <span>{t('Days since the last confirmed ballistic missile')}</span>
+        </Link>
     );
 }
 
@@ -193,6 +216,10 @@ function MobileMenu() {
                     ))}
                 </nav>
 
+                <div className="grid border-t border-border px-5 py-3">
+                    <LaunchBadge onNavigate={() => setOpen(false)} />
+                </div>
+
                 <div className="grid gap-2 border-t border-border px-5 py-4 text-sm">
                     <AccountLinks stacked onNavigate={() => setOpen(false)} />
                 </div>
@@ -299,6 +326,9 @@ export default function SiteHeader() {
                         {t(title)}
                     </Link>
                 ))}
+                <div className="ml-auto">
+                    <LaunchBadge />
+                </div>
             </nav>
             <FlagStripe />
         </header>

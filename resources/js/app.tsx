@@ -6,6 +6,11 @@ import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import PublicLayout from '@/layouts/public-layout';
 import SettingsLayout from '@/layouts/settings/layout';
+import { configureEcho } from '@laravel/echo-react';
+
+configureEcho({
+    broadcaster: 'reverb',
+});
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
@@ -32,6 +37,7 @@ void createInertiaApp({
             case name === 'glossary':
             case name === 'calendar':
             case name === 'market-prices':
+            case name === 'launches':
                 return PublicLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;

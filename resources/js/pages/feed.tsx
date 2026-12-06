@@ -1,6 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import TodayCard from '@/components/calendar/today-card';
 import PostCard from '@/components/feed/post-card';
+import LaunchCounter from '@/components/launches/launch-counter';
 import TopicFilter from '@/components/feed/topic-filter';
 import SectionsLayout from '@/components/sections-layout';
 import { useTranslation } from '@/hooks/use-translation';
@@ -33,6 +34,13 @@ const SECTION_NOTES: Record<string, SectionNote> = {
     'korea-now': {
         paragraphs: [
             'Videos about North Korea from KOREA NOW, the English YouTube channel of the South Korean news agency Yonhap. We check the channel every day; videos about other subjects are left out.',
+        ],
+    },
+    'missiles-nuclear-program': {
+        paragraphs: [
+            'This section follows North Korea’s missile and nuclear programs: news and analysis, plus a log of the launches. The log gives the military term first and then says in plain words what it means.',
+            'How the log is built: a launch counts as confirmed only when an official source (the South Korean Joint Chiefs of Staff or the Japanese Ministry of Defense) or two different news outlets report it. Every entry links its sources. Claims made only by North Korean state media are marked as claims, and we publish no total of our own.',
+            'In the log you can turn on NK Alert, an optional alarm sound that plays when a ballistic missile launch is confirmed. It is off by default and is not an official warning.',
         ],
     },
     'travel-vlogs': {
@@ -68,6 +76,9 @@ export default function Feed({
     // The server's clock keeps relative times identical in the SSR HTML and after hydration.
     const now = new Date(serverNow);
     const { t } = useTranslation();
+    const { launchCounter } = usePage().props;
+    // The Missiles and nuclear program section holds the launch log, as a tag next to its topics.
+    const hasLaunchLog = activeCategory === 'missiles-nuclear-program';
     const current = categories.find(
         (category) => category.slug === activeCategory,
     );
@@ -110,11 +121,16 @@ export default function Feed({
                         <TodayCard today={calendarToday} linkToCalendar />
                     )}
 
-                    {activeCategory && topics.length > 0 && (
+                    {hasLaunchLog && activeTopic === null && (
+                        <LaunchCounter counter={launchCounter} linkToLog />
+                    )}
+
+                    {activeCategory && (topics.length > 0 || hasLaunchLog) && (
                         <TopicFilter
                             category={activeCategory}
                             topics={topics}
                             active={activeTopic}
+                            launchLog={hasLaunchLog ? 'link' : undefined}
                         />
                     )}
 

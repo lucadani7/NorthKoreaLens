@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Data\CategoryData;
+use App\Data\LaunchCounterData;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -47,6 +48,8 @@ class HandleInertiaRequests extends Middleware
             'translations' => fn () => app('translator')->getLoader()->load(app()->getLocale(), '*', '*'),
             // Feed sections for the phone menu, which is on every public page.
             'sections' => fn () => CategoryData::collect(Category::orderBy('sort_order')->get()),
+            // "Days since the last confirmed ballistic missile", in the header of every public page.
+            'launchCounter' => fn () => LaunchCounterData::current(),
             'auth' => [
                 'user' => $request->user(),
             ],

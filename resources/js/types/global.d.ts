@@ -20,6 +20,7 @@ declare module '@inertiajs/core' {
             };
             translations: Record<string, string>;
             sections: App.Data.CategoryData[];
+            launchCounter: App.Data.LaunchCounterData;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

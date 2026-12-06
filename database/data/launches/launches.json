@@ -1,0 +1,495 @@
+{
+    "launches": [
+        {
+            "key": "2026-01-04",
+            "launched_on": "2026-01-04",
+            "launched_at": "2026-01-03T22:54:00Z",
+            "type": "ballistic",
+            "status": "confirmed",
+            "landing_area": "east-sea",
+            "distance_km": 900,
+            "altitude_km": 50,
+            "notes": "Multiple ballistic missiles. Japan gave the first launch time as 7:54 a.m.; North Korean state media said they were hypersonic missiles.",
+            "sources": [
+                {
+                    "name": "Japan Ministry of Defense",
+                    "url": "https://www.mod.go.jp/en/article/2026/01/aa5e30c854760e9da8444434a4ffd1c0ab2c843f.html",
+                    "role": "official"
+                },
+                {
+                    "name": "Korea Times",
+                    "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260104/n-korea-fires-multiple-ballistic-missiles-toward-east-sea-jcs",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-01-27",
+            "launched_on": "2026-01-27",
+            "launched_at": "2026-01-27T06:54:00Z",
+            "type": "srbm",
+            "status": "confirmed",
+            "landing_area": "east-sea",
+            "missile_count": 2,
+            "distance_km": 350,
+            "altitude_km": 80,
+            "notes": "Two ballistic missiles from the west coast, at 15:54 and 16:02 Japan time (350 and 340 km). North Korean state media called it a test of an upgraded large-caliber rocket launcher.",
+            "sources": [
+                {
+                    "name": "Japan Ministry of Defense",
+                    "url": "https://www.mod.go.jp/j/press/news/2026/01/27c.html",
+                    "role": "official"
+                },
+                {
+                    "name": "Asiae",
+                    "url": "https://view.asiae.co.kr/en/article/2026012718152190357",
+                    "role": "media"
+                },
+                {
+                    "name": "USNI News",
+                    "url": "https://news.usni.org/2026/01/28/north-korea-strikes-maritime-target-during-multiple-rocket-launcher-system-test-fire",
+                    "role": "claim"
+                }
+            ]
+        },
+        {
+            "key": "2026-03-04",
+            "launched_on": "2026-03-04",
+            "type": "cruise",
+            "status": "claimed",
+            "notes": "Strategic cruise missiles fired from the destroyer Choe Hyon, shown by North Korean state media.",
+            "sources": [
+                {
+                    "name": "Jiji Press",
+                    "url": "https://english.adnkronos.com/2026/03/14/n-korea-fires-10-ballistic-missiles-into-sea-of-japan/",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-03-10",
+            "launched_on": "2026-03-10",
+            "type": "cruise",
+            "status": "claimed",
+            "notes": "Strategic cruise missile test from the destroyer Choe Hyon, shown by North Korean state media.",
+            "sources": [
+                {
+                    "name": "Jiji Press",
+                    "url": "https://english.adnkronos.com/2026/03/14/n-korea-fires-10-ballistic-missiles-into-sea-of-japan/",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-03-14",
+            "launched_on": "2026-03-14",
+            "launched_at": "2026-03-14T04:20:00Z",
+            "type": "srbm",
+            "status": "confirmed",
+            "launch_site": "Sunan",
+            "landing_area": "east-sea",
+            "missile_count": 10,
+            "distance_km": 340,
+            "altitude_km": 80,
+            "notes": "About 10 missiles from the 600 mm KN-25 rocket launcher, which the sources count as short-range ballistic missiles. Third ballistic launch of the year, according to the JCS.",
+            "sources": [
+                {
+                    "name": "Al Jazeera",
+                    "url": "https://www.aljazeera.com/amp/news/2026/3/14/north-korea-fires-ballistic-missiles-as-us-south-korea-hold-military-drills",
+                    "role": "media"
+                },
+                {
+                    "name": "Jiji Press",
+                    "url": "https://english.adnkronos.com/2026/03/14/n-korea-fires-10-ballistic-missiles-into-sea-of-japan/",
+                    "role": "media"
+                },
+                {
+                    "name": "USNI News",
+                    "url": "https://news.usni.org/2026/03/16/north-korea-fires-10-missiles-over-sea-of-japan-in-latest-multiple-rocket-launcher-system-test",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-04-07",
+            "launched_on": "2026-04-07",
+            "type": "ballistic",
+            "status": "confirmed",
+            "launch_site": "Pyongyang area",
+            "excluded_from_counter": true,
+            "notes": "A launch that failed or flew abnormally shortly after takeoff, so it does not count.",
+            "sources": [
+                {
+                    "name": "USNI News",
+                    "url": "https://news.usni.org/?p=121824",
+                    "role": "media"
+                },
+                {
+                    "name": "38 North",
+                    "url": "https://www.38north.org/2026/04/cluster-warhead-tests-underscore-the-important-conventional-role-of-north-koreas-srbms/",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-04-08-morning",
+            "launched_on": "2026-04-08",
+            "type": "srbm",
+            "status": "confirmed",
+            "launch_site": "Wonsan",
+            "landing_area": "east-sea",
+            "distance_km": 240,
+            "notes": "Several missiles in the morning, about 240 km. North Korean state media said they tested a cluster-bomb warhead.",
+            "sources": [
+                {
+                    "name": "38 North",
+                    "url": "https://www.38north.org/2026/04/cluster-warhead-tests-underscore-the-important-conventional-role-of-north-koreas-srbms/",
+                    "role": "media"
+                },
+                {
+                    "name": "USNI News",
+                    "url": "https://news.usni.org/?p=121824",
+                    "role": "media"
+                },
+                {
+                    "name": "NPR",
+                    "url": "https://www.npr.org/2026/04/09/g-s1-116848/north-korea-says-its-latest-weapons-tests-included-missiles-with-cluster-bomb-warheads",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-04-08-afternoon",
+            "launched_on": "2026-04-08",
+            "type": "srbm",
+            "status": "confirmed",
+            "landing_area": "east-sea",
+            "missile_count": 1,
+            "distance_km": 700,
+            "notes": "One missile in the afternoon, at least 700 km, possibly on an irregular path.",
+            "sources": [
+                {
+                    "name": "38 North",
+                    "url": "https://www.38north.org/2026/04/cluster-warhead-tests-underscore-the-important-conventional-role-of-north-koreas-srbms/",
+                    "role": "media"
+                },
+                {
+                    "name": "USNI News",
+                    "url": "https://news.usni.org/?p=121824",
+                    "role": "media"
+                },
+                {
+                    "name": "NPR",
+                    "url": "https://www.npr.org/2026/04/09/g-s1-116848/north-korea-says-its-latest-weapons-tests-included-missiles-with-cluster-bomb-warheads",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-04-19",
+            "launched_on": "2026-04-19",
+            "launched_at": "2026-04-18T21:10:00Z",
+            "type": "srbm",
+            "status": "confirmed",
+            "launch_site": "Sinpo",
+            "landing_area": "east-sea",
+            "missile_count": 5,
+            "distance_km": 140,
+            "notes": "Five tactical ballistic missiles. North Korean state media said they tested a cluster-bomb warhead.",
+            "sources": [
+                {
+                    "name": "Japan Ministry of Defense",
+                    "url": "https://www.mod.go.jp/j/press/news/2026/04/19b.pdf",
+                    "role": "official"
+                },
+                {
+                    "name": "Anadolu Agency",
+                    "url": "https://aa.com.tr/en/world/north-korea-tests-cluster-bomb-in-multiple-short-range-ballistic-missile-launches/3911689",
+                    "role": "media"
+                },
+                {
+                    "name": "USNI News",
+                    "url": "https://news.usni.org/2026/04/24/north-korea-test-launches-short-range-ballistic-missiles-with-cluster-munitions",
+                    "role": "claim"
+                }
+            ]
+        },
+        {
+            "key": "2026-05-26",
+            "launched_on": "2026-05-26",
+            "launched_at": "2026-05-26T04:00:00Z",
+            "type": "crbm",
+            "status": "confirmed",
+            "launch_site": "Jongju",
+            "landing_area": "yellow-sea",
+            "distance_km": 80,
+            "notes": "Several projectiles including at least one close-range ballistic missile, toward the Yellow Sea.",
+            "sources": [
+                {
+                    "name": "Dawn (Reuters)",
+                    "url": "https://www.dawn.com/news/2003214",
+                    "role": "media"
+                },
+                {
+                    "name": "The Korea Herald",
+                    "url": "https://www.koreaherald.com/article/10756613",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-08-06",
+            "launched_on": "2026-08-06",
+            "launched_at": "2026-08-06T08:02:00Z",
+            "type": "srbm",
+            "status": "confirmed",
+            "landing_area": "east-sea",
+            "notes": "Short-range ballistic missile, launched at about 5:02 p.m. Japan time.",
+            "sources": [
+                {
+                    "name": "Japan Ministry of Defense",
+                    "url": "https://www.mod.go.jp/en/article/2026/08/66ad3d1c3e67ad34cab855333d606488fc98be8b.html",
+                    "role": "official"
+                },
+                {
+                    "name": "UPI",
+                    "url": "https://www.upi.com/Top_News/World-News/2026/08/06/North-Korea-fired-short-range-ballistic-missile-east-sea/2161786011032/",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-08-12",
+            "launched_on": "2026-08-12",
+            "launched_at": "2026-08-11T21:00:00Z",
+            "type": "ballistic",
+            "status": "confirmed",
+            "launch_site": "Wonsan",
+            "landing_area": "east-sea",
+            "distance_km": 700,
+            "notes": "Launched at about 6 a.m.; the JCS said the missile flew more than 700 km.",
+            "sources": [
+                {
+                    "name": "The Korea Herald",
+                    "url": "https://mbiz.heraldcorp.com/article/10838163",
+                    "role": "media"
+                },
+                {
+                    "name": "Korea Times",
+                    "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260812/n-korea-fires-unidentified-projectile-eastward-s-korean-military",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-08-20",
+            "launched_on": "2026-08-20",
+            "launched_at": "2026-08-20T08:04:00Z",
+            "type": "srbm",
+            "status": "confirmed",
+            "launch_site": "Pyongyang area",
+            "landing_area": "east-sea",
+            "missile_count": 10,
+            "distance_km": 320,
+            "altitude_km": 90,
+            "notes": "About 10 short-range ballistic missiles at about 5:04 p.m.",
+            "sources": [
+                {
+                    "name": "Japan Ministry of Defense",
+                    "url": "https://www.mod.go.jp/j/press/news/2026/08/20d.html",
+                    "role": "official"
+                },
+                {
+                    "name": "The Korea Herald",
+                    "url": "https://mbiz.heraldcorp.com/article/10847262",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-09-12",
+            "launched_on": "2026-09-12",
+            "launched_at": "2026-09-11T20:20:00Z",
+            "type": "srbm",
+            "status": "confirmed",
+            "launch_site": "Wonsan",
+            "landing_area": "east-sea",
+            "distance_km": 250,
+            "notes": "Several short-range ballistic missiles at about 5:20 a.m., after the Freedom Edge exercise.",
+            "sources": [
+                {
+                    "name": "Al Jazeera",
+                    "url": "https://aljazeera.com/news/2026/9/12/north-korea-fires-ballistic-missiles-off-eastern-coast-seoul-says",
+                    "role": "media"
+                },
+                {
+                    "name": "Korea Times",
+                    "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260912/n-korea-fires-multiple-ballistic-missiles-toward-east-sea-jcs",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-09-20-afternoon",
+            "launched_on": "2026-09-20",
+            "launched_at": "2026-09-20T06:00:00Z",
+            "type": "srbm",
+            "status": "confirmed",
+            "launch_site": "Wonsan",
+            "landing_area": "east-sea",
+            "distance_km": 440,
+            "altitude_km": 60,
+            "notes": "First launch of the day, at about 3 p.m.",
+            "sources": [
+                {
+                    "name": "Japan Ministry of Defense",
+                    "url": "https://www.mod.go.jp/j/press/news/2026/09/20e.pdf",
+                    "role": "official"
+                },
+                {
+                    "name": "The Korea Herald",
+                    "url": "https://mbiz.heraldcorp.com/article/10879665",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-09-20-evening",
+            "launched_on": "2026-09-20",
+            "launched_at": "2026-09-20T08:54:00Z",
+            "type": "srbm",
+            "status": "confirmed",
+            "landing_area": "east-sea",
+            "distance_km": 590,
+            "altitude_km": 70,
+            "notes": "Second launch of the day, at about 5:54 p.m.",
+            "sources": [
+                {
+                    "name": "Japan Ministry of Defense",
+                    "url": "https://www.mod.go.jp/j/press/news/2026/09/20i.pdf",
+                    "role": "official"
+                }
+            ]
+        },
+        {
+            "key": "2026-10-03",
+            "launched_on": "2026-10-03",
+            "launched_at": "2026-10-02T21:30:00Z",
+            "type": "ballistic",
+            "status": "confirmed",
+            "launch_site": "Wonsan",
+            "landing_area": "east-sea",
+            "missile_count": 1,
+            "distance_km": 700,
+            "notes": "South Korea measured more than 700 km and Japan about 680 km; North Korean state media claimed a hypersonic intermediate-range missile that flew about 1,000 km.",
+            "sources": [
+                {
+                    "name": "Korea Times",
+                    "url": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261003/n-korea-fires-ballistic-missile-toward-east-sea-amid-tensions-over-dmz-blast",
+                    "role": "media"
+                },
+                {
+                    "name": "Arms Control Association",
+                    "url": "https://www.armscontrol.org/act/2026-11/news/north-korea-and-south-korea-launch-missiles-amid-tensions",
+                    "role": "media"
+                },
+                {
+                    "name": "Euronews",
+                    "url": "https://www.euronews.com/2026/10/04/north-korea-fires-intermediate-range-missile-claiming-evasive-flight-and-ai-features",
+                    "role": "claim"
+                }
+            ]
+        },
+        {
+            "key": "2026-10-12",
+            "launched_on": "2026-10-12",
+            "launched_at": "2026-10-12T00:20:00Z",
+            "type": "ballistic",
+            "status": "confirmed",
+            "launch_site": "Pyongyang area",
+            "landing_area": "east-sea",
+            "distance_km": 900,
+            "notes": "Several ballistic missiles of different types at about 9:20 a.m.; one flew more than 900 km.",
+            "sources": [
+                {
+                    "name": "Reuters (Tribune)",
+                    "url": "https://tribune.com.pk/story/2634549/n-korea-fires-missiles-days-after-south-koreas-hypersonic-test",
+                    "role": "media"
+                },
+                {
+                    "name": "Al Jazeera",
+                    "url": "https://www.aljazeera.com/news/2026/10/12/north-korea-fires-multiple-ballistic-missiles-towards-the-sea",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-10-14",
+            "launched_on": "2026-10-14",
+            "type": "cruise",
+            "status": "claimed",
+            "notes": "Two types of cruise missiles launched from a submarine, according to North Korean state media; the launch platform is not confirmed.",
+            "sources": [
+                {
+                    "name": "Arms Control Association",
+                    "url": "https://www.armscontrol.org/act/2026-11/news/north-korea-and-south-korea-launch-missiles-amid-tensions",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-10-29",
+            "launched_on": "2026-10-29",
+            "type": "ballistic",
+            "status": "reported",
+            "landing_area": "east-sea",
+            "notes": "Japan's Defense Ministry said it might be a ballistic missile and that it fell outside its exclusive economic zone; the JCS confirmed a launch. Type not yet confirmed.",
+            "sources": [
+                {
+                    "name": "The Korea Herald",
+                    "url": "https://mbiz.heraldcorp.com/article/10919108",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-10-31",
+            "launched_on": "2026-10-31",
+            "type": "ballistic",
+            "status": "confirmed",
+            "notes": "North Korean state media said it fired a tactical ballistic missile with a cluster warhead. The JCS did not announce it at the time and explained afterwards that it had tracked it.",
+            "sources": [
+                {
+                    "name": "The Korea Herald",
+                    "url": "https://mbiz.heraldcorp.com/article/10922753",
+                    "role": "media"
+                },
+                {
+                    "name": "SBS News",
+                    "url": "https://news.sbs.co.kr/english/endPagePrintPopup.do?news_id=N1008830195",
+                    "role": "media"
+                }
+            ]
+        },
+        {
+            "key": "2026-11-04",
+            "launched_on": "2026-11-04",
+            "type": "unidentified",
+            "status": "claimed",
+            "landing_area": "east-sea",
+            "notes": "The JCS spoke of missiles, not ballistic missiles. North Korean state media said it tested a new air-defense missile system. It does not count as a ballistic launch.",
+            "sources": [
+                {
+                    "name": "SBS News",
+                    "url": "https://news.sbs.co.kr/english/endPagePrintPopup.do?news_id=N1008830231",
+                    "role": "media"
+                },
+                {
+                    "name": "Stars and Stripes",
+                    "url": "https://www.stripes.com/theaters/asia_pacific/2026-11-05/north-korea-missile-technology-diplomacy-23369224.html",
+                    "role": "claim"
+                }
+            ]
+        }
+    ]
+}

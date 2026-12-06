@@ -24,6 +24,9 @@ class Category extends Model
 
     public const SOCIETY_CULTURE = 'society-culture';
 
+    /** The section of the launch log, which is a tag next to its topics. */
+    public const MISSILES_NUCLEAR = 'missiles-nuclear-program';
+
     /** Old sections now served by the society-and-culture section. */
     public const MERGED_SECTION_SLUGS = [
         'education-research',

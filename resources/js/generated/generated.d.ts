@@ -52,6 +52,31 @@ avoid: string[],
 description: string,
 sources: string[],
 };
+export type LaunchCounterData = {
+days: number | null,
+lastBallisticOn: string | null,
+lastAnyOn: string | null,
+};
+export type LaunchData = {
+key: string,
+launchedOn: string,
+launchedAt: string | null,
+type: string,
+status: string,
+launchSite: string | null,
+landingArea: string | null,
+missileCount: number | null,
+distanceKm: number | null,
+altitudeKm: number | null,
+counted: boolean,
+note: string | null,
+sources: App.Data.LaunchSourceData[],
+};
+export type LaunchSourceData = {
+name: string,
+url: string,
+role: string,
+};
 export type MarketItemData = {
 key: string,
 name: string,

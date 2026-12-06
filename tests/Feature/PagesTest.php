@@ -105,7 +105,7 @@ class PagesTest extends TestCase
 
     public function test_every_page_exists_in_every_interface_language(): void
     {
-        foreach (['about', 'team', 'editorial-policy', 'how-to-help', 'sources', 'glossary', 'calendar', 'market-prices', 'updates'] as $slug) {
+        foreach (['about', 'team', 'editorial-policy', 'how-to-help', 'sources', 'glossary', 'calendar', 'market-prices', 'launches', 'updates'] as $slug) {
             $english = PageData::load($slug, 'en');
             $this->assertNotNull($english);
 

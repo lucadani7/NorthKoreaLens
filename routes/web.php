@@ -3,8 +3,10 @@
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GlossaryController;
+use App\Http\Controllers\LaunchesController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MarketPricesController;
+use App\Http\Controllers\NkAlertController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\SearchController;
@@ -26,6 +28,8 @@ Route::get('sources', SourcesController::class)->name('sources');
 Route::get('glossary', GlossaryController::class)->name('glossary');
 Route::get('calendar', CalendarController::class)->name('calendar');
 Route::get('market-prices', MarketPricesController::class)->name('market-prices');
+Route::get('launches', LaunchesController::class)->name('launches');
+Route::get('nk-alert/latest', NkAlertController::class)->name('nk-alert.latest');
 Route::get('team', TeamController::class)->name('team');
 
 Route::middleware(['auth', 'verified'])->group(function () {
