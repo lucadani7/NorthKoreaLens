@@ -12,7 +12,6 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet';
 import { useTranslation } from '@/hooks/use-translation';
-import { cn } from '@/lib/utils';
 import { calendar, glossary, home, marketPrices, search } from '@/routes';
 
 /** Thin stripe that recalls the flag without copying it. */

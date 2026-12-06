@@ -16,7 +16,6 @@ import {
     History,
     Info,
     Landmark,
-    Megaphone,
     Newspaper,
     Plane,
     Rocket,
