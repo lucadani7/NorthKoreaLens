@@ -8,6 +8,7 @@ import { Link } from '@inertiajs/react';
 import { useTranslation } from '@/hooks/use-translation';
 import { useUrlLocale } from '@/hooks/use-url-locale';
 import { SITE_LINKS } from '@/lib/site-links';
+import { rss } from '@/routes';
 
 /** Layout for the public pages that guests can see: the feed and, later, the map and documentaries. */
 export default function PublicLayout({ children }: { children: ReactNode }) {
@@ -68,6 +69,12 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                             {t(title)}
                         </Link>
                     ))}
+                    <a
+                        href={rss.url()}
+                        className="py-1 text-nk-blue-dark underline-offset-4 hover:underline dark:text-sky-300"
+                    >
+                        RSS
+                    </a>
                 </nav>
                 <p className="mx-auto max-w-7xl px-6 pt-3 pb-5 text-sm text-slate-600 dark:text-slate-400">
                     © {new Date().getFullYear()} NK Lens ·{' '}

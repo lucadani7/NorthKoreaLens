@@ -11,6 +11,7 @@ use App\Http\Controllers\NkAlertController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\RobotsController;
+use App\Http\Controllers\RssController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SourcesController;
@@ -26,6 +27,7 @@ Route::prefix('{locale}')
     ->group(function () {
         Route::get('/', FeedController::class)->name('home');
         Route::get('search', SearchController::class)->name('search');
+        Route::get('rss', RssController::class)->name('rss');
         Route::get('posts/{post}', [PostController::class, 'show'])->name('posts.show');
         // Pages written in Markdown: resources/content/pages/{page}/{locale}.md
         Route::get('about', PageController::class)->defaults('page', 'about')->name('about');

@@ -43,6 +43,12 @@
             <link rel="alternate" hreflang="x-default" href="{{ $alternates['default'] }}">
         @endif
 
+        {{-- Feed readers and browsers find the RSS feeds from here. --}}
+        <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }}" href="{{ route('rss', ['locale' => app()->getLocale()]) }}">
+        @if (request()->routeIs('home') && ($rssCategory = request()->string('category')->toString()) !== '')
+            <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }} — {{ $rssCategory }}" href="{{ route('rss', ['locale' => app()->getLocale(), 'category' => $rssCategory]) }}">
+        @endif
+
         @fonts
 
         @viteReactRefresh

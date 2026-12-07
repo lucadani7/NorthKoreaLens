@@ -1,4 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { Rss } from 'lucide-react';
 import TodayCard from '@/components/calendar/today-card';
 import PostCard from '@/components/feed/post-card';
 import LaunchCounter from '@/components/launches/launch-counter';
@@ -7,6 +8,7 @@ import SectionsLayout from '@/components/sections-layout';
 import { useSectionGroupNames } from '@/hooks/use-section-group-names';
 import { useTranslation } from '@/hooks/use-translation';
 import { groupKeyOf } from '@/lib/section-groups';
+import { rss } from '@/routes';
 import { cn } from '@/lib/utils';
 import { warningBox } from '@/lib/warning-colors';
 
@@ -71,6 +73,7 @@ export default function Feed({
     pagination,
     categories,
     activeCategory,
+    activeSource,
     topics,
     activeTopic,
     now: serverNow,
@@ -108,6 +111,23 @@ export default function Feed({
                     <h1 className="font-display text-2xl font-bold">
                         {current?.name}
                     </h1>
+                </div>
+
+                {/* Not translated: RSS is called that everywhere. */}
+                <div className="-mb-2 flex justify-end">
+                    <a
+                        href={rss.url(undefined, {
+                            query: {
+                                category: activeCategory ?? undefined,
+                                topic: activeTopic ?? undefined,
+                                source: activeSource ?? undefined,
+                            },
+                        })}
+                        className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium text-slate-600 hover:text-nk-blue hover:underline dark:text-slate-400 dark:hover:text-sky-300"
+                    >
+                        <Rss aria-hidden="true" className="size-4" />
+                        RSS
+                    </a>
                 </div>
 
                 <section
