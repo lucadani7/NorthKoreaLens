@@ -71,7 +71,17 @@ function RibbonStrip({
 
                         return (
                             <li key={link.key}>
-                                {link.href ? (
+                                {link.external ? (
+                                    <a
+                                        href={link.external}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={onPick}
+                                        className={ribbonButton(false, grid)}
+                                    >
+                                        {inside}
+                                    </a>
+                                ) : link.href ? (
                                     <Link
                                         href={link.href}
                                         onClick={onPick}

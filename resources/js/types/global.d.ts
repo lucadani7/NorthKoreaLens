@@ -21,6 +21,7 @@ declare module '@inertiajs/core' {
             translations: Record<string, string>;
             sections: App.Data.CategoryData[];
             launchCounter: App.Data.LaunchCounterData;
+            report: { url: string; pageField: string | null } | null;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

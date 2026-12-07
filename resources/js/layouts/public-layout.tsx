@@ -4,11 +4,8 @@ import DisclaimerBanner from '@/components/disclaimer-banner';
 import LanguageWelcome from '@/components/language-welcome';
 import NkAlertWatcher from '@/components/nk-alert-watcher';
 import SiteHeader from '@/components/site-header';
-import { Link } from '@inertiajs/react';
 import { useTranslation } from '@/hooks/use-translation';
 import { useUrlLocale } from '@/hooks/use-url-locale';
-import { SITE_LINKS } from '@/lib/site-links';
-import { rss } from '@/routes';
 
 /** Layout for the public pages that guests can see: the feed and, later, the map and documentaries. */
 export default function PublicLayout({ children }: { children: ReactNode }) {
@@ -56,27 +53,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             <div className="flex-1">{children}</div>
 
             <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-                <nav
-                    aria-label={t('About NK Lens')}
-                    className="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-1 px-6 pt-5 text-sm font-medium"
-                >
-                    {SITE_LINKS.map(({ title, href }) => (
-                        <Link
-                            key={title}
-                            href={href}
-                            className="py-1 text-nk-blue-dark underline-offset-4 hover:underline dark:text-sky-300"
-                        >
-                            {t(title)}
-                        </Link>
-                    ))}
-                    <a
-                        href={rss.url()}
-                        className="py-1 text-nk-blue-dark underline-offset-4 hover:underline dark:text-sky-300"
-                    >
-                        RSS
-                    </a>
-                </nav>
-                <p className="mx-auto max-w-7xl px-6 pt-3 pb-5 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mx-auto max-w-7xl px-6 py-5 text-sm text-slate-600 dark:text-slate-400">
                     © {new Date().getFullYear()} NK Lens ·{' '}
                     {t(
                         'We are not affiliated with the government of the DPRK and do not support the regime in Pyongyang.',

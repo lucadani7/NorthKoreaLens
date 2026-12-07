@@ -50,6 +50,11 @@ class HandleInertiaRequests extends Middleware
             'sections' => fn () => CategoryData::collect(Category::orderBy('sort_order')->get()),
             // "Days since the last confirmed ballistic missile", in the header of every public page.
             'launchCounter' => fn () => LaunchCounterData::current(),
+            // The form for reporting a mistake, linked from the footer; null when none is set.
+            'report' => filled(config('site.report_url')) ? [
+                'url' => (string) config('site.report_url'),
+                'pageField' => filled(config('site.report_page_field')) ? (string) config('site.report_page_field') : null,
+            ] : null,
             'auth' => [
                 'user' => $request->user(),
             ],
