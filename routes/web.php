@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\EditorialReportsController;
 use App\Http\Controllers\FeedController;
 use App\Http\Controllers\GlossaryController;
 use App\Http\Controllers\LaunchesController;
@@ -40,6 +41,9 @@ Route::prefix('{locale}')
         Route::get('market-prices', MarketPricesController::class)->name('market-prices');
         Route::get('launches', LaunchesController::class)->name('launches');
         Route::get('team', TeamController::class)->name('team');
+        Route::get('editorial-reports/new', [EditorialReportsController::class, 'create'])->name('editorial-reports.create');
+        Route::post('editorial-reports', [EditorialReportsController::class, 'store'])->middleware('throttle:5,1')->name('editorial-reports.store');
+        Route::get('editorial-reports', [EditorialReportsController::class, 'index'])->name('editorial-reports.index');
     });
 
 // The same pages without the language in the address redirect to the visitor's language.

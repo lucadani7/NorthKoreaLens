@@ -251,6 +251,6 @@ class LocaleTest extends TestCase
             array_push($keys, ...array_map(fn ($key) => stripslashes($key), $matches[1]));
         }
 
-        return array_values(array_unique($keys));
+        return array_values(array_unique(array_filter($keys, static fn (string $key): bool => $key !== '')));
     }
 }

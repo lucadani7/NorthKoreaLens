@@ -8,7 +8,6 @@ import {
     Clapperboard,
     Coins,
     FileText,
-    Flag,
     HeartHandshake,
     LayoutDashboard,
     LogIn,
@@ -39,7 +38,7 @@ import {
     SECTION_GROUPS,
     SINGLE_ENTRIES,
 } from '@/lib/section-groups';
-import { SITE_LINKS } from '@/lib/site-links';
+import { siteLinks } from '@/lib/site-links';
 import {
     calendar,
     dashboard,
@@ -94,6 +93,7 @@ const ICONS: Record<string, LucideIcon> = {
     'Who we are': Info,
     Team: Users,
     'Editorial policy': ScrollText,
+    'Editorial report journal': FileText,
     Sources: Library,
     'How you can help': HeartHandshake,
     'Major updates': History,
@@ -103,17 +103,6 @@ const ICONS: Record<string, LucideIcon> = {
  * The sections as Section > Subsection: one tab per group, each with its subsections. Sections that are
  * in no group go under "More"; Propaganda is last and apart.
  */
-/** The form's address, with the page the reader is on already filled in when the form has a field for it. */
-function reportUrl(report: { url: string; pageField: string | null }): string {
-    if (!report.pageField || typeof window === 'undefined') {
-        return report.url;
-    }
-
-    const glue = report.url.includes('?') ? '&' : '?';
-
-    return `${report.url}${glue}usp=pp_url&${report.pageField}=${encodeURIComponent(window.location.href)}`;
-}
-
 export function useSectionTree(
     categories: App.Data.CategoryData[],
     active: string | null,
@@ -221,27 +210,13 @@ export function useSectionTree(
         label: t('About NK Lens'),
         tone: 'teal',
         apart: true,
-        items: [
-            ...SITE_LINKS.map(({ title, href }) => ({
-                key: title,
-                label: t(title),
-                href,
-                icon: ICONS[title] ?? Info,
-                active: path === href.url,
-            })),
-            // The form for reporting a mistake (a Google Form), when the site has one.
-            ...(props.report
-                ? [
-                      {
-                          key: 'report',
-                          label: t('Report a mistake'),
-                          external: reportUrl(props.report),
-                          icon: Flag,
-                          active: false,
-                      },
-                  ]
-                : []),
-        ],
+        items: siteLinks(props.locale).map(({ title, href }) => ({
+            key: title,
+            label: t(title),
+            href,
+            icon: ICONS[title] ?? Info,
+            active: path === href.url,
+        })),
     });
 
     // Language, colour theme and account: last, after the pages about NK Lens.

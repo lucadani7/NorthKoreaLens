@@ -111,7 +111,11 @@ function MobileMenu() {
 
                 <SectionRibbonMenu
                     active={activeCategory ?? referencePage(path)}
-                    onNavigate={() => setOpen(false)}
+                    onNavigate={(key) => {
+                        if (key !== 'Editorial report journal') {
+                            setOpen(false);
+                        }
+                    }}
                     className="px-3 pb-4"
                 />
 

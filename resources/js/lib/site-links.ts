@@ -6,13 +6,20 @@ import {
     team,
     updates,
 } from '@/routes';
+import { index as editorialReports } from '@/routes/editorial-reports';
 
 /** Pages about NK Lens: the "About NK Lens" tab of the ribbon of sections. */
-export const SITE_LINKS = [
-    { title: 'Who we are', href: about() },
-    { title: 'Team', href: team() },
-    { title: 'Editorial policy', href: editorialPolicy() },
-    { title: 'Sources', href: sources() },
-    { title: 'How you can help', href: howToHelp() },
-    { title: 'Major updates', href: updates() },
-];
+export function siteLinks(locale: string) {
+    return [
+        { title: 'Who we are', href: about({ locale }) },
+        { title: 'Team', href: team({ locale }) },
+        { title: 'Editorial policy', href: editorialPolicy({ locale }) },
+        { title: 'Sources', href: sources({ locale }) },
+        {
+            title: 'Editorial report journal',
+            href: editorialReports({ locale }),
+        },
+        { title: 'How you can help', href: howToHelp({ locale }) },
+        { title: 'Major updates', href: updates({ locale }) },
+    ];
+}

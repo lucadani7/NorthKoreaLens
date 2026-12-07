@@ -39,6 +39,8 @@ void createInertiaApp({
             case name === 'market-prices':
             case name === 'launches':
                 return PublicLayout;
+            case name.startsWith('editorial-reports/'):
+                return PublicLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):

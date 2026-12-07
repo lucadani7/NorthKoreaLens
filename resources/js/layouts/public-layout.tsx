@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { usePage } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 import DisclaimerBanner from '@/components/disclaimer-banner';
 import LanguageWelcome from '@/components/language-welcome';
@@ -6,12 +7,15 @@ import NkAlertWatcher from '@/components/nk-alert-watcher';
 import SiteHeader from '@/components/site-header';
 import { useTranslation } from '@/hooks/use-translation';
 import { useUrlLocale } from '@/hooks/use-url-locale';
+import { search as searchRoute } from '@/routes';
 
 /** Layout for the public pages that guests can see: the feed and, later, the map and documentaries. */
 export default function PublicLayout({ children }: { children: ReactNode }) {
     useUrlLocale();
 
     const { t } = useTranslation();
+    const currentPath = usePage().url.split(/[?#]/)[0];
+    const showSiteHeader = currentPath !== searchRoute().url;
     const layoutRef = useRef<HTMLDivElement>(null);
     const stickyHeaderRef = useRef<HTMLDivElement>(null);
 
@@ -44,7 +48,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             className="flex min-h-svh flex-col bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
         >
             <div ref={stickyHeaderRef} className="sticky top-0 z-40">
-                <SiteHeader />
+                {showSiteHeader && <SiteHeader />}
                 <DisclaimerBanner />
                 <NkAlertWatcher />
             </div>

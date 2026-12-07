@@ -20,7 +20,7 @@ function RibbonStrip({
     id?: string;
     /** Three buttons to a row, as on phones, instead of a row that wraps. */
     grid?: boolean;
-    onPick?: () => void;
+    onPick?: (key: string) => void;
     /** Something small in the right-hand corner of the strip. */
     corner?: ReactNode;
 }) {
@@ -76,7 +76,7 @@ function RibbonStrip({
                                         href={link.external}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        onClick={onPick}
+                                        onClick={() => onPick?.(link.key)}
                                         className={ribbonButton(false, grid)}
                                     >
                                         {inside}
@@ -84,7 +84,7 @@ function RibbonStrip({
                                 ) : link.href ? (
                                     <Link
                                         href={link.href}
-                                        onClick={onPick}
+                                        onClick={() => onPick?.(link.key)}
                                         aria-current={
                                             link.active ? 'page' : undefined
                                         }
@@ -249,7 +249,7 @@ export default function SectionRibbon({
 
 /**
  * The same ribbon for phones, inside the menu (with the Preferences tab, which holds the language, the theme and the account): the tabs scroll sideways and the subsections are three
- * buttons to a row. Picking one closes the menu.
+ * buttons to a row. The caller decides whether navigation closes the menu.
  */
 export function SectionRibbonMenu({
     active = null,
@@ -257,7 +257,7 @@ export function SectionRibbonMenu({
     className,
 }: {
     active?: string | null;
-    onNavigate?: () => void;
+    onNavigate?: (key: string) => void;
     className?: string;
 }) {
     const { t } = useTranslation();
@@ -303,7 +303,7 @@ export function SectionRibbonMenu({
                 tab={open}
                 id="ribbon-menu-panel"
                 grid
-                onPick={onNavigate}
+                onPick={(key) => onNavigate?.(key)}
             />
         </nav>
     );

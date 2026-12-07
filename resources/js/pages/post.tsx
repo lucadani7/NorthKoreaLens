@@ -20,6 +20,7 @@ import { categoryBadge, isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
 import { warningBox } from '@/lib/warning-colors';
 import { editorialPolicy, home } from '@/routes';
+import { create as createEditorialReport } from '@/routes/editorial-reports';
 import { show } from '@/routes/posts';
 
 type Props = {
@@ -247,22 +248,35 @@ export default function Post({
                         {/* Not on posts from sources that forbid AI tools (e.g. Yonhap). */}
                         {!post.source?.forbidsAi && <AskAi post={post} />}
 
-                        {post.originalUrl && (
-                            <a
-                                href={post.originalUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex h-11 w-fit items-center gap-2 rounded-full border border-nk-blue px-5 text-sm font-semibold text-nk-blue hover:bg-nk-blue/10 dark:border-sky-300 dark:text-sky-300"
+                        <div className="flex min-w-0 flex-wrap items-center gap-3">
+                            {post.originalUrl && (
+                                <a
+                                    href={post.originalUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex h-11 w-fit items-center gap-2 rounded-full border border-nk-blue px-5 text-sm font-semibold text-nk-blue hover:bg-nk-blue/10 dark:border-sky-300 dark:text-sky-300"
+                                >
+                                    {post.youtubeId
+                                        ? t('Watch on YouTube')
+                                        : t('Read on :source', {
+                                              source: author,
+                                          })}
+                                    <ExternalLink
+                                        aria-hidden="true"
+                                        className="size-4"
+                                    />
+                                </a>
+                            )}
+                            <Link
+                                href={createEditorialReport.url(
+                                    { locale },
+                                    { query: { post: post.id } },
+                                )}
+                                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nk-blue dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
                             >
-                                {post.youtubeId
-                                    ? t('Watch on YouTube')
-                                    : t('Read on :source', { source: author })}
-                                <ExternalLink
-                                    aria-hidden="true"
-                                    className="size-4"
-                                />
-                            </a>
-                        )}
+                                {t('Report an issue with this article')}
+                            </Link>
+                        </div>
 
                         {post.source?.forbidsAi && (
                             <p className="text-xs text-slate-500 dark:text-slate-400">

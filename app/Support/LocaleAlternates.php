@@ -27,6 +27,7 @@ final class LocaleAlternates
         'market-prices',
         'launches',
         'team',
+        'editorial-reports.index',
     ];
 
     /** @return array{canonical: string, alternates: array<string, string>, default: string}|null */

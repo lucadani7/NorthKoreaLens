@@ -56,6 +56,7 @@ use Laravel\Scout\Searchable;
  * @property-read User|null $author
  * @property-read Collection<int, PostTranslation> $translations
  * @property-read Collection<int, Topic> $topics
+ * @property-read Collection<int, EditorialReport> $editorialReports
  */
 class Post extends Model
 {
@@ -193,6 +194,12 @@ class Post extends Model
     public function translations(): HasMany
     {
         return $this->hasMany(PostTranslation::class);
+    }
+
+    /** @return HasMany<EditorialReport, $this> */
+    public function editorialReports(): HasMany
+    {
+        return $this->hasMany(EditorialReport::class);
     }
 
     /** @return BelongsToMany<Topic, $this> */
