@@ -121,7 +121,7 @@ function RibbonStrip({
 /** The colour of the name of a tab, and of the icons of its buttons: blue, red for Propaganda, teal for About. */
 const TEXT: Record<SectionTab['tone'], string> = {
     blue: 'text-[#15428b] dark:text-[#e4eefc]',
-    red: 'text-nk-red-dark dark:text-red-300',
+    red: 'text-nk-red-dark dark:text-red-200',
     teal: 'text-teal-700 dark:text-teal-300',
 };
 

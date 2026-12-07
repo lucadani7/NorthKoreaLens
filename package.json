@@ -8,6 +8,7 @@
         "dev": "vp dev",
         "check": "vp check",
         "check:fix": "vp check --fix",
+        "check:a11y": "node scripts/check-a11y.mjs",
         "types:check": "tsc --noEmit"
     },
     "dependencies": {
