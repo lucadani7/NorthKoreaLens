@@ -19,3 +19,6 @@ Schedule::command('market-prices:scan')->dailyAt('05:23')->withoutOverlapping();
 
 // Read the news feeds (Yonhap, NHK) and the USGS earthquake feed for missile launches, every minute.
 Schedule::command('nk-alert:scan')->everyMinute()->withoutOverlapping();
+
+// Visit the external links of the site and the "original article" of 100 posts a week, and tell the owner about the dead ones.
+Schedule::command('links:check --posts=100')->weeklyOn(0, '04:41')->withoutOverlapping();

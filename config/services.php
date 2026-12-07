@@ -44,6 +44,13 @@ return [
         'timeout' => (int) env('UNSPUN_TIMEOUT', 330),
     ],
 
+    // The admin panel assistant (Assistant page). Without a key the page says how to turn it on.
+    'anthropic' => [
+        'key' => env('ANTHROPIC_API_KEY'),
+        'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-5-5'),
+        'timeout' => (int) env('ANTHROPIC_TIMEOUT', 60),
+    ],
+
     'youtube' => [
         'key' => env('YOUTUBE_API_KEY'),
     ],

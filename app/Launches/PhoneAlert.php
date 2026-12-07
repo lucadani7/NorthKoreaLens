@@ -13,8 +13,12 @@ use Throwable;
  */
 class PhoneAlert
 {
-    /** @param  'default'|'high'|'urgent'  $priority */
-    public function send(string $title, string $message, string $priority = 'default'): void
+    /**
+     * @param  'default'|'high'|'urgent'  $priority
+     * @param  string|null  $click  What opens when the message is tapped; by default the launches in the admin panel
+     * @param  string  $tag  The emoji of the message, by its ntfy name
+     */
+    public function send(string $title, string $message, string $priority = 'default', ?string $click = null, string $tag = 'rotating_light'): void
     {
         $topic = config('launch_alert.ntfy.topic');
 
@@ -32,9 +36,9 @@ class PhoneAlert
                     'high' => 4,
                     default => 3,
                 },
-                'tags' => ['rotating_light'],
+                'tags' => [$tag],
                 // Opens the launches in the admin panel, where the launch can be confirmed or retracted.
-                'click' => url('/admin/launch-events'),
+                'click' => $click ?? url('/admin/launch-events'),
             ])->throw();
         } catch (Throwable $exception) {
             Log::warning('launch-scan: the phone message failed', ['error' => $exception->getMessage()]);
