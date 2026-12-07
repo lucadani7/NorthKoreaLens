@@ -297,7 +297,7 @@ export default function Post({
                         {post.topics.map((topic) => (
                             <Link
                                 key={topic.id}
-                                href={home({
+                                href={home(undefined, {
                                     query: {
                                         category: post.category.slug,
                                         topic: topic.slug,
@@ -323,7 +323,7 @@ export default function Post({
                             {related.map((item) => (
                                 <li key={item.id}>
                                     <Link
-                                        href={show(item.id)}
+                                        href={show({ post: item.id })}
                                         lang={item.contentLocale}
                                         className="block py-3 font-semibold text-nk-blue hover:underline dark:text-sky-300"
                                     >

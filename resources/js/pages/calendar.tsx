@@ -64,7 +64,9 @@ export default function Calendar({
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         {year > firstYear ? (
                             <Link
-                                href={calendar({ query: { year: year - 1 } })}
+                                href={calendar(undefined, {
+                                    query: { year: year - 1 },
+                                })}
                                 className={yearLink}
                                 rel="prev"
                             >
@@ -88,7 +90,9 @@ export default function Calendar({
                         </h2>
                         {year < lastYear ? (
                             <Link
-                                href={calendar({ query: { year: year + 1 } })}
+                                href={calendar(undefined, {
+                                    query: { year: year + 1 },
+                                })}
                                 className={yearLink}
                                 rel="next"
                             >

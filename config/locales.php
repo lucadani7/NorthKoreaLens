@@ -29,6 +29,11 @@ return [
         'hu' => 'Magyar',
     ],
 
+    /** Language codes search engines expect in hreflang links, where they differ from ours. */
+    'hreflang' => [
+        'pt' => 'pt-BR',
+    ],
+
     /** The same languages named in English, for instructions to tools such as text-to-speech. */
     'names_in_english' => [
         'en' => 'English',

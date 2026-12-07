@@ -35,8 +35,7 @@ class GlossaryTest extends TestCase
 
     public function test_terms_are_shown_in_the_visitor_language(): void
     {
-        $this->withCookie('locale', 'ro')
-            ->get(route('glossary'))
+        $this->get(route('glossary', ['locale' => 'ro']))
             ->assertInertia(function (Assert $page) {
                 $terms = collect($page->toArray()['props']['terms'])->keyBy('key');
 
@@ -50,8 +49,7 @@ class GlossaryTest extends TestCase
     public function test_the_spelling_the_press_uses_is_shown_beside_ours(): void
     {
         foreach (['ro' => 'Kim Young Sook', 'ru' => null] as $locale => $press) {
-            $this->withCookie('locale', $locale)
-                ->get(route('glossary'))
+            $this->get(route('glossary', ['locale' => $locale]))
                 ->assertInertia(function (Assert $page) use ($press) {
                     $terms = collect($page->toArray()['props']['terms'])->keyBy('key');
 
@@ -62,8 +60,7 @@ class GlossaryTest extends TestCase
 
     public function test_the_name_at_birth_is_shown_when_it_differs(): void
     {
-        $this->withCookie('locale', 'ro')
-            ->get(route('glossary'))
+        $this->get(route('glossary', ['locale' => 'ro']))
             ->assertInertia(function (Assert $page) {
                 $terms = collect($page->toArray()['props']['terms'])->keyBy('key');
 
@@ -75,8 +72,7 @@ class GlossaryTest extends TestCase
 
     public function test_the_korean_name_is_not_repeated_for_korean_readers(): void
     {
-        $this->withCookie('locale', 'ko')
-            ->get(route('glossary'))
+        $this->get(route('glossary', ['locale' => 'ko']))
             ->assertInertia(function (Assert $page) {
                 $terms = collect($page->toArray()['props']['terms'])->keyBy('key');
 
@@ -87,8 +83,7 @@ class GlossaryTest extends TestCase
 
     public function test_terms_are_sorted_alphabetically_in_the_visitor_language(): void
     {
-        $this->withCookie('locale', 'en')
-            ->get(route('glossary'))
+        $this->get(route('glossary', ['locale' => 'en']))
             ->assertInertia(function (Assert $page) {
                 $names = collect($page->toArray()['props']['terms'])->pluck('name')->all();
                 $sorted = $names;
@@ -116,8 +111,7 @@ class GlossaryTest extends TestCase
                 ->has('glossary', 2)
             );
 
-        $this->withCookie('locale', 'ro')
-            ->get(route('posts.show', $post))
+        $this->get(route('posts.show', ['post' => $post, 'locale' => 'ro']))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('glossary.0.key', 'pyongyang')
                 ->where('glossary.0.name', 'Phenian')

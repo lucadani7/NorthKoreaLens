@@ -136,7 +136,7 @@ export default function CalendarItem({
                                 {t('Read our article:')}
                             </span>{' '}
                             <Link
-                                href={show(post.id)}
+                                href={show({ post: post.id })}
                                 className="font-semibold text-nk-blue underline underline-offset-2 dark:text-sky-300"
                             >
                                 <KeepHyphenated text={post.title} />

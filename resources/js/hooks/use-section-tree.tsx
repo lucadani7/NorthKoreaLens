@@ -145,7 +145,7 @@ export function useSectionTree(
             href:
                 slug === DEFAULT_SECTION
                     ? home()
-                    : home({ query: { category: slug } }),
+                    : home(undefined, { query: { category: slug } }),
             icon: ICONS[slug] ?? Newspaper,
             active: active === slug,
         };
@@ -186,7 +186,7 @@ export function useSectionTree(
                 {
                     key: RODONG_SINMUN,
                     label: 'Rodong Sinmun',
-                    href: home({
+                    href: home(undefined, {
                         query: {
                             category: propaganda.slug,
                             source: RODONG_SINMUN,

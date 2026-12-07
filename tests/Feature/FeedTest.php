@@ -164,8 +164,7 @@ class FeedTest extends TestCase
     public function test_category_names_follow_the_visitor_language(): void
     {
         // The SetLocale middleware picks the language per request, so the test sends it like a browser would.
-        $this->withCookie('locale', 'ro')
-            ->get(route('home'))
+        $this->get(route('home', ['locale' => 'ro']))
             ->assertInertia(fn (Assert $page) => $page->where('categories.0.name', 'Știri'));
     }
 

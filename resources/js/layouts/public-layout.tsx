@@ -6,10 +6,13 @@ import NkAlertWatcher from '@/components/nk-alert-watcher';
 import SiteHeader from '@/components/site-header';
 import { Link } from '@inertiajs/react';
 import { useTranslation } from '@/hooks/use-translation';
+import { useUrlLocale } from '@/hooks/use-url-locale';
 import { SITE_LINKS } from '@/lib/site-links';
 
 /** Layout for the public pages that guests can see: the feed and, later, the map and documentaries. */
 export default function PublicLayout({ children }: { children: ReactNode }) {
+    useUrlLocale();
+
     const { t } = useTranslation();
     const layoutRef = useRef<HTMLDivElement>(null);
     const stickyHeaderRef = useRef<HTMLDivElement>(null);

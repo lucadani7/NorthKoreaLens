@@ -8,7 +8,6 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
-use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class UserLocaleTest extends TestCase
@@ -47,8 +46,8 @@ class UserLocaleTest extends TestCase
         $this->actingAs($user)
             ->withHeader('Accept-Language', 'de-DE')
             ->withCookie('locale', 'ko')
-            ->get(route('home'))
-            ->assertInertia(fn (Assert $page) => $page->where('locale', 'ro'));
+            ->get('/')
+            ->assertRedirect('/ro');
     }
 
     public function test_users_without_a_language_fall_back_to_the_usual_choice(): void
@@ -57,8 +56,8 @@ class UserLocaleTest extends TestCase
 
         $this->actingAs($user)
             ->withCookie('locale', 'fr')
-            ->get(route('home'))
-            ->assertInertia(fn (Assert $page) => $page->where('locale', 'fr'));
+            ->get('/')
+            ->assertRedirect('/fr');
     }
 
     public function test_users_without_any_choice_get_the_default_language_not_the_browser_one(): void
@@ -68,8 +67,8 @@ class UserLocaleTest extends TestCase
 
         $this->actingAs($user)
             ->withHeader('Accept-Language', 'fr-FR')
-            ->get(route('home'))
-            ->assertInertia(fn (Assert $page) => $page->where('locale', 'ro'));
+            ->get('/')
+            ->assertRedirect('/ro');
     }
 
     public function test_picking_a_language_while_signed_in_saves_it_in_the_account(): void

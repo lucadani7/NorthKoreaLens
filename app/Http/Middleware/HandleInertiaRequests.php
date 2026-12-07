@@ -70,8 +70,11 @@ class HandleInertiaRequests extends Middleware
         /** @var array<string, string> $supported */
         $supported = config('locales.supported');
         $saved = $request->cookie(config('locales.cookie'));
+        $fromAddress = $request->attributes->get('locale_from_address');
         $chosen = $request->user()?->preferredLocale() !== null
-            || (is_string($saved) && array_key_exists($saved, $supported));
+            || (is_string($saved) && array_key_exists($saved, $supported))
+            // Someone who arrives at /de/... from a search or a shared link has already got the language they want.
+            || (is_string($fromAddress) && $fromAddress !== $request->attributes->get('default_locale', config('app.locale')));
 
         if ($chosen) {
             return ['chosen' => true, 'suggested' => null, 'prompts' => []];

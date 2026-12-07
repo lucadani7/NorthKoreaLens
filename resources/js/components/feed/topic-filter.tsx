@@ -41,7 +41,7 @@ export default function TopicFilter({
                 href={
                     category === DEFAULT_SECTION
                         ? home()
-                        : home({ query: { category } })
+                        : home(undefined, { query: { category } })
                 }
                 aria-current={
                     active === null && launchLog !== 'selected'
@@ -56,7 +56,7 @@ export default function TopicFilter({
             {topics.map((topic) => (
                 <Link
                     key={topic.id}
-                    href={home({
+                    href={home(undefined, {
                         query:
                             category === DEFAULT_SECTION
                                 ? { topic: topic.slug }

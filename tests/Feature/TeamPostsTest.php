@@ -39,8 +39,7 @@ class TeamPostsTest extends TestCase
         $post = $this->curiosity();
         $post->translations()->create(['locale' => 'ro', 'title' => 'Seulul, prima capitală', 'body' => 'Text în română.']);
 
-        $this->withCookie('locale', 'ro')
-            ->get(route('posts.show', $post))
+        $this->get(route('posts.show', ['post' => $post, 'locale' => 'ro']))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('post.title', 'Seulul, prima capitală')
                 ->where('post.contentLocale', 'ro')
@@ -52,8 +51,7 @@ class TeamPostsTest extends TestCase
     {
         $post = $this->curiosity();
 
-        $this->withCookie('locale', 'de')
-            ->get(route('posts.show', $post))
+        $this->get(route('posts.show', ['post' => $post, 'locale' => 'de']))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('post.title', 'Seoul was the first capital')
                 ->where('post.contentLocale', 'en')
@@ -65,8 +63,7 @@ class TeamPostsTest extends TestCase
         $post = $this->curiosity();
         $post->translations()->create(['locale' => 'ko', 'title' => '서울은 첫 수도였다']);
 
-        $this->withCookie('locale', 'ko')
-            ->get(route('home', ['category' => 'society-culture']))
+        $this->get(route('home', ['category' => 'society-culture', 'locale' => 'ko']))
             ->assertInertia(fn (Assert $page) => $page->where('posts.0.title', '서울은 첫 수도였다'));
     }
 
@@ -160,8 +157,7 @@ class TeamPostsTest extends TestCase
         $post->publish();
 
         foreach (['en', 'ro'] as $locale) {
-            $this->withCookie('locale', $locale)
-                ->get(route('posts.show', $post))
+            $this->get(route('posts.show', ['post' => $post, 'locale' => $locale]))
                 ->assertInertia(fn (Assert $page) => $page->where('post.epigraph', "Frère Kim, frère Kim,\nDormez-vous ?"));
         }
 

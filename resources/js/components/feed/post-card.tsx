@@ -135,7 +135,7 @@ export default function PostCard({
                 )}
                 <h2 className="font-display text-xl leading-snug font-bold">
                     <Link
-                        href={show(post.id)}
+                        href={show({ post: post.id })}
                         className="hover:text-nk-blue hover:underline dark:hover:text-sky-300"
                     >
                         <KeepHyphenated text={post.title} />
@@ -217,7 +217,7 @@ export default function PostCard({
                     {/* Opens the post at its "Ask an AI assistant" box; not for sources that forbid AI. */}
                     {!post.source?.forbidsAi && (
                         <Link
-                            href={`${show.url(post.id)}#ask-ai`}
+                            href={`${show.url({ post: post.id })}#ask-ai`}
                             className="inline-flex h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-violet-700 hover:bg-violet-100 dark:text-violet-300 dark:hover:bg-violet-900/40"
                         >
                             <Sparkles aria-hidden="true" className="size-4" />

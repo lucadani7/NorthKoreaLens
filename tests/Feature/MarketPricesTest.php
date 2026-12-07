@@ -34,8 +34,7 @@ class MarketPricesTest extends TestCase
 
     public function test_values_are_in_date_order_and_names_in_the_visitor_language(): void
     {
-        $this->withCookie('locale', 'ro')
-            ->get(route('market-prices'))
+        $this->get(route('market-prices', ['locale' => 'ro']))
             ->assertInertia(function (Assert $page) {
                 $props = $page->toArray()['props'];
                 $dates = array_column($props['observations'], 'date');

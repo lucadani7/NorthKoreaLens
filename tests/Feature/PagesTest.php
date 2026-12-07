@@ -52,8 +52,7 @@ class PagesTest extends TestCase
 
     public function test_the_team_page_shows_a_card_for_each_member(): void
     {
-        $this->withCookie('locale', 'ro')
-            ->get(route('team'))
+        $this->get(route('team', ['locale' => 'ro']))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('team')
@@ -87,8 +86,7 @@ class PagesTest extends TestCase
 
     public function test_pages_are_shown_in_the_visitor_language(): void
     {
-        $this->withCookie('locale', 'ro')
-            ->get(route('about'))
+        $this->get(route('about', ['locale' => 'ro']))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('page.title', 'Despre NK Lens')
                 ->where('page.locale', 'ro')
@@ -133,7 +131,7 @@ class PagesTest extends TestCase
         $this->assertStringContainsString('target="_blank"', $link[0]);
         $this->assertStringContainsString('rel="noopener noreferrer"', $link[0]);
 
-        $this->assertStringContainsString('<a href="/how-to-help">', $html);
+        $this->assertStringContainsString('<a href="/en/how-to-help">', $html);
     }
 
     public function test_unknown_or_unsafe_page_names_are_not_loaded(): void

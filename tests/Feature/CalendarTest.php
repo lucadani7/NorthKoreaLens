@@ -70,8 +70,7 @@ class CalendarTest extends TestCase
 
     public function test_entries_are_shown_in_the_visitor_language_with_south_korean_days_off(): void
     {
-        $this->withCookie('locale', 'ro')
-            ->get(route('calendar', ['year' => 2027]))
+        $this->get(route('calendar', ['year' => 2027, 'locale' => 'ro']))
             ->assertInertia(function (Assert $page) {
                 $seollal = collect($page->toArray()['props']['items'])->firstWhere('key', 'seollal');
 

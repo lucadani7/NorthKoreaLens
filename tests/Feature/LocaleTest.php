@@ -31,32 +31,38 @@ class LocaleTest extends TestCase
     {
         config(['app.locale' => 'ro']);
 
+        // An address without a language goes to the default one, not to the browser's.
         foreach (['en-US,en;q=0.9', 'de-DE,de;q=0.9', 'ja-JP,ja;q=0.9'] as $header) {
             $this->withHeader('Accept-Language', $header)
-                ->get(route('home'))
-                ->assertInertia(fn (Assert $page) => $page
-                    ->where('locale', 'ro')
-                    ->where('translations.Sections', 'Rubrici')
-                    ->has('locales', count(config('locales.supported')))
-                );
+                ->get('/')
+                ->assertRedirect('/ro');
         }
+
+        $this->get('/ro')
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('locale', 'ro')
+                ->where('translations.Sections', 'Rubrici')
+                ->has('locales', count(config('locales.supported')))
+            );
     }
 
-    public function test_the_saved_choice_wins_over_the_default(): void
+    public function test_the_saved_choice_decides_where_an_address_without_a_language_goes(): void
     {
         $this->withHeader('Accept-Language', 'en-US')
             ->withCookie('locale', 'ko')
-            ->get(route('home'))
+            ->get('/')
+            ->assertRedirect('/ko');
+
+        $this->get(route('home', ['locale' => 'ko']))
             ->assertInertia(fn (Assert $page) => $page
                 ->where('locale', 'ko')
                 ->where('translations.Sections', '섹션')
             );
     }
 
-    public function test_the_document_language_matches_the_saved_interface_language(): void
+    public function test_the_document_language_matches_the_interface_language(): void
     {
-        $this->withCookie('locale', 'ro')
-            ->get(route('home'))
+        $this->get(route('home', ['locale' => 'ro']))
             ->assertSee('<html lang="ro"', false)
             ->assertInertia(fn (Assert $page) => $page->where('locale', 'ro'));
     }
@@ -122,9 +128,10 @@ class LocaleTest extends TestCase
 
     public function test_visitors_can_pick_a_language(): void
     {
-        $this->from(route('home'))
+        // The page has the language in its address, so the visitor lands on the same page in the new one.
+        $this->from(route('home', ['locale' => 'en']))
             ->post(route('locale.update'), ['locale' => 'de'])
-            ->assertRedirect(route('home'))
+            ->assertRedirect('/de')
             ->assertCookie('locale', 'de');
     }
 

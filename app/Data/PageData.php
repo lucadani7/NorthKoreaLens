@@ -3,6 +3,7 @@
 namespace App\Data;
 
 use App\Support\KeepHyphenated;
+use App\Support\LocalizedUrl;
 use Illuminate\Support\Str;
 use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
 use League\CommonMark\Extension\Table\TableExtension;
@@ -56,14 +57,14 @@ class PageData extends Data
             $path = resource_path("content/pages/{$slug}/{$candidate}.md");
 
             if (is_file($path)) {
-                return self::parse($slug, (string) file_get_contents($path), $candidate);
+                return self::parse($slug, (string) file_get_contents($path), $candidate, $locale);
             }
         }
 
         return null;
     }
 
-    private static function parse(string $slug, string $markdown, string $locale): self
+    private static function parse(string $slug, string $markdown, string $locale, string $readerLocale): self
     {
         $title = '';
 
@@ -84,7 +85,7 @@ class PageData extends Data
             slug: $slug,
             title: $title,
             description: $description,
-            html: KeepHyphenated::html($html),
+            html: KeepHyphenated::html(LocalizedUrl::prefixLinks($html, $readerLocale)),
             locale: $locale,
         );
     }

@@ -1,4 +1,5 @@
 import LanguageWelcome from '@/components/language-welcome';
+import { useUrlLocale } from '@/hooks/use-url-locale';
 import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout';
 
 export default function AuthLayout({
@@ -10,6 +11,8 @@ export default function AuthLayout({
     description?: string;
     children: React.ReactNode;
 }) {
+    useUrlLocale();
+
     return (
         <AuthLayoutTemplate title={title} description={description}>
             {children}

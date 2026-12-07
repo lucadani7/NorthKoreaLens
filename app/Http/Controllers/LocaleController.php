@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\LocalizedUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -20,6 +21,9 @@ class LocaleController extends Controller
 
         $request->user()?->update(['locale' => $validated['locale']]);
 
-        return back();
+        // The page the visitor is on has the language in its address: send them to the same page in the new one.
+        $address = LocalizedUrl::switch(url()->previous(), $validated['locale'], $request->getHost());
+
+        return $address !== null ? redirect($address) : back();
     }
 }

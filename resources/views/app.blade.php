@@ -34,6 +34,15 @@
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+        {{-- One address per language: tell search engines which pages are the same page in another language. --}}
+        @if ($alternates = \App\Support\LocaleAlternates::forRequest(request()))
+            <link rel="canonical" href="{{ $alternates['canonical'] }}">
+            @foreach ($alternates['alternates'] as $code => $url)
+                <link rel="alternate" hreflang="{{ $code }}" href="{{ $url }}">
+            @endforeach
+            <link rel="alternate" hreflang="x-default" href="{{ $alternates['default'] }}">
+        @endif
+
         @fonts
 
         @viteReactRefresh
