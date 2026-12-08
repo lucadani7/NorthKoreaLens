@@ -22,6 +22,7 @@ final class LocaleAlternates
         'how-to-help',
         'updates',
         'sources',
+        'geography',
         'glossary',
         'calendar',
         'market-prices',

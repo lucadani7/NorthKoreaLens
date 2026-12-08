@@ -9,6 +9,7 @@ export function useSectionGroupNames(): Record<string, string> {
         security: t('Security'),
         'daily-life': t('Daily life'),
         media: t('Media'),
+        context: t('Context'),
         reference: t('Reference'),
         other: t('More'),
     };

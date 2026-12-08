@@ -10,6 +10,7 @@ import {
     FileText,
     HeartHandshake,
     LayoutDashboard,
+    Map,
     LogIn,
     Sun,
     UserPlus,
@@ -33,6 +34,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import {
     CALENDAR,
     DEFAULT_SECTION,
+    GEOGRAPHY,
     GLOSSARY,
     MARKET_PRICES,
     SECTION_GROUPS,
@@ -42,6 +44,7 @@ import { siteLinks } from '@/lib/site-links';
 import {
     calendar,
     dashboard,
+    geography,
     glossary,
     home,
     login,
@@ -87,6 +90,7 @@ const ICONS: Record<string, LucideIcon> = {
     'travel-vlogs': Plane,
     documentaries: Clapperboard,
     'korea-now': Tv,
+    [GEOGRAPHY]: Map,
     [GLOSSARY]: BookOpen,
     [CALENDAR]: CalendarDays,
     [RODONG_SINMUN]: FileText,
@@ -114,6 +118,7 @@ export function useSectionTree(
     const path = url.split(/[?#]/)[0];
 
     const pages = {
+        [GEOGRAPHY]: { href: geography(), label: t('Geography') },
         [GLOSSARY]: { href: glossary(), label: t('Glossary of terms') },
         [CALENDAR]: { href: calendar(), label: t('Inter-Korean Calendar') },
         [MARKET_PRICES]: {

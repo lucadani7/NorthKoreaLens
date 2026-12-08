@@ -50,6 +50,24 @@ class PagesTest extends TestCase
             );
     }
 
+    public function test_geography_is_public_and_localized(): void
+    {
+        $this->withCookie('locale', 'ro')->get('/geography')->assertRedirect('/ro/geography');
+
+        $this->get('/ro/geography')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->component('geography')
+                ->where('activeCategory', 'geography')
+                ->where('page.locale', 'ro')
+                ->where('page.title', 'Geografie')
+                ->where('page.html', fn (string $html) => str_contains($html, 'Am creat această secțiune ca să poți localiza locurile despre care scriem în știri'))
+                ->where('translations.Context', 'Context')
+                ->where('translations.Geography', 'Geografie')
+                ->where('translations.Reset map view', 'Revino la vederea inițială')
+            );
+    }
+
     public function test_the_team_page_shows_a_card_for_each_member(): void
     {
         $this->get(route('team', ['locale' => 'ro']))
@@ -103,7 +121,7 @@ class PagesTest extends TestCase
 
     public function test_every_page_exists_in_every_interface_language(): void
     {
-        foreach (['about', 'team', 'editorial-policy', 'how-to-help', 'sources', 'glossary', 'calendar', 'market-prices', 'launches', 'updates'] as $slug) {
+        foreach (['about', 'team', 'editorial-policy', 'how-to-help', 'sources', 'geography', 'glossary', 'calendar', 'market-prices', 'launches', 'updates'] as $slug) {
             $english = PageData::load($slug, 'en');
             $this->assertNotNull($english);
 

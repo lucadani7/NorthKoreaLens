@@ -28,7 +28,7 @@ function RibbonStrip({
         <div
             role="tabpanel"
             id={id}
-            aria-labelledby={`ribbon-tab-${tab.key}`}
+            aria-labelledby={`ribbon-${grid ? 'menu-' : ''}tab-${tab.key}`}
             className={cn(
                 'flex flex-col rounded-md border border-[#8fb0df] bg-gradient-to-b from-[#e9f1fc] via-[#d7e5f8] to-[#c2d6f0] shadow-sm dark:border-[#3f67a6] dark:from-[#23467d] dark:via-[#1b3a6b] dark:to-[#152e57]',
             )}

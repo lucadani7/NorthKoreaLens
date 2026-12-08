@@ -6,6 +6,8 @@
 /** The section the home page shows (Category::DEFAULT). */
 export const DEFAULT_SECTION = 'news';
 
+export const GEOGRAPHY = 'geography';
+
 export const GLOSSARY = 'glossary';
 
 export const CALENDAR = 'calendar';
@@ -29,6 +31,7 @@ export const SECTION_GROUPS: SectionGroup[] = [
         items: ['society-culture', MARKET_PRICES],
     },
     { key: 'media', items: ['travel-vlogs', 'documentaries', 'korea-now'] },
+    { key: 'context', items: [GEOGRAPHY] },
     { key: 'reference', items: [GLOSSARY, CALENDAR] },
 ];
 
