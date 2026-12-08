@@ -13,6 +13,7 @@ use App\Models\Category;
 use App\Models\Post;
 use App\Models\Source;
 use App\Models\Topic;
+use App\Support\VisitorRegion;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -132,6 +133,9 @@ class FeedController extends Controller
                 ->get()),
             'activeTopic' => $topic?->slug,
             'activeSource' => $sourceSlug,
+            'showRodongIntro' => $sourceSlug === Source::RODONG_SINMUN && $posts->currentPage() === 1,
+            'showRodongSouthKoreaNote' => $sourceSlug === Source::RODONG_SINMUN
+                && $posts->currentPage() === 1 && VisitorRegion::fromRequest($request)->isSouthKorea(),
             'activeSince' => $since,
             // Server time, so relative dates render the same on the server and in the browser.
             'now' => $now->toIso8601String(),

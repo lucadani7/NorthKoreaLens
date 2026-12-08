@@ -141,6 +141,11 @@ export default function PostCard({
                         <KeepHyphenated text={post.title} />
                     </Link>
                 </h2>
+                {post.originalTitle && (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                        {post.originalTitle}
+                    </p>
+                )}
                 {post.excerpt ? (
                     <p className="mt-2 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
                         <KeepHyphenated text={post.excerpt} />

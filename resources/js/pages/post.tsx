@@ -140,6 +140,11 @@ export default function Post({
                         >
                             <KeepHyphenated text={post.title} />
                         </h1>
+                        {post.originalTitle && (
+                            <p className="text-sm text-muted-foreground">
+                                {post.originalTitle}
+                            </p>
+                        )}
 
                         {audioUrl && (
                             <PostAudioPlayer

@@ -3,6 +3,7 @@
 namespace App\Data;
 
 use App\Models\Post;
+use App\Models\Source;
 use App\Models\Topic;
 use App\Support\VisitorRegion;
 use App\Support\YouTube;
@@ -17,6 +18,7 @@ class PostData extends Data
     public function __construct(
         public int $id,
         public string $title,
+        public ?string $originalTitle,
         public ?string $excerpt,
         /** Set when there is no excerpt: text_not_found (the Rodong Sinmun site did not load) or propaganda_only. */
         public ?string $noExcerptReason,
@@ -55,8 +57,10 @@ class PostData extends Data
     public static function fromModel(Post $post, bool $includeOriginalEditorialNote = false): self
     {
         $region = VisitorRegion::current();
-        $linkAllowed = $region->allows($post->original_url);
+        $rodongInSouthKorea = $region->isSouthKorea() && $post->source?->slug === Source::RODONG_SINMUN;
+        $linkAllowed = $region->allows($post->original_url) && (! $rodongInSouthKorea || $post->original_url === null);
         $locale = app()->getLocale();
+        $title = (string) $post->localized('title', $locale);
         $editorialNote = $post->localized('editorial_note', $locale);
 
         if ($post->isOriginalByNkLens() && ! $includeOriginalEditorialNote) {
@@ -65,7 +69,8 @@ class PostData extends Data
 
         return new self(
             id: $post->id,
-            title: (string) $post->localized('title', $locale),
+            title: $title,
+            originalTitle: $rodongInSouthKorea && $post->title !== $title ? $post->title : null,
             excerpt: $post->localized('excerpt', $locale),
             noExcerptReason: $post->noExcerptReasonFor($locale),
             originalUrl: $linkAllowed ? $post->original_url : null,
