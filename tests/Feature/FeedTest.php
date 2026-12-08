@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\FeedController;
 use App\Models\Category;
+use App\Models\NewsEvent;
 use App\Models\Post;
 use App\Models\Source;
 use Database\Seeders\CategorySeeder;
@@ -90,6 +91,43 @@ class FeedTest extends TestCase
 
         $this->get(route('home', ['page' => 2]))
             ->assertInertia(fn (Assert $page) => $page->has('posts', 5));
+    }
+
+    public function test_news_event_stays_together_in_the_feed_and_only_shows_published_articles(): void
+    {
+        $news = $this->category('news');
+        $event = NewsEvent::create(['title' => 'Shipyard visit']);
+        $older = Post::factory()->for($news)->for($event)->create(['published_at' => now()->subDays(2)]);
+        Post::factory()->count(FeedController::PER_PAGE)->for($news)->create(['published_at' => now()->subDay()]);
+        $newest = Post::factory()->for($news)->for($event)->create(['published_at' => now()->subHour()]);
+        Post::factory()->unpublished()->for($news)->for($event)->create();
+        Post::factory()->for($news)->for($event)->create(['published_at' => now()->addDay()]);
+        Post::factory()->for($news)->for($event)->create()->delete();
+
+        $this->get(route('home'))->assertInertia(fn (Assert $page) => $page
+            ->has('posts', FeedController::PER_PAGE)
+            ->where('pagination.total', FeedController::PER_PAGE + 1)
+            ->where('posts.0.id', $newest->id)
+            ->has('events', 1)
+            ->where('events.0.title', $event->title)
+            ->has('events.0.posts', 2)
+            ->where('events.0.posts.0.id', $newest->id)
+            ->where('events.0.posts.0.source.name', $newest->source->name)
+            ->where('events.0.posts.1.id', $older->id)
+            ->where('events.0.posts.1.source.name', $older->source->name)
+        );
+
+        $this->get(route('home', ['page' => 2]))->assertInertia(fn (Assert $page) => $page
+            ->has('posts', 1)
+            ->has('events', 0)
+        );
+
+        $newest->update(['category_id' => $this->category('analysis')->id]);
+        $this->assertNull($newest->refresh()->news_event_id);
+        $this->get(route('home', ['category' => 'analysis']))->assertInertia(fn (Assert $page) => $page
+            ->where('posts.0.id', $newest->id)
+            ->has('events', 0)
+        );
     }
 
     public function test_the_feed_can_be_filtered_by_category(): void

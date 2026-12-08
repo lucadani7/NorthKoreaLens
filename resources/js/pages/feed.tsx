@@ -1,6 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Rss } from 'lucide-react';
 import TodayCard from '@/components/calendar/today-card';
+import NewsEvent, { type NewsEventData } from '@/components/feed/news-event';
 import PostCard from '@/components/feed/post-card';
 import LaunchCounter from '@/components/launches/launch-counter';
 import TopicFilter from '@/components/feed/topic-filter';
@@ -14,6 +15,7 @@ import { warningBox } from '@/lib/warning-colors';
 
 type Props = {
     posts: App.Data.PostData[];
+    events: NewsEventData[];
     pagination: App.Data.PaginationData;
     categories: App.Data.CategoryData[];
     activeCategory: string | null;
@@ -70,6 +72,7 @@ const pagerLink =
 
 export default function Feed({
     posts,
+    events,
     pagination,
     categories,
     activeCategory,
@@ -81,6 +84,9 @@ export default function Feed({
 }: Props) {
     // The server's clock keeps relative times identical in the SSR HTML and after hydration.
     const now = new Date(serverNow);
+    const eventsByPost = new Map(
+        events.map((event) => [event.leadPostId, event]),
+    );
     const { t } = useTranslation();
     const { launchCounter } = usePage().props;
     // The Missiles and nuclear program section holds the launch log, as a tag next to its topics.
@@ -172,9 +178,19 @@ export default function Feed({
                             {t(emptyNote)}
                         </p>
                     ) : (
-                        posts.map((post) => (
-                            <PostCard key={post.id} post={post} now={now} />
-                        ))
+                        posts.map((post) => {
+                            const event = eventsByPost.get(post.id);
+
+                            return event ? (
+                                <NewsEvent
+                                    key={`event-${event.id}`}
+                                    event={event}
+                                    now={now}
+                                />
+                            ) : (
+                                <PostCard key={post.id} post={post} now={now} />
+                            );
+                        })
                     )}
 
                     {pagination.lastPage > 1 && (

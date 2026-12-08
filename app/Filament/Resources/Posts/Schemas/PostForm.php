@@ -15,6 +15,7 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
 class PostForm
@@ -148,7 +149,20 @@ class PostForm
                         ->label('Section')
                         ->relationship('category', 'sort_order', fn ($query) => $query->orderBy('sort_order'))
                         ->getOptionLabelFromRecordUsing(fn (Category $record) => $record->name())
+                        ->live()
                         ->required(),
+                    Select::make('news_event_id')
+                        ->label('News event')
+                        ->relationship('newsEvent', 'title')
+                        ->searchable()
+                        ->visible(fn (Get $get): bool => Category::whereKey($get('category_id'))->where('slug', Category::DEFAULT)->exists())
+                        ->createOptionForm([
+                            TextInput::make('title')->required()->maxLength(255),
+                        ])
+                        ->editOptionForm([
+                            TextInput::make('title')->required()->maxLength(255),
+                        ])
+                        ->helperText('Choose the same event for articles that cover it. Clear the selection to show this article separately.'),
                     Select::make('topics')
                         ->label('Topics')
                         ->relationship('topics', 'sort_order', fn ($query) => $query->orderBy('sort_order'))

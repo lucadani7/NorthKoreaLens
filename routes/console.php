@@ -11,6 +11,10 @@ Artisan::command('inspire', function () {
 // Pull new articles from every source's RSS feed once an hour.
 Schedule::command('feeds:fetch')->hourly()->withoutOverlapping();
 
+// Group new reports hourly and revisit the archive overnight.
+Schedule::command('news:group-events --recent')->hourlyAt(20)->withoutOverlapping();
+Schedule::command('news:group-events')->dailyAt('03:40')->withoutOverlapping();
+
 // Send Rodong Sinmun posts to the Unspun service again when their text could not be read.
 Schedule::command('posts:unspin')->dailyAt('04:17')->withoutOverlapping();
 

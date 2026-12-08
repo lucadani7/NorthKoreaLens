@@ -15,6 +15,7 @@ use App\Models\Source;
 use App\Models\Topic;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -63,17 +64,54 @@ class FeedController extends Controller
 
         $locale = app()->getLocale();
 
-        $posts = Post::feed()
+        $feed = Post::feed()
             ->with(['source', 'category', 'topics', 'translations' => fn ($query) => $query->where('locale', $locale)])
             ->when($topic, fn ($query) => $query->whereHas('topics', fn ($q) => $q->whereKey($topic?->id)))
             ->when($category->isPropaganda(), fn ($query) => $query->propaganda())
             ->when($sourceSlug, fn ($query, string $slug) => $query->whereHas('source', fn ($q) => $q->where('slug', $slug)))
-            ->when(! $category->isPropaganda(), fn ($query) => $query->whereBelongsTo($category))
-            ->paginate(self::PER_PAGE)
-            ->withQueryString();
+            ->when(! $category->isPropaganda(), fn ($query) => $query->whereBelongsTo($category));
+
+        $entries = clone $feed;
+
+        if ($category->slug === Category::DEFAULT) {
+            // Rank after applying the feed filters. Only the newest matching article
+            // takes a pagination slot for each event.
+            $ranked = (clone $feed)->reorder()
+                ->select('posts.id')
+                ->selectRaw('ROW_NUMBER() OVER (
+                    PARTITION BY news_event_id, CASE WHEN news_event_id IS NULL THEN id END
+                    ORDER BY published_at DESC, id DESC
+                ) AS event_position');
+
+            $entries->whereIn('posts.id', DB::query()->fromSub($ranked, 'ranked_posts')
+                ->select('id')->where('event_position', 1))
+                ->with('newsEvent');
+        }
+
+        $posts = $entries->paginate(self::PER_PAGE)->withQueryString();
+
+        $events = [];
+        if ($category->slug === Category::DEFAULT) {
+            $eventIds = $posts->getCollection()->pluck('news_event_id')->filter();
+            if ($eventIds->isNotEmpty()) {
+                $members = $feed->whereIn('news_event_id', $eventIds)->get()->groupBy('news_event_id');
+
+                foreach ($posts->getCollection() as $post) {
+                    if ($post->newsEvent !== null && $members->has($post->news_event_id)) {
+                        $events[] = [
+                            'id' => $post->newsEvent->id,
+                            'leadPostId' => $post->id,
+                            'title' => $post->newsEvent->title,
+                            'posts' => PostData::collect($members->get($post->news_event_id)),
+                        ];
+                    }
+                }
+            }
+        }
 
         return Inertia::render('feed', [
             'posts' => PostData::collect($posts->getCollection()),
+            'events' => $events,
             'pagination' => PaginationData::fromPaginator($posts),
             'categories' => CategoryData::collect($categories),
             'activeCategory' => $category->slug,

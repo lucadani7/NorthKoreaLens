@@ -4,9 +4,11 @@ namespace Tests\Feature;
 
 use App\Filament\Resources\Categories\CategoryResource;
 use App\Filament\Resources\Posts\Pages\CreatePost;
+use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Sources\SourceResource;
 use App\Models\Category;
+use App\Models\NewsEvent;
 use App\Models\Post;
 use App\Models\Source;
 use App\Models\User;
@@ -88,6 +90,29 @@ class AdminPanelTest extends TestCase
 
         $this->assertStringStartsWith('/storage/post-images/', $post->image_url);
         $disk->assertExists(str_replace('/storage/', '', $post->image_url));
+    }
+
+    public function test_admins_can_assign_and_remove_a_news_event(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $news = Category::where('slug', 'news')->firstOrFail();
+        $post = Post::factory()->for($news)->create();
+        $event = NewsEvent::create(['title' => 'Shipyard visit']);
+
+        Livewire::test(EditPost::class, ['record' => $post->id])
+            ->assertFormFieldIsVisible('news_event_id')
+            ->fillForm(['news_event_id' => $event->id])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame($event->id, $post->refresh()->news_event_id);
+
+        Livewire::test(EditPost::class, ['record' => $post->id])
+            ->fillForm(['news_event_id' => null])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertNull($post->refresh()->news_event_id);
     }
 
     public function test_the_make_admin_command_grants_and_revokes_access(): void

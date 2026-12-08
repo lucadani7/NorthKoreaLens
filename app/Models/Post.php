@@ -19,6 +19,8 @@ use Laravel\Scout\Searchable;
  * @property int $id
  * @property int|null $source_id
  * @property int|null $user_id
+ * @property bool $news_event_manual_override
+ * @property int|null $news_event_id
  * @property int $category_id
  * @property string $title
  * @property string|null $excerpt
@@ -52,6 +54,7 @@ use Laravel\Scout\Searchable;
  * @property Carbon|null $updated_at
  * @property Carbon|null $deleted_at
  * @property-read Source|null $source
+ * @property-read NewsEvent|null $newsEvent
  * @property-read Category $category
  * @property-read User|null $author
  * @property-read Collection<int, PostTranslation> $translations
@@ -68,6 +71,18 @@ class Post extends Model
 
     protected static function booted(): void
     {
+        static::saving(function (Post $post): void {
+            if ($post->news_event_id !== null
+                && $post->isDirty(['category_id', 'news_event_id'])
+                && ! Category::whereKey($post->category_id)->where('slug', Category::DEFAULT)->exists()) {
+                $post->news_event_id = null;
+            }
+
+            if ($post->exists && $post->isDirty('news_event_id')) {
+                $post->news_event_manual_override = true;
+            }
+        });
+
         static::creating(function (Post $post): void {
             $post->is_nklens_original = $post->source_id === null;
         });
@@ -83,6 +98,7 @@ class Post extends Model
         'source_id',
         'user_id',
         'category_id',
+        'news_event_id',
         'title',
         'excerpt',
         'no_excerpt_reason',
@@ -112,6 +128,7 @@ class Post extends Model
             'source_published_at' => 'datetime',
             'is_nklens_original' => 'boolean',
             'strong_language' => 'boolean',
+            'news_event_manual_override' => 'boolean',
             'audio_generated_at' => 'datetime',
             'proposal_techniques' => 'array',
             'propaganda_techniques' => 'array',
@@ -188,6 +205,12 @@ class Post extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /** @return BelongsTo<NewsEvent, $this> */
+    public function newsEvent(): BelongsTo
+    {
+        return $this->belongsTo(NewsEvent::class);
     }
 
     /** @return HasMany<PostTranslation, $this> */
