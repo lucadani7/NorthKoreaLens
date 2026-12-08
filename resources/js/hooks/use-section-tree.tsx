@@ -5,6 +5,7 @@ import {
     BookOpen,
     CalendarDays,
     ChartLine,
+    ChartPie,
     Clapperboard,
     Coins,
     FileText,
@@ -40,6 +41,7 @@ import {
     SECTION_GROUPS,
     SINGLE_ENTRIES,
 } from '@/lib/section-groups';
+import { statistics } from '@/routes/propaganda';
 import { siteLinks } from '@/lib/site-links';
 import {
     calendar,
@@ -204,6 +206,13 @@ export function useSectionTree(
                     active:
                         active === propaganda.slug &&
                         activeSource === RODONG_SINMUN,
+                },
+                {
+                    key: 'propaganda-statistics',
+                    label: t('Statistics'),
+                    href: statistics(),
+                    icon: ChartPie,
+                    active: active === 'propaganda-statistics',
                 },
             ],
         });

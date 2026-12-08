@@ -6,6 +6,8 @@ use App\Data\GlossaryTermData;
 use App\Data\PostData;
 use App\Glossary\Glossary;
 use App\Models\Post;
+use App\Models\RodongRevision;
+use App\Models\Source;
 use App\Services\PostAudioService;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -36,12 +38,28 @@ class PostController extends Controller
             ? array_map(fn (array $term) => GlossaryTermData::fromTerm($term, $audioLocale), Glossary::termsIn($body, $audioLocale))
             : [];
 
+        $revisionHistory = $post->source?->slug === Source::RODONG_SINMUN && $post->isPropaganda()
+            ? $post->rodongRevisions()->where('status', RodongRevision::APPROVED)
+                ->where('source_url', $post->original_url)
+                ->latest('id')
+                ->get()
+                ->map(fn (RodongRevision $revision) => [
+                    'id' => $revision->getKey(),
+                    'before' => $revision->differences['before'] ?? [],
+                    'after' => $revision->differences['after'] ?? [],
+                    'from' => $revision->previous_checked_at?->toIso8601String(),
+                    'to' => $revision->checked_at->toIso8601String(),
+                    'explanation' => $revision->explanation,
+                ])->all()
+            : [];
+
         return Inertia::render('post', [
             'post' => PostData::fromModel($post, includeOriginalEditorialNote: true),
             // Full text only exists for content written by the NK Lens team.
             'body' => $post->localized('body', $locale),
             'audioUrl' => $post->isOriginalByNkLens() ? $audio->audioUrlFor($post, $audioLocale) : null,
             'glossary' => $glossary,
+            'revisionHistory' => $revisionHistory,
             'related' => PostData::collect($related),
             // Highlighted in the sections column and the phone menu.
             'activeCategory' => $post->category->slug,

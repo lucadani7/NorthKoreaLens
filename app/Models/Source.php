@@ -37,6 +37,8 @@ use Illuminate\Support\Facades\Storage;
  */
 class Source extends Model
 {
+    public const RODONG_SINMUN = 'rodong-sinmun';
+
     /** @use HasFactory<SourceFactory> */
     use HasFactory;
 

@@ -3,6 +3,8 @@ import { Rss } from 'lucide-react';
 import TodayCard from '@/components/calendar/today-card';
 import NewsEvent, { type NewsEventData } from '@/components/feed/news-event';
 import PostCard from '@/components/feed/post-card';
+import RodongIntroduction from '@/components/feed/rodong-introduction';
+import { RODONG_SINMUN } from '@/hooks/use-section-tree';
 import LaunchCounter from '@/components/launches/launch-counter';
 import TopicFilter from '@/components/feed/topic-filter';
 import SectionsLayout from '@/components/sections-layout';
@@ -21,6 +23,8 @@ type Props = {
     categories: App.Data.CategoryData[];
     activeCategory: string | null;
     activeSource?: string | null;
+    showRodongIntro: boolean;
+    showRodongSouthKoreaNote: boolean;
     activeSince: number | null;
     /** Topics with published posts in this section; empty outside a section. */
     topics: App.Data.TopicData[];
@@ -79,6 +83,8 @@ export default function Feed({
     categories,
     activeCategory,
     activeSource,
+    showRodongIntro,
+    showRodongSouthKoreaNote,
     activeSince,
     topics,
     activeTopic,
@@ -105,6 +111,8 @@ export default function Feed({
     const current = categories.find(
         (category) => category.slug === activeCategory,
     );
+    const isRodong = activeSource === RODONG_SINMUN;
+    const title = isRodong ? 'Rodong Sinmun' : current?.name;
     const sectionNote = activeCategory ? SECTION_NOTES[activeCategory] : null;
     const emptyNote =
         (activeCategory && EMPTY_NOTES[activeCategory]) ??
@@ -112,20 +120,24 @@ export default function Feed({
 
     return (
         <>
-            <Head title={current?.name ?? t('Feed')} />
+            <Head title={title ?? t('Feed')} />
 
             <SectionsLayout active={activeCategory}>
                 {/* On phones the sections are in the header menu; the current one is named here. */}
-                <div className="lg:hidden">
+                <div className={isRodong ? undefined : 'lg:hidden'}>
                     {activeGroupName && (
                         <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
                             {activeGroupName} <span aria-hidden="true">›</span>
                         </p>
                     )}
-                    <h1 className="font-display text-2xl font-bold">
-                        {current?.name}
-                    </h1>
+                    <h1 className="font-display text-2xl font-bold">{title}</h1>
                 </div>
+
+                {showRodongIntro && (
+                    <RodongIntroduction
+                        showSouthKoreaNote={showRodongSouthKoreaNote}
+                    />
+                )}
 
                 {/* Not translated: RSS is called that everywhere. */}
                 <div className="-mb-2 flex justify-end">

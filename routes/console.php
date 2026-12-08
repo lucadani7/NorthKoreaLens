@@ -26,3 +26,6 @@ Schedule::command('nk-alert:scan')->everyMinute()->withoutOverlapping();
 
 // Visit the external links of the site and the "original article" of 100 posts a week, and tell the owner about the dead ones.
 Schedule::command('links:check --posts=100')->weeklyOn(0, '04:41')->withoutOverlapping();
+
+// Compare the original Rodong Sinmun articles for editorial review.
+Schedule::command('rodong-rewind:check')->cron(config('rodong-rewind.cron'))->withoutOverlapping();

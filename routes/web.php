@@ -12,6 +12,7 @@ use App\Http\Controllers\MarketPricesController;
 use App\Http\Controllers\NkAlertController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\PropagandaStatisticsController;
 use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\RssController;
 use App\Http\Controllers\SearchController;
@@ -27,16 +28,17 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('{locale}')
     ->where(['locale' => implode('|', LocalizedUrl::locales())])
     ->group(function () {
-        Route::get('/', FeedController::class)->name('home');
+        Route::get('/', FeedController::class)->middleware('cache.headers:private;no_store')->name('home');
         Route::get('search', SearchController::class)->name('search');
         Route::get('rss', RssController::class)->name('rss');
-        Route::get('posts/{post}', [PostController::class, 'show'])->name('posts.show');
+        Route::get('posts/{post}', [PostController::class, 'show'])->middleware('cache.headers:private;no_store')->name('posts.show');
         // Pages written in Markdown: resources/content/pages/{page}/{locale}.md
         Route::get('about', PageController::class)->defaults('page', 'about')->name('about');
         Route::get('editorial-policy', PageController::class)->defaults('page', 'editorial-policy')->name('editorial-policy');
         Route::get('how-to-help', PageController::class)->defaults('page', 'how-to-help')->name('how-to-help');
         Route::get('updates', PageController::class)->defaults('page', 'updates')->name('updates');
         Route::get('sources', SourcesController::class)->name('sources');
+        Route::get('propaganda/statistics', PropagandaStatisticsController::class)->name('propaganda.statistics');
         Route::get('geography', GeographyController::class)->name('geography');
         Route::get('glossary', GlossaryController::class)->name('glossary');
         Route::get('calendar', CalendarController::class)->name('calendar');

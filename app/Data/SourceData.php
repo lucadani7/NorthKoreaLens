@@ -25,13 +25,16 @@ class SourceData extends Data
 
     public static function fromModel(Source $source): self
     {
+        $region = VisitorRegion::current();
+        $hideWebsite = $region->isSouthKorea() && $source->slug === Source::RODONG_SINMUN;
+
         return new self(
             id: $source->id,
             name: $source->name,
             slug: $source->slug,
             logoUrl: $source->logoUrl(),
             type: $source->type,
-            websiteUrl: VisitorRegion::current()->allows($source->website_url) ? $source->website_url : null,
+            websiteUrl: ! $hideWebsite && $region->allows($source->website_url) ? $source->website_url : null,
             forbidsAi: $source->forbids_ai,
             notice: $source->notice(),
         );

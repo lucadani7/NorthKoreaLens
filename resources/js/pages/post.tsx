@@ -23,7 +23,17 @@ import { editorialPolicy, home } from '@/routes';
 import { create as createEditorialReport } from '@/routes/editorial-reports';
 import { show } from '@/routes/posts';
 
+type Revision = {
+    id: number;
+    before: string[];
+    after: string[];
+    from: string;
+    to: string;
+    explanation: string | null;
+};
+
 type Props = {
+    revisionHistory: Revision[];
     post: App.Data.PostData;
     /** Full text of a team post; null for articles from other sources. */
     body: string | null;
@@ -44,8 +54,14 @@ export default function Post({
     now,
     related,
     glossary,
+    revisionHistory,
 }: Props) {
     const { t, locale } = useTranslation();
+    const verificationDate = new Intl.DateTimeFormat(locale, {
+        dateStyle: 'medium',
+        timeStyle: 'long',
+        timeZone: 'UTC',
+    });
     const author = post.source?.name ?? 'NK Lens';
     // Team posts use plain text with section headings, pipe tables and **strong** spans; raw HTML is never rendered.
     const paragraphs = (body ?? '')
@@ -140,6 +156,11 @@ export default function Post({
                         >
                             <KeepHyphenated text={post.title} />
                         </h1>
+                        {post.originalTitle && (
+                            <p className="text-sm text-muted-foreground">
+                                {post.originalTitle}
+                            </p>
+                        )}
 
                         {audioUrl && (
                             <PostAudioPlayer
@@ -247,6 +268,71 @@ export default function Post({
 
                         {/* Not on posts from sources that forbid AI tools (e.g. Yonhap). */}
                         {!post.source?.forbidsAi && <AskAi post={post} />}
+
+                        {revisionHistory.length > 0 && (
+                            <section
+                                aria-labelledby="revision-history"
+                                className="space-y-4 border-t border-slate-200 pt-4 dark:border-slate-700"
+                            >
+                                <h2
+                                    id="revision-history"
+                                    className="text-xl font-semibold"
+                                >
+                                    {t('Revision history')}
+                                </h2>
+                                {revisionHistory.map((revision) => (
+                                    <div key={revision.id} className="space-y-2">
+                                        <p className="font-semibold">
+                                            {t(
+                                                'The article text changed between two checks',
+                                            )}
+                                        </p>
+                                        <p className="text-sm">
+                                            <time dateTime={revision.from}>
+                                                {verificationDate.format(
+                                                    new Date(revision.from),
+                                                )}
+                                            </time>
+                                            {' – '}
+                                            <time dateTime={revision.to}>
+                                                {verificationDate.format(
+                                                    new Date(revision.to),
+                                                )}
+                                            </time>
+                                        </p>
+                                        {revision.before.length > 0 && (
+                                            <div>
+                                                <h3 className="font-medium">
+                                                    {t('Before')}
+                                                </h3>
+                                                {revision.before.map((passage, index) => (
+                                                    <p key={index}>
+                                                        <del>{passage}</del>
+                                                    </p>
+                                                ))}
+                                            </div>
+                                        )}
+                                        {revision.after.length > 0 && (
+                                            <div>
+                                                <h3 className="font-medium">
+                                                    {t('After')}
+                                                </h3>
+                                                {revision.after.map((passage, index) => (
+                                                    <p key={index}>
+                                                        <ins>{passage}</ins>
+                                                    </p>
+                                                ))}
+                                            </div>
+                                        )}
+                                        {revision.explanation && (
+                                            <p className="whitespace-pre-wrap">
+                                                {revision.explanation}
+                                            </p>
+                                        )}
+                                    </div>
+                                ))}
+                            </section>
+                        )}
 
                         <div className="flex min-w-0 flex-wrap items-center gap-3">
                             {post.originalUrl && (

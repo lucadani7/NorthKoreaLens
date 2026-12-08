@@ -116,6 +116,7 @@ nextPageUrl: string | null,
 export type PostData = {
 id: number,
 title: string,
+originalTitle: string | null,
 excerpt: string | null,
 noExcerptReason: string | null,
 originalUrl: string | null,

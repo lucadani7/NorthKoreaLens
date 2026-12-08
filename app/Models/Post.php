@@ -225,6 +225,21 @@ class Post extends Model
         return $this->hasMany(EditorialReport::class);
     }
 
+    /** @return HasMany<RodongRevision, $this> */
+    public function rodongRevisions(): HasMany
+    {
+        return $this->hasMany(RodongRevision::class);
+    }
+
+    /** @param Builder<Post> $query */
+    public function scopeForRodongRewind(Builder $query): void
+    {
+        $query->propaganda()
+            ->whereHas('source', fn (Builder $source) => $source->where('slug', Source::RODONG_SINMUN))
+            ->whereNotNull('original_url')
+            ->where('original_url', '<>', '');
+    }
+
     /** @return BelongsToMany<Topic, $this> */
     public function topics(): BelongsToMany
     {
