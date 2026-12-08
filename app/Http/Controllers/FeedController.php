@@ -15,6 +15,7 @@ use App\Models\Source;
 use App\Models\Topic;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -63,8 +64,17 @@ class FeedController extends Controller
         ), 404);
 
         $locale = app()->getLocale();
+        $now = now();
+        $since = $request->query('since');
+        $since = $category->slug === Category::DEFAULT
+            && is_string($since)
+            && preg_match('/^[1-9][0-9]{0,9}$/D', $since)
+            && (int) $since <= $now->timestamp
+                ? (int) $since
+                : null;
 
         $feed = Post::feed()
+            ->when($since !== null, fn ($query) => $query->where('published_at', '>', Carbon::createFromTimestamp($since, $now->timezone)))
             ->with(['source', 'category', 'topics', 'translations' => fn ($query) => $query->where('locale', $locale)])
             ->when($topic, fn ($query) => $query->whereHas('topics', fn ($q) => $q->whereKey($topic?->id)))
             ->when($category->isPropaganda(), fn ($query) => $query->propaganda())
@@ -122,8 +132,9 @@ class FeedController extends Controller
                 ->get()),
             'activeTopic' => $topic?->slug,
             'activeSource' => $sourceSlug,
+            'activeSince' => $since,
             // Server time, so relative dates render the same on the server and in the browser.
-            'now' => now()->toIso8601String(),
+            'now' => $now->toIso8601String(),
             // "Today in the Intercorean Calendar", on the first page of the home page only.
             'calendarToday' => $category->slug === Category::DEFAULT && $topic === null && $posts->currentPage() === 1
                 ? (new CalendarPresenter(IntercoreanCalendar::fromFile(), $locale))->today(now(IntercoreanCalendar::TIME_ZONE)->toDateString())

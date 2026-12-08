@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\NewsEvent;
 use App\Models\Post;
 use App\Models\Source;
+use App\Models\Topic;
 use Database\Seeders\CategorySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -127,6 +128,50 @@ class FeedTest extends TestCase
         $this->get(route('home', ['category' => 'analysis']))->assertInertia(fn (Assert $page) => $page
             ->where('posts.0.id', $newest->id)
             ->has('events', 0)
+        );
+    }
+
+    public function test_news_since_a_visit_uses_publication_date_through_pagination_and_topics(): void
+    {
+        $news = $this->category('news');
+        $cutoff = now()->subDay()->startOfSecond();
+        $topic = Topic::create(['slug' => 'history', 'sort_order' => 1]);
+        $event = NewsEvent::create(['title' => 'Shipyard visit']);
+        Post::factory()->for($news)->for($event)->hasAttached($topic)
+            ->create(['published_at' => $cutoff]);
+        $recent = Post::factory()->for($news)->for($event)->hasAttached($topic)
+            ->create(['published_at' => $cutoff->copy()->addHour(), 'source_published_at' => $cutoff->copy()->subWeek()]);
+        Post::factory()->count(FeedController::PER_PAGE)->for($news)
+            ->create(['published_at' => $cutoff->copy()->addMinutes(30)]);
+        $analysis = Post::factory()->for($this->category('analysis'))->create(['published_at' => $cutoff]);
+        $since = $cutoff->timestamp;
+
+        $this->get(route('home', ['since' => $since]))->assertInertia(fn (Assert $page) => $page
+            ->where('activeSince', $since)
+            ->where('pagination.total', FeedController::PER_PAGE + 1)
+            ->where('posts.0.id', $recent->id)
+            ->has('events.0.posts', 1)
+            ->where('pagination.nextPageUrl', fn (string $url) => str_contains($url, "since={$since}"))
+        );
+
+        $this->get(route('home', ['since' => $since, 'page' => 2]))->assertInertia(fn (Assert $page) => $page
+            ->has('posts', 1)
+            ->where('activeSince', $since)
+        );
+
+        $this->get(route('home', ['since' => $since, 'topic' => $topic->slug]))->assertInertia(fn (Assert $page) => $page
+            ->has('posts', 1)
+            ->where('posts.0.id', $recent->id)
+            ->where('activeSince', $since)
+        );
+
+        $this->get(route('home', ['since' => $since, 'category' => 'analysis']))->assertInertia(fn (Assert $page) => $page
+            ->where('activeSince', null)
+            ->where('posts.0.id', $analysis->id)
+        );
+
+        $this->get(route('home', ['since' => ['invalid']]))->assertInertia(fn (Assert $page) => $page
+            ->where('activeSince', null)
         );
     }
 

@@ -6,10 +6,11 @@ import PostCard from '@/components/feed/post-card';
 import LaunchCounter from '@/components/launches/launch-counter';
 import TopicFilter from '@/components/feed/topic-filter';
 import SectionsLayout from '@/components/sections-layout';
+import { useNewsVisit } from '@/hooks/use-news-visit';
 import { useSectionGroupNames } from '@/hooks/use-section-group-names';
 import { useTranslation } from '@/hooks/use-translation';
-import { groupKeyOf } from '@/lib/section-groups';
-import { rss } from '@/routes';
+import { DEFAULT_SECTION, groupKeyOf } from '@/lib/section-groups';
+import { home, rss } from '@/routes';
 import { cn } from '@/lib/utils';
 import { warningBox } from '@/lib/warning-colors';
 
@@ -20,6 +21,7 @@ type Props = {
     categories: App.Data.CategoryData[];
     activeCategory: string | null;
     activeSource?: string | null;
+    activeSince: number | null;
     /** Topics with published posts in this section; empty outside a section. */
     topics: App.Data.TopicData[];
     activeTopic: string | null;
@@ -77,6 +79,7 @@ export default function Feed({
     categories,
     activeCategory,
     activeSource,
+    activeSince,
     topics,
     activeTopic,
     now: serverNow,
@@ -84,6 +87,11 @@ export default function Feed({
 }: Props) {
     // The server's clock keeps relative times identical in the SSR HTML and after hydration.
     const now = new Date(serverNow);
+    const previousVisit = useNewsVisit(
+        activeCategory === DEFAULT_SECTION,
+        serverNow,
+    );
+    const since = activeSince ?? previousVisit;
     const eventsByPost = new Map(
         events.map((event) => [event.leadPostId, event]),
     );
@@ -164,18 +172,47 @@ export default function Feed({
                         <LaunchCounter counter={launchCounter} linkToLog />
                     )}
 
+                    {since !== null && (
+                        <Link
+                            href={home(undefined, {
+                                query: {
+                                    topic: activeTopic ?? undefined,
+                                    since:
+                                        activeSince === null
+                                            ? since
+                                            : undefined,
+                                },
+                            })}
+                            aria-current={
+                                activeSince !== null ? 'true' : undefined
+                            }
+                            className={cn(
+                                'self-start rounded-full border border-nk-blue px-4 py-2 text-sm font-semibold dark:border-sky-300',
+                                activeSince === null
+                                    ? 'text-nk-blue hover:bg-nk-blue/10 dark:text-sky-300'
+                                    : 'bg-nk-blue text-white dark:bg-sky-300 dark:text-slate-950',
+                            )}
+                            preserveScroll
+                        >
+                            {t('Since your last visit')}
+                        </Link>
+                    )}
+
                     {activeCategory && (topics.length > 0 || hasLaunchLog) && (
                         <TopicFilter
                             category={activeCategory}
                             topics={topics}
                             active={activeTopic}
+                            since={activeSince}
                             launchLog={hasLaunchLog ? 'link' : undefined}
                         />
                     )}
 
                     {posts.length === 0 ? (
                         <p className="rounded-xl bg-white p-8 text-center text-slate-600 dark:bg-slate-900 dark:text-slate-400">
-                            {t(emptyNote)}
+                            {activeSince !== null
+                                ? t('No articles since your last visit.')
+                                : t(emptyNote)}
                         </p>
                     ) : (
                         posts.map((post) => {

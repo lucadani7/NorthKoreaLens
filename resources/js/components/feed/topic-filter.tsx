@@ -9,6 +9,7 @@ type Props = {
     category: string;
     topics: App.Data.TopicData[];
     active: string | null;
+    since?: number | null;
     /** The launch log is a tag of the Missiles and nuclear program section: shown, or shown and selected. */
     launchLog?: 'link' | 'selected';
 };
@@ -21,9 +22,14 @@ export default function TopicFilter({
     category,
     topics,
     active,
+    since,
     launchLog,
 }: Props) {
     const { t } = useTranslation();
+    const sectionQuery =
+        category === DEFAULT_SECTION
+            ? { since: since ?? undefined }
+            : { category };
 
     const style = (selected: boolean) =>
         cn(
@@ -38,11 +44,7 @@ export default function TopicFilter({
     return (
         <nav aria-label={t('Topics')} className="flex flex-wrap gap-2">
             <Link
-                href={
-                    category === DEFAULT_SECTION
-                        ? home()
-                        : home(undefined, { query: { category } })
-                }
+                href={home(undefined, { query: sectionQuery })}
                 aria-current={
                     active === null && launchLog !== 'selected'
                         ? 'page'
@@ -57,10 +59,7 @@ export default function TopicFilter({
                 <Link
                     key={topic.id}
                     href={home(undefined, {
-                        query:
-                            category === DEFAULT_SECTION
-                                ? { topic: topic.slug }
-                                : { category, topic: topic.slug },
+                        query: { ...sectionQuery, topic: topic.slug },
                     })}
                     aria-current={active === topic.slug ? 'page' : undefined}
                     preserveScroll
