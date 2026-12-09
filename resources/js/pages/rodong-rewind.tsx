@@ -46,7 +46,10 @@ export default function RodongRewind({ revisions, pagination }: Props) {
                     ) : (
                         <ul className="divide-y divide-border border-y border-border">
                             {revisions.map((revision) => (
-                                <li key={revision.id} className="space-y-2 py-4">
+                                <li
+                                    key={revision.id}
+                                    className="space-y-2 py-4"
+                                >
                                     <h2 className="text-lg font-semibold">
                                         {revision.title}
                                     </h2>

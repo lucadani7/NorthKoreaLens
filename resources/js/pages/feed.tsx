@@ -74,7 +74,6 @@ const EMPTY_NOTES: Record<string, string> = {
     documentaries: 'No videos here yet.',
 };
 
-
 export default function Feed({
     posts,
     events,
