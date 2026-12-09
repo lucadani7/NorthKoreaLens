@@ -169,6 +169,7 @@ name: string,
 };
 }
 namespace Enums {
+export type RodongChangeType = 'correction' | 'rewording' | 'substantive';
 export type SourceType = 'independent' | 'analysis' | 'testimony' | 'travel_vlog' | 'state_media';
 }
 }
