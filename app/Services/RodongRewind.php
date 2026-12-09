@@ -62,7 +62,13 @@ class RodongRewind
                 }
 
                 if ($previous !== null && $previous->title === $title && $previous->paragraphs === $paragraphs) {
-                    $previous->update(['last_confirmed_at' => $checkedAt]);
+                    // A retry can succeed in the same second as a failure without creating a revision.
+                    $lastFailure = $current->rodongRevisions()->where('source_url', $url)
+                        ->where('status', RodongRevision::FAILED)->max('id');
+                    $previous->update([
+                        'last_confirmed_at' => $checkedAt,
+                        'last_confirmed_after_failure_id' => $lastFailure ?? 0,
+                    ]);
 
                     return true;
                 }

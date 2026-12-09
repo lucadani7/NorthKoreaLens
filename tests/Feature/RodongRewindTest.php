@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\RodongChangeType;
+use App\Filament\Pages\RodongCheckStatusPage;
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Posts\RelationManagers\RodongRevisionsRelationManager;
@@ -356,6 +357,69 @@ class RodongRewindTest extends TestCase
             ->has('revisions', 1)
             ->where('revisions.0.id', $rewording->id)
             ->where('revisions.0.changeTypeLabel', 'Reformulare'));
+    }
+
+    public function test_admin_check_status_tracks_failures_and_an_unchanged_success(): void
+    {
+        $post = $this->rodongPost();
+        $other = $post->replicate();
+        $other->guid = null;
+        $other->original_url = self::URL.'2';
+        $other->save();
+
+        $this->travelTo(now()->startOfHour());
+        $baselineAt = now();
+        $article = $this->article('Headline', 'Original text.');
+        Http::preventStrayRequests();
+        Http::fake([
+            self::URL => Http::sequence()->push($article)->pushStatus(503)->pushStatus(502)->push($article),
+        ]);
+
+        $url = RodongCheckStatusPage::getUrl();
+        $this->get($url)->assertRedirect('/admin/login');
+        $this->actingAs(User::factory()->create())->get($url)->assertForbidden();
+        $this->actingAs(User::factory()->admin()->create())->get($url)->assertOk();
+
+        Livewire::test(RodongCheckStatusPage::class)
+            ->assertCanSeeTableRecords([$post, $other])
+            ->assertTableColumnStateSet('check_status', 'never', $post)
+            ->assertTableColumnStateSet('last_attempt_at', null, $post)
+            ->assertSee('Unavailable');
+
+        $this->artisan('rodong-rewind:check', ['--post' => $post->id])->assertSuccessful();
+        $this->travel(1)->hours();
+        $failedAt = now();
+        $this->artisan('rodong-rewind:check', ['--post' => $post->id])->assertFailed();
+        $this->artisan('rodong-rewind:check', ['--post' => $post->id])->assertFailed();
+
+        Livewire::test(RodongCheckStatusPage::class)
+            ->assertTableColumnStateSet('check_status', 'failed', $post)
+            ->assertTableColumnStateSet('last_attempt_at', $failedAt, $post)
+            ->assertTableColumnStateSet('last_success_at', $baselineAt, $post)
+            ->assertTableColumnStateSet('consecutive_failures', 2, $post)
+            ->assertTableColumnStateSet('last_failure_reason', 'Unexpected HTTP status 502.', $post)
+            ->filterTable('failed')
+            ->assertCanSeeTableRecords([$post])
+            ->assertCanNotSeeTableRecords([$other]);
+
+        // Recovery can happen in the same second as the last failure.
+        $this->artisan('rodong-rewind:check', ['--post' => $post->id])->assertSuccessful();
+        $this->assertSame(1, $post->rodongRevisions()->whereNotNull('title')->count());
+        Livewire::test(RodongCheckStatusPage::class)
+            ->assertTableColumnStateSet('check_status', 'succeeded', $post)
+            ->assertTableColumnStateSet('last_attempt_at', $failedAt, $post)
+            ->assertTableColumnStateSet('last_success_at', $failedAt, $post)
+            ->assertTableColumnStateSet('consecutive_failures', 0, $post)
+            ->assertTableColumnStateSet('last_failure_reason', 'Unexpected HTTP status 502.', $post)
+            ->filterTable('failed')
+            ->assertCanNotSeeTableRecords([$post, $other]);
+
+        $this->actingAsGuest()->get(route('posts.show', ['post' => $post]))
+            ->assertInertia(fn (Assert $page) => $page->has('revisionHistory', 0))
+            ->assertDontSee('Unexpected HTTP status');
+        $this->get(route('propaganda.rodong-rewind'))
+            ->assertInertia(fn (Assert $page) => $page->has('revisions', 0))
+            ->assertDontSee('Unexpected HTTP status');
     }
 
     private function pendingChange(Post $post, string $text): RodongRevision

@@ -39,7 +39,7 @@ class RodongRevision extends Model
 
     protected $fillable = [
         'source_url', 'status', 'checked_at', 'last_confirmed_at', 'previous_checked_at',
-        'previous_id', 'title', 'paragraphs', 'differences', 'error',
+        'previous_id', 'title', 'paragraphs', 'differences', 'error', 'last_confirmed_after_failure_id',
     ];
 
     protected function casts(): array
