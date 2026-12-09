@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\RodongChangeType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,7 @@ use Illuminate\Support\Carbon;
 /**
  * @property string $source_url
  * @property string $status
+ * @property RodongChangeType|null $change_type
  * @property Carbon|null $approved_at
  * @property Carbon $checked_at
  * @property Carbon|null $last_confirmed_at
@@ -44,6 +46,7 @@ class RodongRevision extends Model
     {
         return [
             'approved_at' => 'datetime',
+            'change_type' => RodongChangeType::class,
             'checked_at' => 'datetime',
             'last_confirmed_at' => 'datetime',
             'previous_checked_at' => 'datetime',
@@ -77,13 +80,20 @@ class RodongRevision extends Model
         return 'rodong-revision-'.$this->getKey();
     }
 
-    public function review(bool $approve, ?string $explanation): void
+    public function review(bool $approve, ?string $explanation, ?RodongChangeType $changeType = null): void
     {
         // A second editor cannot overwrite a decision made while the modal was open.
         static::whereKey($this->getKey())->where('status', self::PENDING)->update([
             'status' => $approve ? self::APPROVED : self::REJECTED,
             'explanation' => $explanation,
             'approved_at' => $approve ? now() : null,
+            'change_type' => $approve ? $changeType?->value : null,
         ]);
+    }
+
+    public function changeClassification(?RodongChangeType $changeType): void
+    {
+        static::whereKey($this->getKey())->where('status', self::APPROVED)
+            ->update(['change_type' => $changeType?->value]);
     }
 }

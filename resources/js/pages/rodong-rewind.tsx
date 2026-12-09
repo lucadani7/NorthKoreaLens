@@ -1,23 +1,33 @@
-import { Head } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import FeedPagination from '@/components/feed/feed-pagination';
 import CheckInterval from '@/components/propaganda/check-interval';
 import SectionsLayout from '@/components/sections-layout';
+import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
+import { rodongRewind } from '@/routes/propaganda';
 
 type Props = {
+    activeType: string | null;
+    changeTypes: { value: string; label: string }[];
     revisions: {
         id: number;
         title: string;
         from: string | null;
         to: string;
         explanation: string | null;
+        changeTypeLabel: string | null;
         comparisonUrl: string;
     }[];
     pagination: App.Data.PaginationData;
 };
 
-export default function RodongRewind({ revisions, pagination }: Props) {
-    const { t } = useTranslation();
+export default function RodongRewind({
+    activeType,
+    changeTypes,
+    revisions,
+    pagination,
+}: Props) {
+    const { t, locale } = useTranslation();
     const [beforeNewspaper, afterNewspaper] = t(
         'I revisit articles from :newspaper and compare them with the versions I saved. Here you can see what changed after the NK Lens editors review and approve each change.',
     ).split(':newspaper');
@@ -39,6 +49,28 @@ export default function RodongRewind({ revisions, pagination }: Props) {
                         </p>
                     </header>
 
+                    <label className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                        {t('Change type')}
+                        <select
+                            className="min-h-11 rounded-lg border border-border bg-background px-3 text-sm"
+                            value={activeType ?? ''}
+                            onChange={(event) => {
+                                const type = event.currentTarget.value;
+                                router.get(
+                                    rodongRewind.url({ locale }),
+                                    type ? { type } : {},
+                                );
+                            }}
+                        >
+                            <option value="">{t('All')}</option>
+                            {changeTypes.map(({ value, label }) => (
+                                <option key={value} value={value}>
+                                    {label}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+
                     {revisions.length === 0 ? (
                         <p className="text-muted-foreground">
                             {t('No changes have been published yet.')}
@@ -50,9 +82,16 @@ export default function RodongRewind({ revisions, pagination }: Props) {
                                     key={revision.id}
                                     className="space-y-2 py-4"
                                 >
-                                    <h2 className="text-lg font-semibold">
-                                        {revision.title}
-                                    </h2>
+                                    <div className="flex flex-wrap items-baseline gap-2">
+                                        <h2 className="text-lg font-semibold">
+                                            {revision.title}
+                                        </h2>
+                                        {revision.changeTypeLabel && (
+                                            <Badge variant="secondary">
+                                                {revision.changeTypeLabel}
+                                            </Badge>
+                                        )}
+                                    </div>
                                     <CheckInterval
                                         from={revision.from}
                                         to={revision.to}

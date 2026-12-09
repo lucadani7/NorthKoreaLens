@@ -17,6 +17,7 @@ import StrongLanguageNotice from '@/components/feed/strong-language-notice';
 import YouTubeEmbed from '@/components/youtube-embed';
 import PropagandaBanner from '@/components/feed/propaganda-banner';
 import SectionsLayout from '@/components/sections-layout';
+import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
 import { categoryBadge, isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
@@ -33,6 +34,7 @@ type Revision = {
     from: string | null;
     to: string | null;
     explanation: string | null;
+    changeTypeLabel: string | null;
 };
 
 type Props = {
@@ -291,11 +293,18 @@ export default function Post({
                                         id={revision.anchor}
                                         className="scroll-mt-24 space-y-2"
                                     >
-                                        <p className="font-semibold">
-                                            {t(
-                                                'The article text changed between two checks',
+                                        <div className="flex flex-wrap items-baseline gap-2">
+                                            <p className="font-semibold">
+                                                {t(
+                                                    'The article text changed between two checks',
+                                                )}
+                                            </p>
+                                            {revision.changeTypeLabel && (
+                                                <Badge variant="secondary">
+                                                    {revision.changeTypeLabel}
+                                                </Badge>
                                             )}
-                                        </p>
+                                        </div>
                                         <CheckInterval
                                             from={revision.from}
                                             to={revision.to}

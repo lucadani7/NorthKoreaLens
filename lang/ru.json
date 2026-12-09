@@ -1,4 +1,9 @@
 {
+    "Change type": "Тип изменения",
+    "Edit change type": "Изменить тип правки",
+    "Correction": "Исправление",
+    "Rewording": "Переформулировка",
+    "Substantive change": "Содержательное изменение",
     "How did RodongRewind check?": "Как проверял RodongRewind?",
     "Last check with the previous text": "Последняя проверка с прежним текстом",
     "First check with the changed text": "Первая проверка с изменённым текстом",

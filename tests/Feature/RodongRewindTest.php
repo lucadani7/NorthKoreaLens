@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\RodongChangeType;
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Posts\RelationManagers\RodongRevisionsRelationManager;
@@ -257,6 +258,104 @@ class RodongRewindTest extends TestCase
             ->has('revisions', 1)
             ->where('pagination.currentPage', 2)
             ->where('pagination.previousPageUrl', $listing.'?page=1'));
+    }
+
+    public function test_editors_can_optionally_classify_an_approval_and_correct_its_type_later(): void
+    {
+        $post = $this->rodongPost();
+        $classified = $this->pendingChange($post, 'Classified edit');
+        $unclassified = $this->pendingChange($post, 'Unclassified edit');
+        $this->actingAs(User::factory()->admin()->create());
+        $moderation = fn () => Livewire::test(RodongRevisionsRelationManager::class, [
+            'ownerRecord' => $post,
+            'pageClass' => EditPost::class,
+        ]);
+
+        $moderation()
+            ->callTableAction('approve', $classified, ['change_type' => 'unknown'])
+            ->assertHasTableActionErrors(['change_type']);
+        $this->assertSame(RodongRevision::PENDING, $classified->refresh()->status);
+
+        $moderation()
+            ->callTableAction('approve', $classified, ['change_type' => 'correction', 'explanation' => 'Editorial note'])
+            ->assertHasNoTableActionErrors()
+            ->callTableAction('approve', $unclassified)
+            ->assertHasNoTableActionErrors();
+        $this->assertSame(RodongChangeType::Correction, $classified->refresh()->change_type);
+        $this->assertSame(RodongRevision::APPROVED, $unclassified->refresh()->status);
+        $this->assertNull($unclassified->change_type);
+        $approvedAt = $classified->approved_at;
+
+        $moderation()
+            ->callTableAction('editChangeType', $classified, ['change_type' => 'unknown'])
+            ->assertHasTableActionErrors(['change_type']);
+        $this->assertSame(RodongChangeType::Correction, $classified->refresh()->change_type);
+
+        $mounted = $moderation()->mountTableAction('editChangeType', $classified);
+        $this->actingAs(User::factory()->create());
+        $mounted->call('callMountedAction')->assertStatus(403);
+        $this->assertSame(RodongChangeType::Correction, $classified->refresh()->change_type);
+
+        $this->actingAs(User::factory()->admin()->create());
+        $this->travel(1)->hours();
+        $moderation()
+            ->callTableAction('editChangeType', $classified, ['change_type' => 'rewording'])
+            ->assertHasNoTableActionErrors();
+        $this->assertSame(RodongChangeType::Rewording, $classified->refresh()->change_type);
+        $this->assertEquals($approvedAt, $classified->approved_at);
+        $this->assertSame('Editorial note', $classified->explanation);
+
+        $this->get(route('posts.show', ['locale' => 'ro', 'post' => $post]))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('revisionHistory.0.changeTypeLabel', null)
+                ->where('revisionHistory.1.changeTypeLabel', 'Reformulare'));
+
+        $moderation()
+            ->callTableAction('editChangeType', $classified, ['change_type' => null])
+            ->assertHasNoTableActionErrors();
+        $this->assertNull($classified->refresh()->change_type);
+    }
+
+    public function test_public_filter_keeps_the_type_through_pagination_and_all_includes_legacy_approvals(): void
+    {
+        $post = $this->rodongPost();
+        for ($index = 1; $index <= 21; $index++) {
+            $this->pendingChange($post, "Correction {$index}")->review(true, null, RodongChangeType::Correction);
+        }
+
+        $rewording = $this->pendingChange($post, 'Reworded text');
+        $rewording->review(true, null, RodongChangeType::Rewording);
+        $legacy = $this->pendingChange($post, 'Legacy approval');
+        RodongRevision::whereKey($legacy->id)->update(['status' => RodongRevision::APPROVED]);
+        $this->pendingChange($post, 'Pending text');
+        $this->pendingChange($post, 'Rejected text')->review(false, null);
+
+        $withdrawn = $post->replicate();
+        $withdrawn->guid = null;
+        $withdrawn->save();
+        $this->pendingChange($withdrawn, 'Withdrawn text')->review(true, null, RodongChangeType::Correction);
+        $withdrawn->delete();
+
+        $listing = route('propaganda.rodong-rewind', ['locale' => 'ro']);
+        $this->get($listing.'?page=2')->assertInertia(fn (Assert $page) => $page
+            ->where('activeType', null)
+            ->where('pagination.total', 23)
+            ->where('revisions.2.id', $legacy->id)
+            ->where('revisions.2.changeTypeLabel', null));
+
+        $filtered = $listing.'?type=correction';
+        $this->get($filtered)->assertInertia(fn (Assert $page) => $page
+            ->where('activeType', 'correction')
+            ->where('revisions.0.changeTypeLabel', 'Corectură')
+            ->where('pagination.total', 21)
+            ->where('pagination.nextPageUrl', $filtered.'&page=2'));
+        $this->get($filtered.'&page=2')->assertInertia(fn (Assert $page) => $page
+            ->has('revisions', 1)
+            ->where('pagination.previousPageUrl', $filtered.'&page=1'));
+        $this->get($listing.'?type=rewording')->assertInertia(fn (Assert $page) => $page
+            ->has('revisions', 1)
+            ->where('revisions.0.id', $rewording->id)
+            ->where('revisions.0.changeTypeLabel', 'Reformulare'));
     }
 
     private function pendingChange(Post $post, string $text): RodongRevision

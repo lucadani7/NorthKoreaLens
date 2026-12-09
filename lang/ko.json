@@ -1,4 +1,9 @@
 {
+    "Change type": "변경 유형",
+    "Edit change type": "변경 유형 수정",
+    "Correction": "교정",
+    "Rewording": "표현 변경",
+    "Substantive change": "내용 변경",
     "How did RodongRewind check?": "로동리와인드는 어떻게 확인했나요?",
     "Last check with the previous text": "이전 텍스트를 마지막으로 확인한 시각",
     "First check with the changed text": "변경된 텍스트를 처음 확인한 시각",

@@ -50,6 +50,7 @@ class PostController extends Controller
                     'from' => $revision->previous_checked_at?->toIso8601String(),
                     'to' => $revision->checked_at->toIso8601String(),
                     'explanation' => $revision->explanation,
+                    'changeTypeLabel' => $revision->change_type?->getLabel(),
                 ])->all()
             : [];
 
