@@ -281,7 +281,10 @@ export default function Post({
                                     {t('Revision history')}
                                 </h2>
                                 {revisionHistory.map((revision) => (
-                                    <div key={revision.id} className="space-y-2">
+                                    <div
+                                        key={revision.id}
+                                        className="space-y-2"
+                                    >
                                         <p className="font-semibold">
                                             {t(
                                                 'The article text changed between two checks',
@@ -305,11 +308,13 @@ export default function Post({
                                                 <h3 className="font-medium">
                                                     {t('Before')}
                                                 </h3>
-                                                {revision.before.map((passage, index) => (
-                                                    <p key={index}>
-                                                        <del>{passage}</del>
-                                                    </p>
-                                                ))}
+                                                {revision.before.map(
+                                                    (passage, index) => (
+                                                        <p key={index}>
+                                                            <del>{passage}</del>
+                                                        </p>
+                                                    ),
+                                                )}
                                             </div>
                                         )}
                                         {revision.after.length > 0 && (
@@ -317,11 +322,13 @@ export default function Post({
                                                 <h3 className="font-medium">
                                                     {t('After')}
                                                 </h3>
-                                                {revision.after.map((passage, index) => (
-                                                    <p key={index}>
-                                                        <ins>{passage}</ins>
-                                                    </p>
-                                                ))}
+                                                {revision.after.map(
+                                                    (passage, index) => (
+                                                        <p key={index}>
+                                                            <ins>{passage}</ins>
+                                                        </p>
+                                                    ),
+                                                )}
                                             </div>
                                         )}
                                         {revision.explanation && (
