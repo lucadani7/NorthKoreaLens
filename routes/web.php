@@ -14,6 +14,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\PropagandaStatisticsController;
 use App\Http\Controllers\RobotsController;
+use App\Http\Controllers\RodongRewindController;
 use App\Http\Controllers\RssController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SitemapController;
@@ -38,6 +39,7 @@ Route::prefix('{locale}')
         Route::get('how-to-help', PageController::class)->defaults('page', 'how-to-help')->name('how-to-help');
         Route::get('updates', PageController::class)->defaults('page', 'updates')->name('updates');
         Route::get('sources', SourcesController::class)->name('sources');
+        Route::get('propaganda/rodong-rewind', RodongRewindController::class)->name('propaganda.rodong-rewind');
         Route::get('propaganda/statistics', PropagandaStatisticsController::class)->name('propaganda.statistics');
         Route::get('geography', GeographyController::class)->name('geography');
         Route::get('glossary', GlossaryController::class)->name('glossary');

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Filament\Resources\Posts\Pages\EditPost;
+use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Posts\RelationManagers\RodongRevisionsRelationManager;
 use App\Models\Category;
 use App\Models\Post;
@@ -92,6 +93,12 @@ class RodongRewindTest extends TestCase
         $this->artisan('rodong-rewind:check')->assertSuccessful();
         $this->artisan('rodong-rewind:check')->assertSuccessful();
 
+        $listing = route('propaganda.rodong-rewind', ['locale' => 'ro']);
+        $this->get($listing)->assertInertia(fn (Assert $page) => $page
+            ->component('rodong-rewind')
+            ->where('activeCategory', 'rodong-rewind')
+            ->has('revisions', 0));
+
         $show = route('posts.show', $post);
         $this->get($show)->assertOk()->assertInertia(fn (Assert $page) => $page->has('revisionHistory', 0));
 
@@ -111,6 +118,14 @@ class RodongRewindTest extends TestCase
         $this->assertSame('Internal note.', $changes[1]->explanation);
         $this->actingAsGuest();
 
+        $this->get($listing, ['CF-IPCountry' => 'KR'])->assertInertia(fn (Assert $page) => $page
+            ->has('revisions', 1)
+            ->where('revisions.0.id', $changes[0]->id)
+            ->where('revisions.0.explanation', 'Editor confirmed the wording.')
+            ->missing('revisions.0.source_url'));
+        $this->assertNotNull($changes[0]->refresh()->approved_at);
+        $this->assertNull($changes[1]->approved_at);
+
         $this->get($show, ['CF-IPCountry' => 'KR'])
             ->assertInertia(fn (Assert $page) => $page
                 ->where('post.originalUrl', null)
@@ -119,6 +134,135 @@ class RodongRewindTest extends TestCase
                 ->where('revisionHistory.0.after', ['Approved passage.'])
                 ->where('revisionHistory.0.explanation', 'Editor confirmed the wording.')
                 ->missing('revisionHistory.0.source_url'));
+    }
+
+    public function test_the_public_page_is_available_to_everyone_and_the_admin_urls_are_protected(): void
+    {
+        $post = $this->rodongPost();
+        $this->pendingChange($post, 'Private change');
+        $edit = PostResource::getUrl('edit', ['record' => $post]);
+        $public = route('propaganda.rodong-rewind');
+
+        $assertPublicPage = fn () => $this->get($public)->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('rodong-rewind')->has('revisions', 0));
+
+        $assertPublicPage();
+        $this->get('/admin')->assertRedirect('/admin/login');
+        $this->get($edit)->assertRedirect('/admin/login');
+
+        $this->actingAs(User::factory()->create());
+        $assertPublicPage();
+        $this->get('/admin')->assertForbidden();
+        $this->get($edit)->assertForbidden();
+
+        $this->actingAs(User::factory()->admin()->create());
+        $assertPublicPage();
+        $this->get('/admin')->assertOk();
+        $this->get($edit)->assertOk();
+    }
+
+    public function test_moderation_rechecks_admin_access_on_every_action_request(): void
+    {
+        $post = $this->rodongPost();
+        $admin = User::factory()->admin()->create();
+        $reader = User::factory()->create();
+
+        foreach (['approve' => RodongRevision::APPROVED, 'reject' => RodongRevision::REJECTED] as $action => $status) {
+            $revision = $this->pendingChange($post, 'Private change');
+            foreach ([null, $reader, $admin] as $actor) {
+                // Start with a valid admin snapshot and an open action, then change roles.
+                $this->actingAs($admin);
+                $component = Livewire::test(RodongRevisionsRelationManager::class, [
+                    'ownerRecord' => $post,
+                    'pageClass' => EditPost::class,
+                ])->mountTableAction($action, $revision);
+
+                if ($actor === null) {
+                    $this->actingAsGuest();
+                } else {
+                    $this->actingAs($actor);
+                }
+
+                $component->call('callMountedAction')->assertStatus($actor === $admin ? 200 : 403);
+                $this->assertSame($actor === $admin ? $status : RodongRevision::PENDING, $revision->refresh()->status);
+            }
+        }
+    }
+
+    public function test_the_public_list_orders_approvals_and_links_to_distinct_comparisons(): void
+    {
+        $post = $this->rodongPost();
+        $first = $this->pendingChange($post, 'First edit');
+        $second = $this->pendingChange($post, 'Second edit');
+        $this->pendingChange($post, 'Pending edit');
+
+        // Approve in reverse check order so the listing has to use the decision time.
+        $second->review(true, null);
+        $this->travel(1)->hours();
+        $first->review(true, 'Reviewed later.');
+        $this->pendingChange($post, 'Rejected edit')->review(false, null);
+
+        $retracted = $post->replicate();
+        $retracted->guid = null;
+        $retracted->save();
+        $this->pendingChange($retracted, 'Retracted edit')->review(true, null);
+        $retracted->delete();
+
+        $unpublished = $post->replicate();
+        $unpublished->guid = null;
+        $unpublished->published_at = null;
+        $unpublished->save();
+        $this->pendingChange($unpublished, 'Unpublished edit')->review(true, null);
+
+        $postPath = route('posts.show', ['locale' => 'ro', 'post' => $post], absolute: false);
+        $listing = route('propaganda.rodong-rewind', ['locale' => 'ro']);
+        $this->withCookie(config('locales.cookie'), 'ro')->get('/propaganda/rodong-rewind')->assertRedirect($listing);
+        $this->get($listing)->assertInertia(fn (Assert $page) => $page
+            ->has('revisions', 2)
+            ->where('revisions.0.title', $post->title)
+            ->where('revisions.0.from', $first->previous_checked_at->toIso8601String())
+            ->where('revisions.0.to', $first->checked_at->toIso8601String())
+            ->where('revisions.0.comparisonUrl', $postPath.'#rodong-revision-'.$first->id)
+            ->where('revisions.1.comparisonUrl', $postPath.'#rodong-revision-'.$second->id)
+            ->where('revisions.1.explanation', null));
+
+        $this->get($postPath, ['CF-IPCountry' => 'KR'])->assertInertia(fn (Assert $page) => $page
+            ->where('post.originalUrl', null)
+            ->has('revisionHistory', 2)
+            ->where('revisionHistory.0.anchor', 'rodong-revision-'.$second->id)
+            ->where('revisionHistory.0.after', ['Second edit'])
+            ->where('revisionHistory.1.anchor', 'rodong-revision-'.$first->id)
+            ->where('revisionHistory.1.after', ['First edit']));
+    }
+
+    public function test_the_public_list_paginates_with_localized_links(): void
+    {
+        $post = $this->rodongPost();
+        for ($index = 1; $index <= 21; $index++) {
+            $this->pendingChange($post, "Edit {$index}")->review(true, null);
+        }
+
+        $listing = route('propaganda.rodong-rewind', ['locale' => 'ro']);
+        $this->get($listing)->assertInertia(fn (Assert $page) => $page
+            ->has('revisions', 20)
+            ->where('pagination.nextPageUrl', $listing.'?page=2'));
+        $this->get($listing.'?page=2')->assertInertia(fn (Assert $page) => $page
+            ->has('revisions', 1)
+            ->where('pagination.currentPage', 2)
+            ->where('pagination.previousPageUrl', $listing.'?page=1'));
+    }
+
+    private function pendingChange(Post $post, string $text): RodongRevision
+    {
+        return $post->rodongRevisions()->create([
+            'source_url' => $post->original_url,
+            'status' => RodongRevision::PENDING,
+            'checked_at' => now(),
+            'previous_checked_at' => now()->subHour(),
+            'title' => 'Headline',
+            'paragraphs' => [$text],
+            'differences' => ['before' => ['Original text'], 'after' => [$text]],
+        ]);
     }
 
     private function rodongPost(): Post

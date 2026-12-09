@@ -23,6 +23,7 @@ final class LocalizedUrl
         'updates',
         'sources',
         'propaganda/statistics',
+        'propaganda/rodong-rewind',
         'geography',
         'glossary',
         'calendar',
@@ -66,7 +67,7 @@ final class LocalizedUrl
     public static function prefixLinks(string $html, string $locale): string
     {
         return (string) preg_replace(
-            '~href="/(about|editorial-policy|how-to-help|updates|sources|propaganda/statistics|geography|glossary|calendar|market-prices|launches|team|search|posts)(?=[/?#"])~',
+            '~href="/(about|editorial-policy|how-to-help|updates|sources|propaganda/(?:statistics|rodong-rewind)|geography|glossary|calendar|market-prices|launches|team|search|posts)(?=[/?#"])~',
             'href="/'.$locale.'/$1',
             $html,
         );

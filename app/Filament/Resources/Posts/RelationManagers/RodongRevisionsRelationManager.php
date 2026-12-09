@@ -4,7 +4,9 @@ namespace App\Filament\Resources\Posts\RelationManagers;
 
 use App\Models\Post;
 use App\Models\RodongRevision;
+use App\Models\User;
 use Filament\Actions\Action;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\Textarea;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
@@ -17,6 +19,14 @@ class RodongRevisionsRelationManager extends RelationManager
     protected static string $relationship = 'rodongRevisions';
 
     protected static ?string $title = 'RodongRewind';
+
+    public function boot(): void
+    {
+        $panel = Filament::getCurrentOrDefaultPanel();
+        $user = $panel->auth()->user();
+
+        abort_unless($user instanceof User && $user->canAccessPanel($panel), 403);
+    }
 
     public static function canViewForRecord(Model $ownerRecord, string $pageClass): bool
     {

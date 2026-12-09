@@ -18,7 +18,7 @@ class SitemapController extends Controller
     public const POSTS_PER_FILE = 1000;
 
     /** Pages that exist once, in every language. */
-    private const PAGES = ['about', 'editorial-policy', 'how-to-help', 'updates', 'sources', 'propaganda.statistics', 'geography', 'glossary', 'calendar', 'market-prices', 'launches', 'team', 'editorial-reports.index'];
+    private const PAGES = ['about', 'editorial-policy', 'how-to-help', 'updates', 'sources', 'propaganda.statistics', 'propaganda.rodong-rewind', 'geography', 'glossary', 'calendar', 'market-prices', 'launches', 'team', 'editorial-reports.index'];
 
     public function index(): Response
     {

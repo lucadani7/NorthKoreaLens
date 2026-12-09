@@ -41,7 +41,7 @@ import {
     SECTION_GROUPS,
     SINGLE_ENTRIES,
 } from '@/lib/section-groups';
-import { statistics } from '@/routes/propaganda';
+import { rodongRewind, statistics } from '@/routes/propaganda';
 import { siteLinks } from '@/lib/site-links';
 import {
     calendar,
@@ -206,6 +206,13 @@ export function useSectionTree(
                     active:
                         active === propaganda.slug &&
                         activeSource === RODONG_SINMUN,
+                },
+                {
+                    key: 'rodong-rewind',
+                    label: 'RodongRewind',
+                    href: rodongRewind(),
+                    icon: History,
+                    active: active === 'rodong-rewind',
                 },
                 {
                     key: 'propaganda-statistics',

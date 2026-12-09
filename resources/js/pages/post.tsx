@@ -1,7 +1,9 @@
 import KeepHyphenated from '@/components/keep-hyphenated';
 import { Head, Link } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
+import { useEffect } from 'react';
 import AskAi from '@/components/ask-ai';
+import CheckInterval from '@/components/propaganda/check-interval';
 import ArticleTable, { isTable } from '@/components/feed/article-table';
 import EditorialNote from '@/components/feed/editorial-note';
 import GlossaryText, { firstMentions } from '@/components/glossary-text';
@@ -27,7 +29,8 @@ type Revision = {
     id: number;
     before: string[];
     after: string[];
-    from: string;
+    anchor: string;
+    from: string | null;
     to: string;
     explanation: string | null;
 };
@@ -57,11 +60,13 @@ export default function Post({
     revisionHistory,
 }: Props) {
     const { t, locale } = useTranslation();
-    const verificationDate = new Intl.DateTimeFormat(locale, {
-        dateStyle: 'medium',
-        timeStyle: 'long',
-        timeZone: 'UTC',
-    });
+    useEffect(() => {
+        const anchor = window.location.hash.slice(1);
+        if (anchor.startsWith('rodong-revision-')) {
+            document.getElementById(anchor)?.scrollIntoView();
+        }
+    }, [post.id, revisionHistory]);
+
     const author = post.source?.name ?? 'NK Lens';
     // Team posts use plain text with section headings, pipe tables and **strong** spans; raw HTML is never rendered.
     const paragraphs = (body ?? '')
@@ -283,26 +288,18 @@ export default function Post({
                                 {revisionHistory.map((revision) => (
                                     <div
                                         key={revision.id}
-                                        className="space-y-2"
+                                        id={revision.anchor}
+                                        className="scroll-mt-24 space-y-2"
                                     >
                                         <p className="font-semibold">
                                             {t(
                                                 'The article text changed between two checks',
                                             )}
                                         </p>
-                                        <p className="text-sm">
-                                            <time dateTime={revision.from}>
-                                                {verificationDate.format(
-                                                    new Date(revision.from),
-                                                )}
-                                            </time>
-                                            {' – '}
-                                            <time dateTime={revision.to}>
-                                                {verificationDate.format(
-                                                    new Date(revision.to),
-                                                )}
-                                            </time>
-                                        </p>
+                                        <CheckInterval
+                                            from={revision.from}
+                                            to={revision.to}
+                                        />
                                         {revision.before.length > 0 && (
                                             <div>
                                                 <h3 className="font-medium">

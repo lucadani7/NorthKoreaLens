@@ -3,6 +3,7 @@ import { Rss } from 'lucide-react';
 import TodayCard from '@/components/calendar/today-card';
 import NewsEvent, { type NewsEventData } from '@/components/feed/news-event';
 import PostCard from '@/components/feed/post-card';
+import FeedPagination from '@/components/feed/feed-pagination';
 import RodongIntroduction from '@/components/feed/rodong-introduction';
 import { RODONG_SINMUN } from '@/hooks/use-section-tree';
 import LaunchCounter from '@/components/launches/launch-counter';
@@ -73,8 +74,6 @@ const EMPTY_NOTES: Record<string, string> = {
     documentaries: 'No videos here yet.',
 };
 
-const pagerLink =
-    'flex h-11 items-center rounded-full border border-nk-blue px-5 text-sm font-semibold text-nk-blue hover:bg-nk-blue/10 dark:border-sky-300 dark:text-sky-300';
 
 export default function Feed({
     posts,
@@ -242,39 +241,7 @@ export default function Feed({
                         })
                     )}
 
-                    {pagination.lastPage > 1 && (
-                        <nav
-                            aria-label={t('Pages')}
-                            className="flex items-center justify-between gap-4 py-2"
-                        >
-                            {pagination.previousPageUrl ? (
-                                <Link
-                                    href={pagination.previousPageUrl}
-                                    className={pagerLink}
-                                >
-                                    {t('Newer')}
-                                </Link>
-                            ) : (
-                                <span />
-                            )}
-                            <span className="text-sm text-slate-600 dark:text-slate-400">
-                                {t('Page :current of :last', {
-                                    current: pagination.currentPage,
-                                    last: pagination.lastPage,
-                                })}
-                            </span>
-                            {pagination.nextPageUrl ? (
-                                <Link
-                                    href={pagination.nextPageUrl}
-                                    className={pagerLink}
-                                >
-                                    {t('Older')}
-                                </Link>
-                            ) : (
-                                <span />
-                            )}
-                        </nav>
-                    )}
+                    <FeedPagination pagination={pagination} />
                 </section>
             </SectionsLayout>
         </>

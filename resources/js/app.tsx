@@ -35,6 +35,7 @@ void createInertiaApp({
             case name === 'sources':
             case name === 'team':
             case name === 'propaganda-statistics':
+            case name === 'rodong-rewind':
             case name === 'geography':
             case name === 'glossary':
             case name === 'calendar':
