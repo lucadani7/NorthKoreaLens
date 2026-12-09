@@ -125,7 +125,7 @@ class LaunchScanner
         $launch = LaunchEvent::query()
             ->whereIn('status', [LaunchEvent::REPORTED, LaunchEvent::CONFIRMED])
             ->where('key', 'like', 'auto-%')
-            ->where('launched_on', $day)
+            ->whereDate('launched_on', $day)
             ->where('created_at', '>=', now()->subHours(3))
             ->get()
             ->first(fn (LaunchEvent $candidate) => ($candidate->type === 'nuclear-test') === ($type === 'nuclear-test'));

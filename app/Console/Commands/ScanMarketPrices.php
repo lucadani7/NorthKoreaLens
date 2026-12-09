@@ -60,9 +60,10 @@ class ScanMarketPrices extends Command
                     $flags[] = 'big-change';
                 }
 
-                $proposal = MarketPriceProposal::firstOrCreate(
-                    ['source_url' => (string) $post->original_url, 'date' => $found['date'], 'place' => $found['place'], 'item' => $found['item']],
+                $proposal = MarketPriceProposal::whereDate('date', $found['date'])->firstOrCreate(
+                    ['source_url' => (string) $post->original_url, 'place' => $found['place'], 'item' => $found['item']],
                     [
+                        'date' => $found['date'],
                         'post_id' => $post->id,
                         'source_name' => $source->name,
                         'source_title' => (string) $post->title,

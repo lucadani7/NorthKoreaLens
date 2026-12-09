@@ -109,7 +109,7 @@ class RodongRewindTest extends TestCase
             ->assertHasNoTableActionErrors();
         $this->assertSame(RodongRevision::REJECTED, $changes[1]->refresh()->status);
         $this->assertSame('Internal note.', $changes[1]->explanation);
-        auth()->logout();
+        $this->actingAsGuest();
 
         $this->get($show, ['CF-IPCountry' => 'KR'])
             ->assertInertia(fn (Assert $page) => $page
