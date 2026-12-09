@@ -1,4 +1,9 @@
 {
+    "How did RodongRewind check?": "How did RodongRewind check?",
+    "Last check with the previous text": "Last check with the previous text",
+    "First check with the changed text": "First check with the changed text",
+    "RodongRewind detected the difference between the two checks. The exact time of the edit is unknown.": "RodongRewind detected the difference between the two checks. The exact time of the edit is unknown.",
+    "Posts (:count)": "Posts (:count)",
     "Hi, I’m RodongRewind!": "Hi, I’m RodongRewind!",
     "I revisit articles from :newspaper and compare them with the versions I saved. Here you can see what changed after the NK Lens editors review and approve each change.": "I revisit articles from :newspaper and compare them with the versions I saved. Here you can see what changed after the NK Lens editors review and approve each change.",
     "See what changed": "See what changed",

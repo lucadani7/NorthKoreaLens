@@ -1,33 +1,38 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
+import type { MouseEvent } from 'react';
+import FeedPagination from '@/components/feed/feed-pagination';
 import MonthlyChart from '@/components/propaganda/monthly-chart';
 import type { Month } from '@/components/propaganda/monthly-chart';
 import SectionsLayout from '@/components/sections-layout';
 import { useTranslation } from '@/hooks/use-translation';
 import { statistics } from '@/routes/propaganda';
+import { show } from '@/routes/posts';
 
-type Props = {
-    period: number;
-    periods: number[];
-    analyzed: number;
-    excluded: number;
-    counts: Record<string, number>;
-    months: Month[];
+type Examples = {
+    technique: string;
+    posts: { id: number; title: string }[];
+    pagination: App.Data.PaginationData;
 };
+
+type Props = { period: number } & (
+    | {
+          examples?: undefined;
+          periods: number[];
+          analyzed: number;
+          excluded: number;
+          counts: Record<string, number>;
+          months: Month[];
+      }
+    | { examples: Examples }
+);
 
 const colors = ['#a51e40', '#035da3', '#04765f', '#694cad', '#a65313'];
 
 const selectStyle =
     'min-h-11 rounded-lg border border-border bg-background px-3 text-sm';
 
-export default function PropagandaStatistics({
-    period,
-    periods,
-    analyzed,
-    excluded,
-    counts,
-    months,
-}: Props) {
+export default function PropagandaStatistics(props: Props) {
     const { t, locale } = useTranslation();
     const [technique, setTechnique] = useState('personality_cult');
     const names: Record<string, string> = {
@@ -38,6 +43,63 @@ export default function PropagandaStatistics({
         formulaic_language: t('Formulaic state-media language'),
     };
     const number = new Intl.NumberFormat(locale);
+    if (props.examples) {
+        const { examples, period } = props;
+        const name = names[examples.technique];
+
+        return (
+            <>
+                <Head title={name} />
+                <SectionsLayout active="propaganda-statistics">
+                    <section className="space-y-4 rounded-xl bg-white p-5 shadow-sm sm:p-8 dark:bg-slate-900">
+                        <Link
+                            href={statistics(
+                                { locale },
+                                { query: { months: period } },
+                            )}
+                            className="text-sm font-semibold text-nk-blue underline dark:text-sky-300"
+                        >
+                            {t('Propaganda statistics')}
+                        </Link>
+                        <h1 className="font-display text-3xl font-bold">
+                            {name}
+                        </h1>
+                        <p>
+                            {t('Last :count months', {
+                                count: number.format(period),
+                            })}
+                            {' · '}
+                            {t('Posts (:count)', {
+                                count: number.format(examples.pagination.total),
+                            })}
+                        </p>
+                        {examples.posts.length > 0 ? (
+                            <ul className="divide-y divide-border border-y border-border">
+                                {examples.posts.map((post) => (
+                                    <li key={post.id}>
+                                        <Link
+                                            href={show({
+                                                locale,
+                                                post: post.id,
+                                            })}
+                                            className="block py-3 font-semibold text-nk-blue underline dark:text-sky-300"
+                                        >
+                                            {post.title}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p>{t('No data')}</p>
+                        )}
+                        <FeedPagination pagination={examples.pagination} />
+                    </section>
+                </SectionsLayout>
+            </>
+        );
+    }
+
+    const { period, periods, analyzed, excluded, counts, months } = props;
     const percentage = new Intl.NumberFormat(locale, {
         style: 'percent',
         maximumFractionDigits: 1,
@@ -59,6 +121,24 @@ export default function PropagandaStatistics({
                           `${color} ${(100 * start) / total}% ${(100 * end) / total}%`,
                   )
                   .join(', ')})`;
+
+    const examplesHref = (code: string) =>
+        statistics({ locale }, { query: { months: period, technique: code } });
+
+    function selectSlice(event: MouseEvent<HTMLDivElement>) {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const x = event.clientX - bounds.left - bounds.width / 2;
+        const y = event.clientY - bounds.top - bounds.height / 2;
+        // The conic gradient starts at 12 o'clock and advances clockwise.
+        const turn = (Math.atan2(x, -y) / (2 * Math.PI) + 1) % 1;
+        const slice = slices.find(
+            ({ start, end }) => turn * total >= start && turn * total < end,
+        );
+
+        if (slice) {
+            router.visit(examplesHref(slice.code).url);
+        }
+    }
 
     return (
         <>
@@ -131,7 +211,8 @@ export default function PropagandaStatistics({
                             <div className="flex flex-col items-center gap-5 sm:flex-row">
                                 <div
                                     aria-hidden="true"
-                                    className="size-44 shrink-0 rounded-full"
+                                    className="size-44 shrink-0 cursor-pointer rounded-full"
+                                    onClick={selectSlice}
                                     style={{ backgroundImage: gradient }}
                                 />
                                 <ul className="w-full space-y-3">
@@ -150,9 +231,14 @@ export default function PropagandaStatistics({
                                                     }}
                                                 />
                                                 <div>
-                                                    <p className="font-semibold">
+                                                    <Link
+                                                        href={examplesHref(
+                                                            code,
+                                                        )}
+                                                        className="font-semibold text-nk-blue underline dark:text-sky-300"
+                                                    >
                                                         {names[code]}
-                                                    </p>
+                                                    </Link>
                                                     <p className="text-sm">
                                                         {t(':share of labels', {
                                                             share: percentage.format(

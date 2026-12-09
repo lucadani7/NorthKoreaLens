@@ -46,6 +46,15 @@ class PropagandaStatisticsTest extends TestCase
             ->where('months.1.analyzed', 0)
         );
 
+        foreach (['enemy_image', 'triumphalism', 'personality_cult'] as $technique) {
+            $this->get($url.'&technique='.$technique)->assertInertia(fn (Assert $page) => $page
+                ->where('period', 3)
+                ->where('examples.technique', $technique)
+                ->where('examples.pagination.total', 1)
+                ->has('examples.posts', 1)
+                ->where('examples.posts.0.id', $post->id));
+        }
+
         $post->update(['propaganda_techniques' => ['triumphalism']]);
         $draft->update(['published_at' => now()]);
         $this->get($url)->assertInertia(fn (Assert $page) => $page
@@ -59,6 +68,39 @@ class PropagandaStatisticsTest extends TestCase
             ->where('analyzed', 2)
             ->where('counts.enemy_image', 0)
         );
+    }
+
+    public function test_technique_examples_keep_the_period_and_technique_on_every_page(): void
+    {
+        $this->travelTo(now()->setDate(2026, 12, 8)->startOfDay());
+        $rodong = Source::factory()->stateMedia()->create(['slug' => Source::RODONG_SINMUN]);
+        $posts = Post::factory()->count(21)->for($rodong)->create([
+            'published_at' => now()->startOfMonth()->subMonths(5),
+            'propaganda_techniques' => ['enemy_image'],
+        ]);
+        Post::factory()->for($rodong)->create([
+            'published_at' => now()->startOfMonth()->subMonths(5)->subSecond(),
+            'propaganda_techniques' => ['enemy_image'],
+        ]);
+        $withdrawn = Post::factory()->for($rodong)->create([
+            'published_at' => now()->subDay(),
+            'propaganda_techniques' => ['enemy_image'],
+        ]);
+        $withdrawn->delete();
+
+        $statistics = route('propaganda.statistics', ['locale' => 'ro', 'months' => 6]);
+        $this->get($statistics)->assertInertia(fn (Assert $page) => $page->where('counts.enemy_image', 21));
+        $url = $statistics.'&technique=enemy_image';
+        $this->get($url)->assertInertia(fn (Assert $page) => $page
+            ->where('examples.pagination.total', 21)
+            ->where('examples.pagination.nextPageUrl', $url.'&page=2')
+            ->has('examples.posts', 20));
+        $this->get($url.'&page=2')->assertInertia(fn (Assert $page) => $page
+            ->where('period', 6)
+            ->where('examples.technique', 'enemy_image')
+            ->where('examples.pagination.previousPageUrl', $url.'&page=1')
+            ->where('examples.posts.0.id', $posts->first()->id));
+        $this->get($statistics.'&technique=unknown')->assertNotFound();
     }
 
     public function test_empty_period_has_months_with_no_analyzed_posts(): void

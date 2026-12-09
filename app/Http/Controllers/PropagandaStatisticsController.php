@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Data\PaginationData;
 use App\Models\Post;
+use App\Models\Source;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -17,6 +20,17 @@ class PropagandaStatisticsController extends Controller
         $period = in_array($period, self::PERIODS, true) ? $period : 12;
         $firstMonth = now()->startOfMonth()->subMonths($period - 1);
 
+        $posts = Post::feed()
+            ->whereHas('source', fn (Builder $source) => $source->where('slug', Source::RODONG_SINMUN))
+            ->where('published_at', '>=', $firstMonth);
+
+        $technique = $request->query('technique');
+        if ($technique !== null) {
+            abort_unless(is_string($technique) && isset(Post::PROPAGANDA_TECHNIQUES[$technique]), 404);
+
+            return $this->examples($posts, $period, $technique);
+        }
+
         $totals = array_fill_keys(array_keys(Post::PROPAGANDA_TECHNIQUES), 0);
         $months = [];
         for ($offset = 0; $offset < $period; $offset++) {
@@ -25,9 +39,7 @@ class PropagandaStatisticsController extends Controller
         }
 
         $excluded = 0;
-        $posts = Post::feed()->reorder()
-            ->whereHas('source', fn ($query) => $query->where('slug', 'rodong-sinmun'))
-            ->where('published_at', '>=', $firstMonth)
+        $posts = $posts->reorder()
             ->select(['id', 'published_at', 'propaganda_techniques', 'proposal_analyzed_at', 'proposal_reason', 'proposal_status', 'no_excerpt_reason'])
             ->lazyById();
 
@@ -64,6 +76,30 @@ class PropagandaStatisticsController extends Controller
             'excluded' => $excluded,
             'counts' => $totals,
             'months' => array_values($months),
+        ]);
+    }
+
+    /** @param Builder<Post> $posts */
+    private function examples(Builder $posts, int $period, string $technique): Response
+    {
+        $locale = app()->getLocale();
+        // A saved label counts even when the post has no analysis status.
+        $examples = $posts->whereJsonContains('propaganda_techniques', $technique)
+            ->with(['translations' => fn ($query) => $query->where('locale', $locale)])
+            ->paginate(20)
+            ->appends(['months' => $period, 'technique' => $technique]);
+
+        return Inertia::render('propaganda-statistics', [
+            'activeCategory' => 'propaganda-statistics',
+            'period' => $period,
+            'examples' => [
+                'technique' => $technique,
+                'posts' => $examples->getCollection()->map(fn (Post $post) => [
+                    'id' => $post->id,
+                    'title' => $post->localized('title', $locale),
+                ])->all(),
+                'pagination' => PaginationData::fromPaginator($examples),
+            ],
         ]);
     }
 }

@@ -31,7 +31,7 @@ type Revision = {
     after: string[];
     anchor: string;
     from: string | null;
-    to: string;
+    to: string | null;
     explanation: string | null;
 };
 
@@ -299,6 +299,7 @@ export default function Post({
                                         <CheckInterval
                                             from={revision.from}
                                             to={revision.to}
+                                            explain
                                         />
                                         {revision.before.length > 0 && (
                                             <div>

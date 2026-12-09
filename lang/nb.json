@@ -1,4 +1,9 @@
 {
+    "How did RodongRewind check?": "Hvordan sjekket RodongRewind?",
+    "Last check with the previous text": "Siste kontroll med den forrige teksten",
+    "First check with the changed text": "Første kontroll med den endrede teksten",
+    "RodongRewind detected the difference between the two checks. The exact time of the edit is unknown.": "RodongRewind oppdaget forskjellen mellom de to kontrollene. Det nøyaktige tidspunktet for endringen er ukjent.",
+    "Posts (:count)": "Innlegg (:count)",
     "Hi, I’m RodongRewind!": "Hei, jeg er RodongRewind!",
     "I revisit articles from :newspaper and compare them with the versions I saved. Here you can see what changed after the NK Lens editors review and approve each change.": "Jeg går tilbake til artiklene fra :newspaper og sammenligner dem med versjonene jeg har lagret. Her kan du se hva som er endret etter at redaksjonen i NK Lens har gjennomgått og godkjent hver endring.",
     "See what changed": "Se hva som ble endret",

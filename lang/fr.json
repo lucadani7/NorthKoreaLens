@@ -1,4 +1,9 @@
 {
+    "How did RodongRewind check?": "Comment RodongRewind a-t-il vérifié ?",
+    "Last check with the previous text": "Dernière vérification avec le texte précédent",
+    "First check with the changed text": "Première vérification avec le texte modifié",
+    "RodongRewind detected the difference between the two checks. The exact time of the edit is unknown.": "RodongRewind a détecté la différence entre les deux vérifications. L’heure exacte de la modification est inconnue.",
+    "Posts (:count)": "Publications (:count)",
     "Hi, I’m RodongRewind!": "Bonjour, je suis RodongRewind !",
     "I revisit articles from :newspaper and compare them with the versions I saved. Here you can see what changed after the NK Lens editors review and approve each change.": "Je consulte à nouveau les articles de :newspaper et je les compare aux versions que j’ai enregistrées. Tu peux voir ici ce qui a changé après vérification et approbation de chaque modification par la rédaction de NK Lens.",
     "See what changed": "Voir ce qui a changé",

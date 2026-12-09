@@ -1,4 +1,9 @@
 {
+    "How did RodongRewind check?": "Hogyan ellenőrzött a RodongRewind?",
+    "Last check with the previous text": "Utolsó ellenőrzés a korábbi szöveggel",
+    "First check with the changed text": "Első ellenőrzés a módosított szöveggel",
+    "RodongRewind detected the difference between the two checks. The exact time of the edit is unknown.": "A RodongRewind a két ellenőrzés között észlelte az eltérést. A módosítás pontos időpontja nem ismert.",
+    "Posts (:count)": "Bejegyzések (:count)",
     "Hi, I’m RodongRewind!": "Szia, RodongRewind vagyok!",
     "I revisit articles from :newspaper and compare them with the versions I saved. Here you can see what changed after the NK Lens editors review and approve each change.": "Újra megnézem a :newspaper cikkeit, és összehasonlítom őket a mentett változatokkal. Itt láthatod, mi változott, miután a NK Lens szerkesztősége ellenőrizte és jóváhagyta az egyes módosításokat.",
     "See what changed": "Nézd meg, mi változott",

@@ -193,7 +193,9 @@ class RodongRewindTest extends TestCase
     {
         $post = $this->rodongPost();
         $first = $this->pendingChange($post, 'First edit');
+        $this->travel(20)->minutes();
         $second = $this->pendingChange($post, 'Second edit');
+        $second->update(['previous_checked_at' => null]);
         $this->pendingChange($post, 'Pending edit');
 
         // Approve in reverse check order so the listing has to use the decision time.
@@ -224,6 +226,7 @@ class RodongRewindTest extends TestCase
             ->where('revisions.0.to', $first->checked_at->toIso8601String())
             ->where('revisions.0.comparisonUrl', $postPath.'#rodong-revision-'.$first->id)
             ->where('revisions.1.comparisonUrl', $postPath.'#rodong-revision-'.$second->id)
+            ->where('revisions.1.from', null)
             ->where('revisions.1.explanation', null));
 
         $this->get($postPath, ['CF-IPCountry' => 'KR'])->assertInertia(fn (Assert $page) => $page
@@ -231,8 +234,12 @@ class RodongRewindTest extends TestCase
             ->has('revisionHistory', 2)
             ->where('revisionHistory.0.anchor', 'rodong-revision-'.$second->id)
             ->where('revisionHistory.0.after', ['Second edit'])
+            ->where('revisionHistory.0.from', null)
+            ->where('revisionHistory.0.to', $second->checked_at->toIso8601String())
             ->where('revisionHistory.1.anchor', 'rodong-revision-'.$first->id)
-            ->where('revisionHistory.1.after', ['First edit']));
+            ->where('revisionHistory.1.after', ['First edit'])
+            ->where('revisionHistory.1.from', $first->previous_checked_at->toIso8601String())
+            ->where('revisionHistory.1.to', $first->checked_at->toIso8601String()));
     }
 
     public function test_the_public_list_paginates_with_localized_links(): void

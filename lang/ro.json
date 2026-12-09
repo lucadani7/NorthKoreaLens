@@ -1,4 +1,9 @@
 {
+    "How did RodongRewind check?": "Cum a verificat RodongRewind?",
+    "Last check with the previous text": "Ultima verificare cu textul anterior",
+    "First check with the changed text": "Prima verificare cu textul modificat",
+    "RodongRewind detected the difference between the two checks. The exact time of the edit is unknown.": "RodongRewind a observat diferența între cele două verificări. Ora exactă a editării nu este cunoscută.",
+    "Posts (:count)": "Postări (:count)",
     "Hi, I’m RodongRewind!": "Salut, sunt RodongRewind!",
     "I revisit articles from :newspaper and compare them with the versions I saved. Here you can see what changed after the NK Lens editors review and approve each change.": "Revin la articolele din :newspaper și le compar cu versiunile pe care le-am salvat. Aici poți vedea ce s-a schimbat, după ce redacția NK Lens verifică și aprobă fiecare modificare.",
     "See what changed": "Vezi ce s-a schimbat",

@@ -1,4 +1,9 @@
 {
+    "How did RodongRewind check?": "Як перевіряв RodongRewind?",
+    "Last check with the previous text": "Остання перевірка з попереднім текстом",
+    "First check with the changed text": "Перша перевірка зі зміненим текстом",
+    "RodongRewind detected the difference between the two checks. The exact time of the edit is unknown.": "RodongRewind виявив різницю між двома перевірками. Точний час редагування невідомий.",
+    "Posts (:count)": "Публікації (:count)",
     "Hi, I’m RodongRewind!": "Привіт, я RodongRewind!",
     "I revisit articles from :newspaper and compare them with the versions I saved. Here you can see what changed after the NK Lens editors review and approve each change.": "Я повертаюся до статей :newspaper і порівнюю їх зі збереженими версіями. Тут можна побачити, що змінилося, після того як редакція NK Lens перевірить і схвалить кожну зміну.",
     "See what changed": "Переглянути зміни",
