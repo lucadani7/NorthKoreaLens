@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use App\Data\GlossaryTermData;
 use App\Data\PostData;
 use App\Glossary\Glossary;
+use App\Models\Category;
 use App\Models\Post;
+use App\Models\PostPlace;
 use App\Models\RodongRevision;
 use App\Models\Source;
+use App\Services\MapPlaces;
 use App\Services\PostAudioService;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -54,6 +57,14 @@ class PostController extends Controller
                 ])->all()
             : [];
 
+        $mapPlaces = [];
+        if ($post->category->slug === Category::DEFAULT) {
+            $names = MapPlaces::names();
+            $mapPlaces = $post->mapPlaces()->where('status', PostPlace::CONFIRMED)
+                ->whereIn('place', array_keys($names))->orderBy('id')->pluck('place')
+                ->map(fn (string $id) => ['id' => $id, 'name' => __($names[$id])])->all();
+        }
+
         return Inertia::render('post', [
             'post' => PostData::fromModel($post, includeOriginalEditorialNote: true),
             // Full text only exists for content written by the NK Lens team.
@@ -61,6 +72,7 @@ class PostController extends Controller
             'audioUrl' => $post->isOriginalByNkLens() ? $audio->audioUrlFor($post, $audioLocale) : null,
             'glossary' => $glossary,
             'revisionHistory' => $revisionHistory,
+            'mapPlaces' => $mapPlaces,
             'related' => PostData::collect($related),
             // Highlighted in the sections column and the phone menu.
             'activeCategory' => $post->category->slug,

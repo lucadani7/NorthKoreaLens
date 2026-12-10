@@ -1,4 +1,13 @@
 {
+    "The base map uses local names, some written in Korean, Chinese or Japanese. Choose a place by name below to center the map and open its details. The selected marker is red.": "Temel haritada yerel adlar kullanılır. Bazıları Korece, Çince veya Japonca yazılmıştır. Haritayı bir yerin üzerine ortalamak ve ayrıntılarını açmak için aşağıdaki listeden bir yer seçin. Seçili işaret kırmızıdır.",
+    "Places on the map": "Haritadaki yerler",
+    "See on the map": "Haritada göster",
+    "See all news about this place": "Bu yer hakkındaki tüm haberleri gör",
+    "We do not have any news linked to this place yet.": "Henüz bu yerle bağlantılı bir haberimiz yok.",
+    "Add places": "Yer ekle",
+    "Rejected": "Reddedildi",
+    "Pending": "Beklemede",
+    "Reject": "Reddet",
     "Follow changes via RSS": "Değişiklikleri RSS ile takip et",
     "Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.": "Editörlerin onayladığı değişiklikleri RSS okuyucunda al. Akış adresini kopyalayıp uygulamana ekle.",
     "Subscribe via RSS": "RSS ile abone ol",

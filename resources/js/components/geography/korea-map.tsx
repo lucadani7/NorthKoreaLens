@@ -1,341 +1,235 @@
-import { Minus, Plus, RotateCcw, Star } from 'lucide-react';
-import type { KeyboardEvent, PointerEvent } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { Link, router } from '@inertiajs/react';
+import type { LatLngTuple, Map as LeafletMap } from 'leaflet';
+import { Minus, Plus, RotateCcw } from 'lucide-react';
+import { useEffect, useEffectEvent, useRef } from 'react';
 import { useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
-import geography from './natural-earth.json';
+import { geography as geographyPage, home } from '@/routes';
+import { show } from '@/routes/posts';
+import places from '../../../data/map-places.json';
+import 'leaflet/dist/leaflet.css';
 
-const WIDTH = 760;
-const HEIGHT = 650;
-const INITIAL_VIEW = { x: 0, y: 0, zoom: 1 };
-
-const cities = [
-    {
-        point: geography.cities.Pyongyang,
-        name: 'Pyongyang',
-        description:
-            'The capital, on the Taedong River in western North Korea.',
-    },
-    {
-        point: geography.cities.Sinuiju,
-        name: 'Sinuiju',
-        description:
-            'A border city on the Yalu River, across from Dandong in China.',
-    },
-    {
-        point: geography.cities.Hyeson,
-        name: 'Hyesan',
-        description:
-            'A northern city on the upper Yalu River, near the border with China.',
-    },
-    {
-        point: geography.cities.Chongjin,
-        name: 'Chongjin',
-        description: 'An industrial port on the northeastern coast.',
-    },
-    {
-        point: geography.cities.Rason,
-        name: 'Rason',
-        description:
-            'A northeastern port city and special economic zone near China and Russia.',
-    },
-    {
-        point: geography.cities.Wonsan,
-        name: 'Wonsan',
-        description:
-            'A port on the eastern coast, on the bay that bears its name.',
-    },
-    {
-        point: geography.cities.Kaesong,
-        name: 'Kaesong',
-        description:
-            'The historic capital of the Goryeo kingdom, close to the border with South Korea.',
-    },
+const cities = places.map((place) => ({
+    ...place,
+    point: place.point as LatLngTuple,
+}));
+const region: [LatLngTuple, LatLngTuple] = [
+    [37.4, 123.6],
+    [43.2, 131.1],
 ];
-
-const labels = [
-    { text: 'China', x: 185, y: 145 },
-    { text: 'Russia', x: 690, y: 85 },
-    { text: 'North Korea', x: 385, y: 332 },
-    { text: 'South Korea', x: 425, y: 600 },
-    { text: 'Yellow Sea', x: 130, y: 495, water: true },
-    { text: 'Sea of Japan (East Sea)', x: 650, y: 465, water: true },
-];
-
+const placeZoom = 10;
 const control =
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nk-blue disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nk-blue';
 
-export default function KoreaMap() {
-    const { t } = useTranslation();
-    const [view, setView] = useState(INITIAL_VIEW);
-    const [selected, setSelected] = useState(0);
-    const canvas = useRef<HTMLCanvasElement>(null);
-    const drag = useRef<{ id: number; x: number; y: number } | null>(null);
-    const paths = useRef<{
-        land: [string, Path2D][];
-        borders: Path2D[];
-    } | null>(null);
+export type PlaceNews = {
+    id: number;
+    title: string;
+    publishedAt: string;
+};
+
+export default function KoreaMap({
+    activePlace,
+    centerOnPlace,
+    news,
+}: {
+    activePlace: string;
+    centerOnPlace: boolean;
+    news: PlaceNews[];
+}) {
+    const { t, locale } = useTranslation();
+    const selected =
+        cities.find((city) => city.id === activePlace) ?? cities[0];
+    const container = useRef<HTMLDivElement>(null);
+    const map = useRef<LeafletMap | null>(null);
+    const buttons = useRef(new Map<string, HTMLButtonElement>());
+
+    const selectPlace = (place: string) => {
+        if (place === activePlace && centerOnPlace) {
+            map.current?.setView(selected.point, placeZoom);
+
+            return;
+        }
+
+        router.get(
+            geographyPage.url({ locale }),
+            { place },
+            {
+                preserveScroll: true,
+                preserveState: true,
+            },
+        );
+    };
+
+    const syncSelection = useEffectEvent(() => {
+        if (centerOnPlace) {
+            map.current?.setView(selected.point, placeZoom, { animate: false });
+        } else {
+            map.current?.fitBounds(region, {
+                padding: [24, 24],
+                animate: false,
+            });
+        }
+
+        for (const city of cities) {
+            buttons.current
+                .get(city.id)
+                ?.setAttribute('aria-pressed', String(city.id === selected.id));
+        }
+    });
+    const displayName = useEffectEvent((name: string) => t(name));
+    const onMarkerClick = useEffectEvent((place: string) => selectPlace(place));
 
     useEffect(() => {
-        const context = canvas.current?.getContext('2d');
-        if (!context) {
+        const element = container.current;
+        if (!element) {
             return;
         }
 
-        // Natural Earth 1:10m: Admin 0 Countries 5.1.1, Admin 0 Land Boundaries 5.1.0,
-        // and Populated Places 5.1.2. GDAL clipped and simplified the land and borders
-        // to 119°–135°E and 35°–46°N. The view uses an equirectangular projection.
-        paths.current ??= {
-            land: Object.entries(geography.land).map(([code, path]) => [
-                code,
-                new Path2D(path),
-            ]),
-            borders: Object.values(geography.borders).map(
-                (path) => new Path2D(path),
-            ),
-        };
-        context.setTransform(2, 0, 0, 2, 0, 0);
-        context.clearRect(0, 0, WIDTH, HEIGHT);
-        context.translate(WIDTH / 2 + view.x, HEIGHT / 2 + view.y);
-        context.scale(view.zoom, view.zoom);
-        context.translate(-WIDTH / 2, -HEIGHT / 2);
+        let disposed = false;
+        // The map library reads the DOM on import, so load it after client hydration.
+        void import('leaflet').then(
+            ({
+                map: createMap,
+                tileLayer,
+                marker,
+                divIcon,
+                DomEvent,
+                control,
+            }) => {
+                if (disposed) {
+                    return;
+                }
 
-        for (const [code, path] of paths.current.land) {
-            context.fillStyle = code === 'PRK' ? '#e5c88c' : '#f0e8d1';
-            context.fill(path, 'evenodd');
-            context.lineWidth = 1 / view.zoom;
-            context.strokeStyle = '#9b977d';
-            context.stroke(path);
-        }
+                const instance = createMap(element, {
+                    zoomControl: false,
+                    attributionControl: false,
+                    scrollWheelZoom: false,
+                    maxZoom: 19,
+                });
+                tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    referrerPolicy: 'strict-origin-when-cross-origin',
+                }).addTo(instance);
+                control.scale({ imperial: false }).addTo(instance);
 
-        context.lineJoin = 'round';
-        context.lineCap = 'round';
-        for (const path of paths.current.borders) {
-            context.lineWidth = 5 / view.zoom;
-            context.strokeStyle = '#fff4d8';
-            context.stroke(path);
-            context.lineWidth = 2.6 / view.zoom;
-            context.strokeStyle = '#a1352c';
-            context.stroke(path);
-        }
-    }, [view]);
+                for (const city of cities) {
+                    const name = displayName(city.name);
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.title = name;
+                    button.setAttribute('aria-label', name);
+                    button.setAttribute('aria-controls', 'map-place-detail');
+                    button.className =
+                        'grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nk-blue';
+                    const dot = document.createElement('span');
+                    dot.className =
+                        'size-4 rounded-full border-2 border-white bg-nk-blue shadow-md';
+                    button.classList.add('group');
+                    dot.classList.add(
+                        'group-aria-pressed:scale-125',
+                        'group-aria-pressed:bg-nk-red',
+                    );
+                    button.append(dot);
+                    DomEvent.disableClickPropagation(button);
+                    button.addEventListener('click', () =>
+                        onMarkerClick(city.id),
+                    );
+                    marker(city.point, {
+                        icon: divIcon({
+                            html: button,
+                            className: '',
+                            iconSize: [44, 44],
+                            iconAnchor: [22, 22],
+                        }),
+                        keyboard: false,
+                        zIndexOffset: city.id === 'pyongyang' ? 100 : 0,
+                    }).addTo(instance);
+                    buttons.current.set(city.id, button);
+                }
 
-    const pan = (x: number, y: number) => {
-        setView((current) => {
-            const limitX = (WIDTH * (current.zoom - 0.6)) / 2;
-            const limitY = (HEIGHT * (current.zoom - 0.6)) / 2;
-
-            return {
-                ...current,
-                x: Math.max(-limitX, Math.min(limitX, current.x + x)),
-                y: Math.max(-limitY, Math.min(limitY, current.y + y)),
-            };
-        });
-    };
-
-    const zoom = (factor: number) => {
-        setView((current) => {
-            const zoom = Math.max(1, Math.min(4, current.zoom * factor));
-            const ratio = zoom / current.zoom;
-            const limitX = (WIDTH * (zoom - 0.6)) / 2;
-            const limitY = (HEIGHT * (zoom - 0.6)) / 2;
-
-            return {
-                zoom,
-                x: Math.max(-limitX, Math.min(limitX, current.x * ratio)),
-                y: Math.max(-limitY, Math.min(limitY, current.y * ratio)),
-            };
-        });
-    };
-
-    const position = (x: number, y: number) => {
-        const left = WIDTH / 2 + (x - WIDTH / 2) * view.zoom + view.x;
-        const top = HEIGHT / 2 + (y - HEIGHT / 2) * view.zoom + view.y;
-
-        return {
-            left: `${(100 * left) / WIDTH}%`,
-            top: `${(100 * top) / HEIGHT}%`,
-            visible:
-                left > 20 && left < WIDTH - 20 && top > 20 && top < HEIGHT - 20,
-        };
-    };
-
-    const startDrag = (event: PointerEvent<HTMLCanvasElement>) => {
-        if (!event.isPrimary || event.button !== 0) {
-            return;
-        }
-
-        event.currentTarget.setPointerCapture(event.pointerId);
-        drag.current = {
-            id: event.pointerId,
-            x: event.clientX,
-            y: event.clientY,
-        };
-    };
-
-    const moveDrag = (event: PointerEvent<HTMLCanvasElement>) => {
-        const last = drag.current;
-        if (last?.id !== event.pointerId) {
-            return;
-        }
-
-        const rect = event.currentTarget.getBoundingClientRect();
-        pan(
-            ((event.clientX - last.x) * WIDTH) / rect.width,
-            ((event.clientY - last.y) * HEIGHT) / rect.height,
+                map.current = instance;
+                syncSelection();
+            },
         );
-        drag.current = {
-            id: event.pointerId,
-            x: event.clientX,
-            y: event.clientY,
+
+        const markerButtons = buttons.current;
+        return () => {
+            disposed = true;
+            map.current?.remove();
+            map.current = null;
+            markerButtons.clear();
         };
-    };
+    }, []);
 
-    const handleKeys = (event: KeyboardEvent<HTMLCanvasElement>) => {
-        switch (event.key) {
-            case 'ArrowLeft':
-                pan(48, 0);
-                break;
-            case 'ArrowRight':
-                pan(-48, 0);
-                break;
-            case 'ArrowUp':
-                pan(0, 48);
-                break;
-            case 'ArrowDown':
-                pan(0, -48);
-                break;
-            case '+':
-            case '=':
-                zoom(1.35);
-                break;
-            case '-':
-                zoom(1 / 1.35);
-                break;
-            default:
-                return;
+    useEffect(() => {
+        syncSelection();
+    }, [activePlace, centerOnPlace]);
+
+    useEffect(() => {
+        for (const city of cities) {
+            const button = buttons.current.get(city.id);
+            if (button) {
+                button.title = t(city.name);
+                button.setAttribute('aria-label', button.title);
+            }
         }
+    }, [t]);
 
-        event.preventDefault();
-    };
+    const publicationDate = new Intl.DateTimeFormat(locale, {
+        dateStyle: 'medium',
+        timeZone: 'UTC',
+    });
 
     return (
         <figure className="mt-6">
-            <div className="relative isolate aspect-76/65 overflow-hidden rounded-xl border border-[#a3b6b5] bg-[#cae0e0] bg-[radial-gradient(#51727b26_1px,transparent_1px)] bg-size-[12px_12px] text-slate-950">
-                <canvas
-                    ref={canvas}
-                    width={WIDTH * 2}
-                    height={HEIGHT * 2}
-                    tabIndex={0}
+            <div className="relative isolate overflow-hidden rounded-xl border border-border">
+                <div
+                    ref={container}
+                    role="region"
                     aria-label={t('Map of North Korea and its neighbours')}
                     aria-describedby="korea-map-instructions"
-                    className="absolute inset-0 size-full cursor-grab touch-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-nk-blue active:cursor-grabbing"
-                    onKeyDown={handleKeys}
-                    onPointerDown={startDrag}
-                    onPointerMove={moveDrag}
-                    onLostPointerCapture={() => {
-                        drag.current = null;
-                    }}
+                    className="h-[clamp(22rem,65vh,36rem)] w-full bg-slate-100"
                 />
-                {labels.map((label) => {
-                    const { visible, ...style } = position(label.x, label.y);
-                    return (
-                        visible && (
-                            <span
-                                key={label.text}
-                                aria-hidden="true"
-                                style={style}
-                                className={cn(
-                                    'pointer-events-none absolute -translate-1/2 text-center font-display text-[11px] leading-tight font-bold sm:text-base',
-                                    label.water
-                                        ? 'max-w-24 text-[#234f64] italic sm:max-w-36'
-                                        : 'whitespace-nowrap text-[#4c442e]',
-                                )}
-                            >
-                                {t(label.text)}
-                            </span>
-                        )
-                    );
-                })}
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-3 left-3 flex flex-col items-center text-xs font-bold text-[#234f64]"
-                >
-                    <span>↑</span>
-                    <span>{t('North')}</span>
+                <div className="absolute top-3 right-3 z-[1000] grid gap-1">
+                    <button
+                        type="button"
+                        className={control}
+                        onClick={() => map.current?.zoomIn()}
+                        aria-label={t('Zoom in')}
+                    >
+                        <Plus aria-hidden="true" className="size-4" />
+                    </button>
+                    <button
+                        type="button"
+                        className={control}
+                        onClick={() => map.current?.zoomOut()}
+                        aria-label={t('Zoom out')}
+                    >
+                        <Minus aria-hidden="true" className="size-4" />
+                    </button>
+                    <button
+                        type="button"
+                        className={control}
+                        onClick={() =>
+                            map.current?.fitBounds(region, {
+                                padding: [24, 24],
+                            })
+                        }
+                        aria-label={t('Reset map view')}
+                    >
+                        <RotateCcw aria-hidden="true" className="size-4" />
+                    </button>
                 </div>
-                {cities.map((city, index) => {
-                    const { visible, ...style } = position(
-                        city.point[0],
-                        city.point[1],
-                    );
-                    return (
-                        visible && (
-                            <button
-                                key={city.name}
-                                type="button"
-                                style={style}
-                                aria-label={t(city.name)}
-                                aria-pressed={selected === index}
-                                onClick={() => setSelected(index)}
-                                className="group absolute grid size-9 -translate-1/2 place-items-center rounded-full focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-nk-blue aria-pressed:z-10 sm:size-11"
-                            >
-                                {index === 0 ? (
-                                    <Star
-                                        aria-hidden="true"
-                                        className="size-5 fill-[#a1352c] stroke-white drop-shadow-sm"
-                                    />
-                                ) : (
-                                    <span
-                                        aria-hidden="true"
-                                        className="size-3 rounded-full border-2 border-white bg-[#483b2d] shadow-sm group-aria-pressed:bg-[#a1352c]"
-                                    />
-                                )}
-                                <span
-                                    aria-hidden="true"
-                                    className={cn(
-                                        'pointer-events-none absolute top-1/2 left-[calc(50%+0.55rem)] -translate-y-1/2 rounded bg-[#fff9e8] px-1 text-[10px] font-semibold whitespace-nowrap sm:block sm:text-xs',
-                                        selected === index || index === 0
-                                            ? 'block'
-                                            : 'hidden',
-                                    )}
-                                >
-                                    {t(city.name)}
-                                </span>
-                            </button>
-                        )
-                    );
-                })}
             </div>
-
-            <div className="mt-3 flex flex-wrap gap-2">
-                <button
-                    type="button"
-                    className={control}
-                    disabled={view.zoom === 4}
-                    onClick={() => zoom(1.35)}
-                    aria-label={t('Zoom in')}
+            <p className="mt-1 text-right text-xs text-muted-foreground">
+                ©{' '}
+                <a
+                    className="underline"
+                    href="https://www.openstreetmap.org/copyright"
                 >
-                    <Plus aria-hidden="true" className="size-4" />
-                </button>
-                <button
-                    type="button"
-                    className={control}
-                    disabled={view.zoom === 1}
-                    onClick={() => zoom(1 / 1.35)}
-                    aria-label={t('Zoom out')}
-                >
-                    <Minus aria-hidden="true" className="size-4" />
-                </button>
-                <button
-                    type="button"
-                    className={control}
-                    onClick={() => setView(INITIAL_VIEW)}
-                >
-                    <RotateCcw aria-hidden="true" className="size-4" />
-                    {t('Reset map view')}
-                </button>
-            </div>
+                    OpenStreetMap
+                </a>
+            </p>
             <p
                 id="korea-map-instructions"
                 className="mt-2 text-sm text-muted-foreground"
@@ -343,47 +237,85 @@ export default function KoreaMap() {
                 {t('Drag or use the arrow keys to move the map.')}
             </p>
 
+            <p
+                id="korea-map-city-guide"
+                className="mt-3 text-sm text-muted-foreground"
+            >
+                {t(
+                    'The base map uses local names, some written in Korean, Chinese or Japanese. Choose a place by name below to center the map and open its details. The selected marker is red.',
+                )}
+            </p>
             <div
                 className="mt-4 flex flex-wrap gap-2"
                 role="group"
+                aria-describedby="korea-map-city-guide"
                 aria-label={t('Cities on the map')}
             >
-                {cities.map((city, index) => (
+                {cities.map((city) => (
                     <button
-                        key={city.name}
+                        key={city.id}
                         type="button"
                         className={cn(
                             control,
-                            selected === index &&
+                            selected.id === city.id &&
                                 'border-nk-blue bg-nk-blue/10 dark:border-sky-300',
                         )}
-                        aria-pressed={selected === index}
-                        onClick={() => setSelected(index)}
+                        aria-controls="map-place-detail"
+                        aria-pressed={selected.id === city.id}
+                        onClick={() => selectPlace(city.id)}
                     >
                         {t(city.name)}
                     </button>
                 ))}
             </div>
             <div
+                id="map-place-detail"
                 aria-live="polite"
                 className="mt-3 rounded-lg bg-muted px-4 py-3"
             >
-                <h2 className="font-display font-bold">
-                    {t(cities[selected].name)}
-                </h2>
-                <p className="text-sm">{t(cities[selected].description)}</p>
+                <h2 className="font-display font-bold">{t(selected.name)}</h2>
+                <p className="text-sm">{t(selected.description)}</p>
+                {news.length > 0 ? (
+                    <>
+                        <ul className="mt-3 space-y-2">
+                            {news.map((post) => (
+                                <li
+                                    key={post.id}
+                                    className="flex flex-wrap items-baseline gap-x-3"
+                                >
+                                    <Link
+                                        href={show({ locale, post: post.id })}
+                                        className="font-medium text-nk-blue underline dark:text-sky-300"
+                                    >
+                                        {post.title}
+                                    </Link>
+                                    <time
+                                        dateTime={post.publishedAt}
+                                        className="text-sm text-muted-foreground"
+                                    >
+                                        {publicationDate.format(
+                                            new Date(post.publishedAt),
+                                        )}
+                                    </time>
+                                </li>
+                            ))}
+                        </ul>
+                        <Link
+                            href={home(
+                                { locale },
+                                { query: { place: selected.id } },
+                            )}
+                            className="mt-3 inline-flex min-h-11 items-center font-semibold text-nk-blue underline dark:text-sky-300"
+                        >
+                            {t('See all news about this place')}
+                        </Link>
+                    </>
+                ) : (
+                    <p className="mt-3 text-sm text-muted-foreground">
+                        {t('We do not have any news linked to this place yet.')}
+                    </p>
+                )}
             </div>
-            <figcaption className="mt-3 text-sm text-muted-foreground">
-                {t('Map data')}{' '}
-                <a
-                    className="underline underline-offset-2"
-                    href="https://www.naturalearthdata.com/about/terms-of-use/"
-                >
-                    Natural Earth
-                </a>
-                {' · '}
-                {t('Public domain')}
-            </figcaption>
         </figure>
     );
 }

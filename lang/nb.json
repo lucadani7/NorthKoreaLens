@@ -1,4 +1,13 @@
 {
+    "The base map uses local names, some written in Korean, Chinese or Japanese. Choose a place by name below to center the map and open its details. The selected marker is red.": "Bakgrunnskartet bruker lokale navn, noen skrevet på koreansk, kinesisk eller japansk. Velg et sted i listen nedenfor for å sentrere kartet og åpne detaljene. Den valgte markøren er rød.",
+    "Places on the map": "Steder på kartet",
+    "See on the map": "Se på kartet",
+    "See all news about this place": "Se alle nyheter om dette stedet",
+    "We do not have any news linked to this place yet.": "Vi har ingen nyheter knyttet til dette stedet ennå.",
+    "Add places": "Legg til steder",
+    "Rejected": "Avvist",
+    "Pending": "Venter",
+    "Reject": "Avvis",
     "Follow changes via RSS": "Følg endringer via RSS",
     "Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.": "Få endringer godkjent av redaksjonen i RSS-leseren din. Kopier adressen til strømmen og legg den til i appen.",
     "Subscribe via RSS": "Abonner via RSS",

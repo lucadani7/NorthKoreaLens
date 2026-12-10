@@ -225,6 +225,19 @@ class Post extends Model
         return $this->hasMany(EditorialReport::class);
     }
 
+    /** @return HasMany<PostPlace, $this> */
+    public function mapPlaces(): HasMany
+    {
+        return $this->hasMany(PostPlace::class);
+    }
+
+    /** @param Builder<Post> $query */
+    public function scopeAtMapPlace(Builder $query, string $place): void
+    {
+        $query->whereHas('mapPlaces', fn (Builder $matches) => $matches
+            ->where('place', $place)->where('status', PostPlace::CONFIRMED));
+    }
+
     /** @return HasMany<RodongRevision, $this> */
     public function rodongRevisions(): HasMany
     {

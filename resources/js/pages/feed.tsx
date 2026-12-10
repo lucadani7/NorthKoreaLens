@@ -13,7 +13,7 @@ import { useNewsVisit } from '@/hooks/use-news-visit';
 import { useSectionGroupNames } from '@/hooks/use-section-group-names';
 import { useTranslation } from '@/hooks/use-translation';
 import { DEFAULT_SECTION, groupKeyOf } from '@/lib/section-groups';
-import { home, rss } from '@/routes';
+import { geography, home, rss } from '@/routes';
 import { cn } from '@/lib/utils';
 import { warningBox } from '@/lib/warning-colors';
 
@@ -30,6 +30,7 @@ type Props = {
     /** Topics with published posts in this section; empty outside a section. */
     topics: App.Data.TopicData[];
     activeTopic: string | null;
+    activePlace: { id: string; name: string } | null;
     /** Server time as ISO 8601. */
     now: string;
     /** "Today in the Inter-Korean Calendar", on the first page of the home page only. */
@@ -86,6 +87,7 @@ export default function Feed({
     activeSince,
     topics,
     activeTopic,
+    activePlace,
     now: serverNow,
     calendarToday,
 }: Props) {
@@ -130,6 +132,22 @@ export default function Feed({
                     )}
                     <h1 className="font-display text-2xl font-bold">{title}</h1>
                 </div>
+
+                {activePlace && (
+                    <div className="flex max-w-2xl flex-wrap items-baseline gap-x-3">
+                        <h2 className="font-display text-xl font-bold">
+                            {activePlace.name}
+                        </h2>
+                        <Link
+                            href={geography(undefined, {
+                                query: { place: activePlace.id },
+                            })}
+                            className="text-sm font-semibold text-nk-blue underline dark:text-sky-300"
+                        >
+                            {t('See on the map')}
+                        </Link>
+                    </div>
+                )}
 
                 {showRodongIntro && (
                     <RodongIntroduction

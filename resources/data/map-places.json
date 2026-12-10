@@ -1,0 +1,64 @@
+[
+    {
+        "id": "pyongyang",
+        "name": "Pyongyang",
+        "point": [39.034, 125.754],
+        "description": "The capital, on the Taedong River in western North Korea.",
+        "aliases": [
+            "Phenian",
+            "Phenianul",
+            "Phenianului",
+            "Pyeongyang",
+            "P’yŏngyang",
+            "P'yongyang",
+            "평양",
+            "Пхеньян",
+            "Pjöngjang",
+            "Pjongjang",
+            "Pionyang",
+            "Pionguiangue"
+        ]
+    },
+    {
+        "id": "sinuiju",
+        "name": "Sinuiju",
+        "point": [40.100556, 124.398056],
+        "description": "A border city on the Yalu River, across from Dandong in China.",
+        "aliases": ["Sinŭiju", "Sinuijoo", "신의주", "Синыйджу"]
+    },
+    {
+        "id": "hyesan",
+        "name": "Hyesan",
+        "point": [41.401667, 128.177778],
+        "description": "A northern city on the upper Yalu River, near the border with China.",
+        "aliases": ["Hyesan-si", "혜산", "Хесан"]
+    },
+    {
+        "id": "chongjin",
+        "name": "Chongjin",
+        "point": [41.795556, 129.775833],
+        "description": "An industrial port on the northeastern coast.",
+        "aliases": ["Ch’ŏngjin", "Ch'ongjin", "Cheongjin", "청진", "Чхонджин"]
+    },
+    {
+        "id": "rason",
+        "name": "Rason",
+        "point": [42.255588, 130.283085],
+        "description": "A northeastern port city and special economic zone near China and Russia.",
+        "aliases": ["Rasŏn", "Rajin-Sonbong", "라선", "Расон"]
+    },
+    {
+        "id": "wonsan",
+        "name": "Wonsan",
+        "point": [39.152778, 127.443611],
+        "description": "A port on the eastern coast, on the bay that bears its name.",
+        "aliases": ["Wŏnsan", "원산", "Вонсан"]
+    },
+    {
+        "id": "kaesong",
+        "name": "Kaesong",
+        "point": [37.970833, 126.554444],
+        "description": "The historic capital of the Goryeo kingdom, close to the border with South Korea.",
+        "aliases": ["Kaesŏng", "Gaeseong", "개성", "Кэсон"]
+    }
+]

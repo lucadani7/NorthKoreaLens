@@ -22,7 +22,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { categoryBadge, isSocietyCulture } from '@/lib/category-colors';
 import { cn } from '@/lib/utils';
 import { warningBox } from '@/lib/warning-colors';
-import { editorialPolicy, home } from '@/routes';
+import { editorialPolicy, geography, home } from '@/routes';
 import { create as createEditorialReport } from '@/routes/editorial-reports';
 import { show } from '@/routes/posts';
 
@@ -39,6 +39,7 @@ type Revision = {
 
 type Props = {
     revisionHistory: Revision[];
+    mapPlaces: { id: string; name: string }[];
     post: App.Data.PostData;
     /** Full text of a team post; null for articles from other sources. */
     body: string | null;
@@ -60,6 +61,7 @@ export default function Post({
     related,
     glossary,
     revisionHistory,
+    mapPlaces,
 }: Props) {
     const { t, locale } = useTranslation();
     useEffect(() => {
@@ -275,6 +277,48 @@ export default function Post({
 
                         {/* Not on posts from sources that forbid AI tools (e.g. Yonhap). */}
                         {!post.source?.forbidsAi && <AskAi post={post} />}
+
+                        {mapPlaces.length > 0 && (
+                            <section
+                                aria-labelledby="post-map-places"
+                                className="space-y-2"
+                            >
+                                <h2
+                                    id="post-map-places"
+                                    className="text-xl font-semibold"
+                                >
+                                    {t('Places on the map')}
+                                </h2>
+                                <ul className="space-y-1">
+                                    {mapPlaces.map((place) => (
+                                        <li
+                                            key={place.id}
+                                            className="flex flex-wrap items-baseline gap-x-3"
+                                        >
+                                            <span>{place.name}</span>
+                                            <Link
+                                                href={geography(
+                                                    { locale },
+                                                    {
+                                                        query: {
+                                                            place: place.id,
+                                                        },
+                                                    },
+                                                )}
+                                                aria-label={
+                                                    t('See on the map') +
+                                                    ' · ' +
+                                                    place.name
+                                                }
+                                                className="inline-flex min-h-11 items-center font-semibold text-nk-blue underline dark:text-sky-300"
+                                            >
+                                                {t('See on the map')}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
 
                         {revisionHistory.length > 0 && (
                             <section

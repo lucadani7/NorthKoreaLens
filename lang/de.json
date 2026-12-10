@@ -1,4 +1,13 @@
 {
+    "The base map uses local names, some written in Korean, Chinese or Japanese. Choose a place by name below to center the map and open its details. The selected marker is red.": "Die Grundkarte verwendet lokale Namen, teils auf Koreanisch, Chinesisch oder Japanisch. Wähle unten einen Ort aus, um die Karte darauf zu zentrieren und seine Details zu öffnen. Die ausgewählte Markierung ist rot.",
+    "Places on the map": "Orte auf der Karte",
+    "See on the map": "Auf der Karte ansehen",
+    "See all news about this place": "Alle Nachrichten zu diesem Ort ansehen",
+    "We do not have any news linked to this place yet.": "Zu diesem Ort gibt es noch keine zugeordneten Nachrichten.",
+    "Add places": "Orte hinzufügen",
+    "Rejected": "Abgelehnt",
+    "Pending": "Ausstehend",
+    "Reject": "Ablehnen",
     "Follow changes via RSS": "Änderungen per RSS verfolgen",
     "Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.": "Du erhältst die von der Redaktion freigegebenen Änderungen in deinem RSS-Reader. Kopiere die Feed-Adresse und füge sie in der App hinzu.",
     "Subscribe via RSS": "Per RSS abonnieren",

@@ -4,12 +4,17 @@ namespace App\Observers;
 
 use App\Jobs\GeneratePostAudio;
 use App\Models\Post;
+use App\Services\MapPlaces;
 use App\Services\PostAudioService;
 
 class PostObserver
 {
     public function saved(Post $post): void
     {
+        if ($post->wasRecentlyCreated || $post->wasChanged(['title', 'excerpt', 'body', 'category_id'])) {
+            app(MapPlaces::class)->refreshSuggestions($post);
+        }
+
         if (! $post->wasRecentlyCreated && ! $post->wasChanged(['title', 'title_language', 'body', 'epigraph', 'epigraph_language', 'strong_language', 'language', 'published_at', 'source_id'])) {
             return;
         }

@@ -4,16 +4,32 @@ namespace App\Filament\Resources\Posts\Pages;
 
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Posts\Schemas\PostForm;
+use App\Models\Category;
 use App\Models\Post;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\ForceDeleteAction;
 use Filament\Actions\RestoreAction;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Support\Components\Attributes\Unexposed;
 
 class EditPost extends EditRecord
 {
     protected static string $resource = PostResource::class;
+
+    #[Unexposed]
+    public function hasCombinedRelationManagerTabsWithContent(): bool
+    {
+        $post = $this->getRecord();
+
+        return $post instanceof Post && $post->category->slug === Category::DEFAULT;
+    }
+
+    #[Unexposed]
+    public function getContentTabLabel(): string
+    {
+        return __('Article');
+    }
 
     protected function mutateFormDataBeforeSave(array $data): array
     {

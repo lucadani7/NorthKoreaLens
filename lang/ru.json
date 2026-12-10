@@ -1,4 +1,13 @@
 {
+    "The base map uses local names, some written in Korean, Chinese or Japanese. Choose a place by name below to center the map and open its details. The selected marker is red.": "На базовой карте используются местные названия, некоторые написаны по-корейски, по-китайски или по-японски. Выберите населённый пункт из списка ниже, чтобы переместить его в центр карты и открыть карточку. Выбранная метка окрашена в красный цвет.",
+    "Places on the map": "Места на карте",
+    "See on the map": "Посмотреть на карте",
+    "See all news about this place": "Все новости об этом месте",
+    "We do not have any news linked to this place yet.": "У нас пока нет новостей, связанных с этим местом.",
+    "Add places": "Добавить места",
+    "Rejected": "Отклонено",
+    "Pending": "На рассмотрении",
+    "Reject": "Отклонить",
     "Follow changes via RSS": "Следите за изменениями по RSS",
     "Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.": "Получайте одобренные редакцией изменения в своём RSS-ридере. Скопируйте адрес ленты и добавьте его в приложение.",
     "Subscribe via RSS": "Подписаться по RSS",

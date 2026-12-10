@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Posts;
 use App\Filament\Resources\Posts\Pages\CreatePost;
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\Pages\ListPosts;
+use App\Filament\Resources\Posts\RelationManagers\MapPlacesRelationManager;
 use App\Filament\Resources\Posts\RelationManagers\RodongRevisionsRelationManager;
 use App\Filament\Resources\Posts\Schemas\PostForm;
 use App\Filament\Resources\Posts\Tables\PostsTable;
@@ -39,7 +40,10 @@ class PostResource extends Resource
 
     public static function getRelations(): array
     {
-        return [RodongRevisionsRelationManager::class];
+        return [
+            RodongRevisionsRelationManager::class,
+            'map-places' => MapPlacesRelationManager::class,
+        ];
     }
 
     public static function getPages(): array

@@ -1,4 +1,13 @@
 {
+    "The base map uses local names, some written in Korean, Chinese or Japanese. Choose a place by name below to center the map and open its details. The selected marker is red.": "기본 지도에는 현지 지명이 표시되며 일부는 한국어, 중국어 또는 일본어로 표기됩니다. 아래 목록에서 도시를 선택하면 지도가 해당 도시를 중심으로 이동하고 상세 정보가 열립니다. 선택한 표시는 빨간색입니다.",
+    "Places on the map": "지도상의 장소",
+    "See on the map": "지도에서 보기",
+    "See all news about this place": "이 장소에 관한 모든 뉴스 보기",
+    "We do not have any news linked to this place yet.": "아직 이 장소와 연결된 뉴스가 없습니다.",
+    "Add places": "장소 추가",
+    "Rejected": "거절됨",
+    "Pending": "대기 중",
+    "Reject": "거절",
     "Follow changes via RSS": "RSS로 변경 사항 받기",
     "Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.": "편집팀이 승인한 변경 사항을 RSS 리더에서 받아볼 수 있습니다. 피드 주소를 복사해 앱에 추가하세요.",
     "Subscribe via RSS": "RSS로 구독",
