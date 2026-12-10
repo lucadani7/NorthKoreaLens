@@ -1,10 +1,11 @@
 import { Head, router } from '@inertiajs/react';
+import { Rss } from 'lucide-react';
 import FeedPagination from '@/components/feed/feed-pagination';
 import CheckInterval from '@/components/propaganda/check-interval';
 import SectionsLayout from '@/components/sections-layout';
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from '@/hooks/use-translation';
-import { rodongRewind } from '@/routes/propaganda';
+import { rodongRewind, rodongRewindRss } from '@/routes/propaganda';
 
 type Props = {
     activeType: string | null;
@@ -48,6 +49,24 @@ export default function RodongRewind({
                             {afterNewspaper}
                         </p>
                     </header>
+
+                    <section aria-labelledby="rodong-rss">
+                        <h2 id="rodong-rss" className="font-semibold">
+                            {t('Follow changes via RSS')}
+                        </h2>
+                        <p className="text-sm text-muted-foreground">
+                            {t(
+                                'Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.',
+                            )}
+                        </p>
+                        <a
+                            href={rodongRewindRss.url({ locale })}
+                            className="inline-flex min-h-11 items-center gap-2 font-semibold text-nk-blue underline underline-offset-4 dark:text-sky-300"
+                        >
+                            <Rss aria-hidden="true" className="size-4" />
+                            {t('Subscribe via RSS')}
+                        </a>
+                    </section>
 
                     <label className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                         {t('Change type')}

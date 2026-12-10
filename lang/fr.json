@@ -1,4 +1,7 @@
 {
+    "Follow changes via RSS": "Suivre les modifications par RSS",
+    "Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.": "Reçois les modifications approuvées par la rédaction dans ton lecteur RSS. Copie l’adresse du flux et ajoute-la à ton application.",
+    "Subscribe via RSS": "S’abonner par RSS",
     "Check status": "État des vérifications",
     "Last attempt": "Dernière tentative",
     "Last successful check": "Dernière vérification réussie",

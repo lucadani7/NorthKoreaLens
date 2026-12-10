@@ -24,6 +24,7 @@ final class LocalizedUrl
         'sources',
         'propaganda/statistics',
         'propaganda/rodong-rewind',
+        'propaganda/rodong-rewind/rss',
         'geography',
         'glossary',
         'calendar',

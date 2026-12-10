@@ -45,6 +45,9 @@
 
         {{-- Feed readers and browsers find the RSS feeds from here. --}}
         <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }}" href="{{ route('rss', ['locale' => app()->getLocale()]) }}">
+        @if (request()->routeIs('propaganda.rodong-rewind'))
+            <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }} — RodongRewind" href="{{ route('propaganda.rodong-rewind-rss', ['locale' => app()->getLocale()]) }}">
+        @endif
         @if (request()->routeIs('home') && ($rssCategory = request()->string('category')->toString()) !== '')
             <link rel="alternate" type="application/rss+xml" title="{{ config('app.name') }} — {{ $rssCategory }}" href="{{ route('rss', ['locale' => app()->getLocale(), 'category' => $rssCategory]) }}">
         @endif

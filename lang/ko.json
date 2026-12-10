@@ -1,4 +1,7 @@
 {
+    "Follow changes via RSS": "RSS로 변경 사항 받기",
+    "Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.": "편집팀이 승인한 변경 사항을 RSS 리더에서 받아볼 수 있습니다. 피드 주소를 복사해 앱에 추가하세요.",
+    "Subscribe via RSS": "RSS로 구독",
     "Check status": "확인 상태",
     "Last attempt": "마지막 시도",
     "Last successful check": "마지막으로 성공한 확인",

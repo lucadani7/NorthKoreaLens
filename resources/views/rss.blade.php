@@ -13,11 +13,13 @@
         <item>
             <title>{{ $item['title'] }}</title>
             <link>{{ $item['link'] }}</link>
-            <guid isPermaLink="true">{{ $item['link'] }}</guid>
+            <guid isPermaLink="{{ isset($item['guid']) ? 'false' : 'true' }}">{{ $item['guid'] ?? $item['link'] }}</guid>
 @if ($item['date'])
             <pubDate>{{ $item['date'] }}</pubDate>
 @endif
+@if ($item['section'])
             <category>{{ $item['section'] }}</category>
+@endif
 @if ($item['description'])
             <description>{{ $item['description'] }}</description>
 @endif

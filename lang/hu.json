@@ -1,4 +1,7 @@
 {
+    "Follow changes via RSS": "Kövesd a módosításokat RSS-en",
+    "Receive changes approved by the editors in your RSS reader. Copy the feed address and add it to your app.": "A szerkesztőség által jóváhagyott módosításokat az RSS-olvasódban kapod meg. Másold ki a hírcsatorna címét, és add hozzá az alkalmazáshoz.",
+    "Subscribe via RSS": "Feliratkozás RSS-en",
     "Check status": "Az ellenőrzések állapota",
     "Last attempt": "Utolsó próbálkozás",
     "Last successful check": "Utolsó sikeres ellenőrzés",

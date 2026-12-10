@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Enums\RodongChangeType;
 use App\Enums\SourceType;
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\RodongRevision;
 use App\Models\Source;
 use Database\Seeders\CategorySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -90,6 +92,92 @@ class RssTest extends TestCase
             ->assertSee('The leader inspects a farm')
             ->assertSee('The article does not mention the shortages.')
             ->assertDontSee('Glorious harvest');
+    }
+
+    public function test_rodong_rewind_feed_publishes_only_public_approvals_in_approval_order(): void
+    {
+        $source = Source::factory()->stateMedia()->create(['slug' => Source::RODONG_SINMUN]);
+        $post = Post::factory()->for($this->category('propaganda'))->for($source)->create([
+            'title' => 'Original title',
+            'language' => 'en',
+            'original_url' => 'https://www.rodong.rep.kp/en/index.php?example',
+        ]);
+        $post->translations()->create(['locale' => 'ro', 'title' => 'Titlu & comparație']);
+        $pending = fn (Post $owner) => $owner->rodongRevisions()->create([
+            'source_url' => $owner->original_url,
+            'status' => RodongRevision::PENDING,
+            'checked_at' => now(),
+        ]);
+
+        $newestApproval = $pending($post);
+        $oldestApproval = $pending($post);
+        $oldestApproval->review(true, null);
+        $this->travel(1)->hours();
+        $newestApproval->review(true, 'O corectură & o explicație.', RodongChangeType::Correction);
+        $unapproved = $pending($post);
+        $rejected = $pending($post);
+        $rejected->review(false, 'Private rejection note');
+        $legacy = $pending($post);
+        RodongRevision::whereKey($legacy->id)->update(['status' => RodongRevision::APPROVED]);
+
+        $withdrawn = Post::factory()->for($post->category)->for($source)->create();
+        $withdrawnRevision = $pending($withdrawn);
+        $withdrawnRevision->review(true, 'Withdrawn note');
+        $withdrawn->delete();
+        $draft = Post::factory()->for($post->category)->for($source)->unpublished()->create();
+        $draftRevision = $pending($draft);
+        $draftRevision->review(true, 'Draft note');
+
+        $url = route('propaganda.rodong-rewind-rss', ['locale' => 'ro']);
+        $response = $this->get($url, ['CF-IPCountry' => 'KR'])
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8')
+            ->assertDontSee('rodong.rep.kp', false);
+        $xml = simplexml_load_string($response->getContent());
+        $this->assertNotFalse($xml);
+        $this->assertSame('ro', (string) $xml->channel->language);
+        $this->assertSame(3, count($xml->channel->item));
+        $items = $xml->channel->item;
+        $postUrl = route('posts.show', ['post' => $post, 'locale' => 'ro']);
+
+        $this->assertSame('Titlu & comparație', (string) $items[0]->title);
+        $this->assertSame($postUrl.'#'.$newestApproval->comparisonAnchor(), (string) $items[0]->link);
+        $this->assertSame($postUrl.'#'.$oldestApproval->comparisonAnchor(), (string) $items[1]->link);
+        $this->assertSame($postUrl.'#'.$legacy->comparisonAnchor(), (string) $items[2]->link);
+        $this->assertSame($newestApproval->refresh()->approved_at->toRfc2822String(), (string) $items[0]->pubDate);
+        $this->assertFalse(isset($items[2]->pubDate));
+        $this->assertSame('Corectură', (string) $items[0]->category);
+        $this->assertSame('O corectură & o explicație.', (string) $items[0]->description);
+        $this->assertFalse(isset($items[1]->category, $items[1]->description));
+        $this->assertNotSame((string) $items[0]->guid, (string) $items[1]->guid);
+        $response->assertDontSee($unapproved->comparisonAnchor(), false)
+            ->assertDontSee($rejected->comparisonAnchor(), false)
+            ->assertDontSee($withdrawnRevision->comparisonAnchor(), false)
+            ->assertDontSee($draftRevision->comparisonAnchor(), false);
+        $this->get($url, ['CF-IPCountry' => 'US'])->assertContent($response->getContent());
+
+        $newestApproval->forceFill(['explanation' => 'Explicație actualizată.'])->save();
+        $updated = simplexml_load_string($this->get($url)->getContent());
+        $this->assertNotFalse($updated);
+        $this->assertSame((string) $items[0]->guid, (string) $updated->channel->item[0]->guid);
+        $this->assertSame('Explicație actualizată.', (string) $updated->channel->item[0]->description);
+    }
+
+    public function test_rodong_rewind_announces_its_feed_and_empty_rss_is_valid(): void
+    {
+        $url = route('propaganda.rodong-rewind-rss', ['locale' => 'ro']);
+        $this->get(route('propaganda.rodong-rewind', ['locale' => 'ro']))
+            ->assertOk()
+            ->assertSee('type="application/rss+xml" title="'.config('app.name').' — RodongRewind" href="'.$url.'"', false);
+
+        $response = $this->get($url)
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8');
+        $xml = simplexml_load_string($response->getContent());
+        $this->assertNotFalse($xml);
+        $this->assertSame('rss', $xml->getName());
+        $this->assertSame(0, count($xml->channel->item));
+        $this->assertFalse(isset($xml->channel->lastBuildDate));
     }
 
     public function test_unknown_sections_topics_and_outlets_are_not_found(): void

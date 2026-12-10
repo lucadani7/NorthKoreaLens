@@ -39,6 +39,7 @@ Route::prefix('{locale}')
         Route::get('how-to-help', PageController::class)->defaults('page', 'how-to-help')->name('how-to-help');
         Route::get('updates', PageController::class)->defaults('page', 'updates')->name('updates');
         Route::get('sources', SourcesController::class)->name('sources');
+        Route::get('propaganda/rodong-rewind/rss', [RodongRewindController::class, 'rss'])->name('propaganda.rodong-rewind-rss');
         Route::get('propaganda/rodong-rewind', RodongRewindController::class)->name('propaganda.rodong-rewind');
         Route::get('propaganda/statistics', PropagandaStatisticsController::class)->name('propaganda.statistics');
         Route::get('geography', GeographyController::class)->name('geography');
